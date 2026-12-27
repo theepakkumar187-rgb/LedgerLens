@@ -58,7 +58,7 @@ jobs:
       - name: OpenAPI spec is up to date
         run: |
           if [ -f openapi.json ]; then
-            uv run python -c "import json; from ledgerlens.api.app import create_app; print(json.dumps(create_app().openapi(), indent=2, sort_keys=True))" > /tmp/openapi.json
+            uv run python -m ledgerlens.api.openapi /tmp/openapi.json
             diff -u openapi.json /tmp/openapi.json
           fi
       - name: Bandit

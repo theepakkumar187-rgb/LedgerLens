@@ -1,0 +1,11 @@
+{
+  "allDepartmentRoles": ["Admin", "Finance"],
+  "groups": {
+    "LL-Admins": { "role": "Admin" },
+    "LL-Finance": { "role": "Finance" },
+    "LL-Owners-IT": { "role": "Owner", "department": "IT" },
+    "LL-Owners-OPS": { "role": "Owner", "department": "OPS" },
+    "LL-Viewers-IT": { "role": "Viewer", "department": "IT" },
+    "LL-Viewers-OPS": { "role": "Viewer", "department": "OPS" }
+  }
+}

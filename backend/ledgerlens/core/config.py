@@ -1,30 +1,125 @@
-"""Application settings loaded from environment variables (and `.env` locally)."""
+"""Application settings loaded from environment variables (and `.env` locally).
 
+Relative paths in settings (recordings, mapping files, keys) are resolved against the repository
+root, so the same `.env` works whether a command runs from the root or from `backend/`.
+"""
+
+import os
+from decimal import Decimal
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+BACKEND_ROOT = REPO_ROOT / "backend"
+
+
+def _env_files() -> tuple[str, ...]:
+    candidates = [REPO_ROOT / ".env", Path(".env")]
+    return tuple(str(p) for p in candidates if p.is_file() and os.access(p, os.R_OK))
+
+
+def resolve_path(value: str | Path) -> Path:
+    """Resolve a configured path: absolute stays, relative is taken from the repo root."""
+    path = Path(value)
+    return path if path.is_absolute() else REPO_ROOT / path
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=_env_files(), env_file_encoding="utf-8", extra="ignore"
+    )
 
     app_env: Literal["local", "test", "staging", "production"] = "local"
     log_level: str = "INFO"
+    log_format: Literal["json", "console"] = "json"
+    api_base_url: str = "http://localhost:8000"
+    web_base_url: str = "http://localhost:5173"
+    # Comma-separated allow list.
+    cors_allowed_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5180,http://127.0.0.1:5180"
+    )
 
+    # Owner / migration connection. The API and worker connect as the app role below.
     database_url: str = "postgresql+psycopg://ledgerlens:ledgerlens@localhost:5432/ledgerlens"
+    app_db_user: str = "ledgerlens_app"
+    app_db_password: SecretStr = SecretStr("ledgerlens_app")
+    # Optional explicit app URL; when empty it is derived from database_url and app_db_*.
+    app_database_url: str | None = None
+    db_pool_size: int = 10
 
-    model_provider: Literal["anthropic", "recorded"] = "recorded"
+    # Identity
+    oidc_provider: Literal["mock", "entra", "generic"] = "mock"
+    oidc_issuer: str = "http://localhost:8000/mock-oidc"
+    oidc_client_id: str = "ledgerlens-web"
+    oidc_audience: str = "ledgerlens-api"
+    oidc_jwks_url: str | None = None
+    oidc_group_mapping_file: str | None = None
+    # Mock provider signing key (PEM). Created on first start; empty means an in-memory key.
+    oidc_mock_key_file: str | None = ".local/mock-oidc/signing-key.pem"
+    oidc_token_ttl_seconds: int = 3600
+
+    # API guardrails
+    api_rate_limit_per_min: int = 600
+    chat_rate_limit_per_min: int = 20
+    idempotency_ttl_hours: int = 24
+
+    # AI
+    # auto = anthropic when ANTHROPIC_API_KEY is set, otherwise recorded.
+    model_provider: Literal["auto", "anthropic", "recorded", "fake"] = "auto"
     anthropic_api_key: SecretStr | None = None
     anthropic_model_fast: str = "claude-haiku-4-5-20251001"
     anthropic_model_strong: str = "claude-sonnet-4-5-20250929"
+    anthropic_timeout_seconds: float = 120.0
+    anthropic_max_attempts: int = 4
+    model_recordings_path: str = "backend/tests/fixtures/recordings"
+    record_mode: bool = False
+    llm_daily_spend_cap: Decimal = Decimal("20")
 
     embeddings_provider: Literal["voyage", "local", "hash"] = "hash"
     embeddings_dimensions: int = 1024
+    voyage_api_key: SecretStr | None = None
+    voyage_embed_model: str = "voyage-3"
+    voyage_rerank_model: str = "rerank-2"
+    rerank_provider: Literal["none", "voyage", "local"] = "none"
 
-    llm_daily_spend_cap: float = 20.0
-    chat_rate_limit_per_min: int = 20
+    # Worker
+    worker_poll_interval_seconds: float = 1.0
+    worker_lease_seconds: int = 300
+    scheduler_tick_seconds: float = 30.0
+
+    # Observability
+    otel_exporter_otlp_endpoint: str | None = None
+    otel_service_name: str = "ledgerlens-api"
+
+    feature_flags: dict[str, bool] = Field(default_factory=dict)
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [o.strip() for o in self.cors_allowed_origins.split(",") if o.strip()]
+
+    @property
+    def effective_app_database_url(self) -> str:
+        if self.app_database_url:
+            return self.app_database_url
+        url = make_url(self.database_url).set(
+            username=self.app_db_user, password=self.app_db_password.get_secret_value()
+        )
+        return url.render_as_string(hide_password=False)
+
+    @property
+    def effective_model_provider(self) -> Literal["anthropic", "recorded", "fake"]:
+        if self.model_provider == "auto":
+            key = self.anthropic_api_key.get_secret_value() if self.anthropic_api_key else ""
+            return "anthropic" if key.strip() else "recorded"
+        return self.model_provider
+
+    def flag(self, name: str, default: bool = False) -> bool:
+        return self.feature_flags.get(name, default)
 
 
 @lru_cache

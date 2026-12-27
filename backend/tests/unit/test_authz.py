@@ -1,0 +1,87 @@
+import pytest
+from fastapi import APIRouter, FastAPI
+from fastapi.testclient import TestClient
+
+from ledgerlens.api.app import create_app
+from ledgerlens.core.auth import GroupMapping
+from ledgerlens.core.authz import (
+    MissingPermissionError,
+    permissions_for_roles,
+    public,
+    register_permission,
+    require_permission,
+    role_has_permission,
+    route_permissions,
+    validate_route_permissions,
+)
+from tests.conftest import make_settings
+
+
+def _router_without_permission() -> APIRouter:
+    router = APIRouter(prefix="/api/v1/unguarded")
+
+    @router.get("")
+    def unguarded() -> dict[str, str]:
+        return {"oops": "no permission declared"}
+
+    return router
+
+
+def test_app_refuses_to_start_when_a_route_has_no_permission() -> None:
+    with pytest.raises(
+        MissingPermissionError, match="GET /api/v1/unguarded declares no permission"
+    ):
+        create_app(make_settings(), extra_routers=[_router_without_permission()])
+
+
+def test_lifespan_rechecks_routes_added_after_create_app() -> None:
+    app = create_app(make_settings())
+    app.include_router(_router_without_permission())
+    with pytest.raises(MissingPermissionError), TestClient(app):
+        pass
+
+
+def test_route_with_two_permissions_is_rejected() -> None:
+    app = FastAPI()
+
+    @app.get("/x", dependencies=[require_permission("me:read"), require_permission("jobs:read")])
+    def x() -> None:
+        return None
+
+    with pytest.raises(MissingPermissionError, match="several permissions"):
+        validate_route_permissions(app)
+
+
+def test_route_permissions_lists_every_route() -> None:
+    app = create_app(make_settings())
+    perms = route_permissions(app)
+    assert perms[("GET", "/api/v1/me")] == "me:read"
+    assert perms[("POST", "/api/v1/jobs/{job_id}/retries")] == "jobs:manage"
+    assert perms[("GET", "/health/live")] == "public"
+
+
+def test_unregistered_permission_and_bad_roles_fail_fast() -> None:
+    with pytest.raises(ValueError, match="not registered"):
+        require_permission("nothing:here")
+    with pytest.raises(ValueError, match="unknown roles"):
+        register_permission("x:y", "bad", ["Superuser"])
+    assert public() is not None
+
+
+def test_role_permissions() -> None:
+    assert role_has_permission("Admin", "jobs:manage")
+    assert not role_has_permission("Viewer", "jobs:manage")
+    assert "me:read" in permissions_for_roles(["Viewer"])
+    assert "audit:read" not in permissions_for_roles(["Finance"])
+
+
+def test_default_group_mapping() -> None:
+    mapping = GroupMapping.from_settings(make_settings())
+    owner = mapping.map_groups(["LL-Owners-IT", "Unknown-Group"])
+    assert owner.roles == {"Owner"}
+    assert owner.department_codes == {"IT"}
+    assert not owner.all_departments
+    assert mapping.map_groups(["LL-Finance"]).all_departments
+    assert mapping.map_groups(["nothing"]).roles == frozenset()
+    with pytest.raises(ValueError, match="unknown role"):
+        GroupMapping.from_dict({"groups": {"G": {"role": "Root"}}})

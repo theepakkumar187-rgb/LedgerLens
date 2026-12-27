@@ -1,0 +1,19 @@
+{
+  "inputHash": "8eaa31f2e064c8da98262456f0880db670269540d76dee8737e9072f59e56616",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "health_check",
+  "promptVersion": "v1",
+  "recordedWith": "fake",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "echo": "ledgerlens-42",
+    "status": "ok"
+  },
+  "stopReason": null,
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 100,
+    "outputTokens": 20
+  }
+}

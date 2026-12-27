@@ -55,7 +55,7 @@ Words used here: MUST means required and checked by CI or review. SHOULD means t
 
 - The public API is versioned in the path (`/api/v1`). Additive changes (new optional fields, new endpoints) stay in v1. Breaking changes need a new version or a documented deprecation with a `Deprecation` and `Sunset` header.
 - Database migrations are Alembic revisions, forward-only in production. Each migration is backward compatible with the previous app release (expand, migrate data, contract in a later release).
-- Prompts are versioned files (`ai/prompts/<name>/v<N>.md` plus `schema.json` and eval cases). The version is stored on every AI output.
+- Prompts are versioned folders (`ai/prompts/<name>/v<N>/` with `meta.json`, `system.md`, `user.md`, a strict `schema.json` and `cases.json` eval cases). The version is stored on every AI output.
 - Model ids are pinned in config. Changing a model id or prompt version requires a `make eval` run that holds or improves the scores.
 - Embeddings store `embed_model` and dimensions per chunk; switching models runs a re-embed job.
 - Releases follow semantic versioning on the app; commits follow Conventional Commits; trunk-based development with short-lived branches.

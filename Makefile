@@ -129,11 +129,15 @@ e2e: ## Run Playwright end-to-end tests
 
 .PHONY: openapi
 openapi: ## Export the OpenAPI spec to backend/openapi.json
-	$(BACKEND) $(UV) run python -c "import json; from ledgerlens.api.app import create_app; print(json.dumps(create_app().openapi(), indent=2, sort_keys=True))" > openapi.json
+	$(BACKEND) $(UV) run python -m ledgerlens.api.openapi openapi.json
 
 .PHONY: gen-client
 gen-client: openapi ## Generate the TypeScript API client from the spec
 	$(WEB) $(PNPM) gen-client
+
+.PHONY: worker
+worker: ## Run the job queue worker and scheduler
+	$(BACKEND) $(UV) run python -m ledgerlens.worker
 
 .PHONY: dev
 dev: ## Run API (port 8000) and web (port 5173) with reload

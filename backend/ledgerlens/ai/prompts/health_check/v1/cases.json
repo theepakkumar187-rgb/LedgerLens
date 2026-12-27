@@ -1,0 +1,7 @@
+[
+  {
+    "name": "echoes_token",
+    "variables": { "token": "ledgerlens-42" },
+    "expect": { "status": "ok", "echo": "ledgerlens-42" }
+  }
+]

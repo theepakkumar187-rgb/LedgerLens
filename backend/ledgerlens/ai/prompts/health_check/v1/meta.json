@@ -1,0 +1,7 @@
+{
+  "description": "Connectivity and structured-output check for the configured model provider.",
+  "tier": "fast",
+  "maxTokens": 128,
+  "toolName": "submit_health_check",
+  "toolDescription": "Report that the model is reachable and echo the token."
+}

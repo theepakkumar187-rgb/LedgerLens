@@ -70,7 +70,24 @@ Restricted sandboxes (for example an AI coding agent's macOS sandbox) let proces
 make migrate
 make seed
 make dev     # API http://localhost:8000, web http://localhost:5173
+make worker  # job queue consumer and scheduler (python -m ledgerlens.worker)
 ```
+
+`make migrate` runs Alembic as the owner role (`DATABASE_URL`) and creates the app role `ledgerlens_app` (`APP_DB_USER`, `APP_DB_PASSWORD`). The API and worker connect as that role, which owns no tables, so row-level security and the append-only grants on `audit_log` and `access_log` apply. Health checks: `/health/live` and `/health/ready` (database reachable, migrations at head). API docs: http://localhost:8000/api/v1/docs.
+
+### 4. Sign in (local mock identity provider)
+
+With `OIDC_PROVIDER=mock` (local and test only) the API serves an OIDC provider at `/mock-oidc` (discovery at `/mock-oidc/.well-known/openid-configuration`, authorization code flow with PKCE S256, RS256 tokens). Its sign-in page lists synthetic users; there are no passwords. Pick one:
+
+| Login | Name | Role | Departments | IdP group |
+| --- | --- | --- | --- | --- |
+| `admin` | Avery Admin | Admin | all | `LL-Admins` |
+| `owner.it` | Olivia Owner | Owner | IT | `LL-Owners-IT` |
+| `finance` | Felix Finance | Finance | all | `LL-Finance` |
+| `viewer.it` | Vera Viewer | Viewer | IT | `LL-Viewers-IT` |
+| `viewer.ops` | Omar Ops | Viewer | Operations | `LL-Viewers-OPS` |
+
+Groups map to roles and departments through `backend/ledgerlens/core/auth/group_mapping.default.json` (override with `OIDC_GROUP_MAPPING_FILE`). The departments are `IT` and `OPS` (Operations). Admin and Finance see every department. `make seed` provisions the five users ahead of their first sign-in. The signing key is kept in `.local/mock-oidc/` so tokens survive restarts.
 
 ## Everyday commands
 
@@ -82,12 +99,13 @@ make dev     # API http://localhost:8000, web http://localhost:5173
 | `make record` | refresh recorded model responses (needs `ANTHROPIC_API_KEY`) |
 | `make e2e` | Playwright end-to-end tests with axe accessibility checks |
 | `make openapi` | regenerate `backend/openapi.json` |
+| `make worker` | run the job queue worker and scheduler |
 | `make gen-client` | regenerate the TypeScript client in `web/src/api/generated/` |
 | `make samples` | generate synthetic sample documents into `samples/out/` |
 
 ## AI configuration
 
-`MODEL_PROVIDER=recorded` (the default) replays recorded responses, so tests and evaluation run offline. To use Claude live, set `MODEL_PROVIDER=anthropic` and `ANTHROPIC_API_KEY` in `.env`. Model ids are pinned in `ANTHROPIC_MODEL_FAST` and `ANTHROPIC_MODEL_STRONG`. `LLM_DAILY_SPEND_CAP` and `CHAT_RATE_LIMIT_PER_MIN` limit cost and chat traffic.
+All model calls go through `ModelClient` (`backend/ledgerlens/ai/model_client.py`). With `MODEL_PROVIDER=auto` (the default in `.env.example`) it uses the live Claude API when `ANTHROPIC_API_KEY` is set and replays recorded responses from `backend/tests/fixtures/recordings/` otherwise, so tests and `make eval` run offline. `MODEL_PROVIDER=anthropic` forces live calls and `MODEL_PROVIDER=recorded` forces replay (if your `.env` was copied from an older example it may still say `recorded`; change it to `auto` when you add a key). `make record` refreshes recordings with a live key. Model ids are pinned in `ANTHROPIC_MODEL_FAST` and `ANTHROPIC_MODEL_STRONG`. Every call is stored in `llm_calls` with model id, prompt version, tokens, cost and latency; `LLM_DAILY_SPEND_CAP` (USD) refuses live calls once reached and `CHAT_RATE_LIMIT_PER_MIN` limits chat traffic. Prompts are versioned under `backend/ledgerlens/ai/prompts/<name>/v<N>/`.
 
 ## Contributing
 
