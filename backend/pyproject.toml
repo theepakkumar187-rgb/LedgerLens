@@ -2,7 +2,6 @@
 name = "ledgerlens"
 version = "0.1.0"
 description = "LedgerLens: contracts and invoices AI platform (single tenant)"
-readme = "../README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "fastapi>=0.115",
@@ -66,7 +65,7 @@ default-groups = ["dev"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["ledgerlens", "tests"]
+src = ["."]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "S", "C4", "SIM", "RUF", "DTZ", "T20", "PT", "ASYNC"]

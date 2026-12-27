@@ -4,6 +4,33 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
+# Workspace-local toolchain (see scripts/dev_env.sh): uv, Python, Node, pnpm, Postgres and all
+# caches live in the gitignored .local/ folder, so make targets work in a plain shell.
+ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+LOCAL := $(ROOT)/.local
+export PATH := $(LOCAL)/bin:$(LOCAL)/node/bin:$(LOCAL)/pg/bin:$(PATH)
+export TMPDIR := $(LOCAL)/tmp
+export UV_CACHE_DIR := $(LOCAL)/cache/uv
+export UV_PYTHON_INSTALL_DIR := $(LOCAL)/python
+export XDG_CONFIG_HOME := $(LOCAL)/config
+export XDG_DATA_HOME := $(LOCAL)/share
+export XDG_CACHE_HOME := $(LOCAL)/cache
+export XDG_STATE_HOME := $(LOCAL)/state
+export COREPACK_HOME := $(LOCAL)/corepack
+export COREPACK_ENABLE_DOWNLOAD_PROMPT := 0
+export npm_config_cache := $(LOCAL)/cache/npm
+export npm_config_store_dir := $(LOCAL)/pnpm-store
+export PNPM_HOME := $(LOCAL)/pnpm-home
+export PLAYWRIGHT_BROWSERS_PATH := $(LOCAL)/ms-playwright
+export SSL_CERT_FILE ?= /etc/ssl/cert.pem
+export NODE_EXTRA_CA_CERTS ?= /etc/ssl/cert.pem
+$(shell mkdir -p $(LOCAL)/tmp)
+# scripts/local_services.sh leaves this marker when it detects a restricted sandbox (System V
+# IPC blocked). The same sandboxes block Chromium's multi-process mode, so e2e runs single-process.
+ifneq ($(wildcard $(LOCAL)/pg-shim/enabled),)
+export PW_CHROMIUM_SINGLE_PROCESS ?= 1
+endif
+
 # Docker is optional. If it is not on PATH, try the Docker Desktop location; without Docker,
 # `make up` falls back to scripts/local_services.sh (Postgres from bootstrap, local FS, file mail).
 DOCKER ?= $(shell command -v docker 2>/dev/null || ( [ -x /Applications/Docker.app/Contents/Resources/bin/docker ] && echo /Applications/Docker.app/Contents/Resources/bin/docker ))

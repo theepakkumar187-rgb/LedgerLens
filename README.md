@@ -41,7 +41,9 @@ You need uv with Python 3.12, Node 22 with pnpm, and either Docker or a local Po
 scripts/bootstrap.sh
 ```
 
-The script installs uv and Python 3.12, Node 22 (checksum verified) and pnpm into your user account, installs project dependencies and Playwright Chromium, and copies `.env.example` to `.env`. If Docker is not usable it also installs Postgres 16 with pgvector (Postgres.app if present, otherwise the `pgserver` wheel). Options: `--skip-playwright`, `--local-postgres`.
+The script installs everything inside the gitignored `.local/` folder of this repository (nothing is written to your home directory): uv and Python 3.12, Node 22 (checksum verified), pnpm via corepack, project dependencies, Playwright Chromium (`.local/ms-playwright`), and copies `.env.example` to `.env`. If Docker is not usable it also installs Postgres 16 with pgvector from the `pgserver` wheel (`.local/pg`). Re-running it is safe. Options: `--skip-playwright`, `--local-postgres`.
+
+The Makefile adds `.local/bin`, `.local/node/bin` and `.local/pg/bin` to `PATH` and points every tool cache at `.local/`, so `make lint`, `make test` and the other targets work in a plain shell. To use `uv`, `pnpm` or `psql` directly, run `source scripts/dev_env.sh` first.
 
 ### 2. Local services
 
@@ -56,7 +58,11 @@ For MinIO and Mailpit, set `OBJECT_STORE_BACKEND=s3` and `MAIL_BACKEND=smtp` in 
 
 #### Without Docker
 
-`make up` detects that Docker is not available and runs `scripts/local_services.sh start`, which starts Postgres 16 + pgvector on `127.0.0.1:5432` with data in `.local/pgdata` and creates the `ledgerlens` and `ledgerlens_test` databases. Documents are stored under `.local/objects` (`OBJECT_STORE_BACKEND=local`) and emails are written as `.eml` files to `.local/mail` (`MAIL_BACKEND=file`). Postgres binaries come from `$PG_BIN`, Postgres.app 16, or `.local/pg` from the bootstrap script. `make down` stops it.
+`make up` detects that Docker is not available and runs `scripts/local_services.sh start`, which starts Postgres 16 + pgvector on `127.0.0.1:5432` with data in `.local/pgdata` and creates the `ledgerlens` and `ledgerlens_test` databases. Documents are stored under `.local/objects` (`OBJECT_STORE_BACKEND=local`) and emails are written as `.eml` files to `.local/mail` (`MAIL_BACKEND=file`). Postgres binaries come from `$PG_BIN`, `.local/pg` from the bootstrap script, or Postgres.app 16. `make down` stops it.
+
+Restricted sandboxes (for example an AI coding agent's macOS sandbox) let processes create System V shared memory and semaphores but not reopen or remove them, so Postgres fails with `could not create shared memory segment: Operation not permitted`. `scripts/local_services.sh` detects this, builds the dev-only shim `scripts/db/pg_shm_shim.c` with clang into `.local/pg-shim/`, and retries. The shim emulates that IPC in-process and the cluster uses `dynamic_shared_memory_type = mmap`. It is never used with Docker, in CI or in production. Force it with `LEDGERLENS_PG_SHM_SHIM=1` or disable it with `LEDGERLENS_PG_SHM_SHIM=0`. When the shim is active, `make e2e` also runs Chromium in single-process mode (`PW_CHROMIUM_SINGLE_PROCESS=1`), because those sandboxes block Chromium's child-process Mach port lookups.
+
+`make e2e` starts its own Vite server on `127.0.0.1:5180` (override with `E2E_PORT`), so another app on port 5173 does not interfere.
 
 ### 3. Run
 
