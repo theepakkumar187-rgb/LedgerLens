@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-006",
+  "type": "feat",
+  "description": "Original Phases 5 and 6: search, chat with citations, summaries and long-document handling. Modules: search, chat. Depends on FEAT-004 and FEAT-005.",
+  "status": "pending",
+  "steps": [
+    "chunks table: section-based chunking (~800 tokens, tables whole), contextual line per chunk, vector(1024) via Embedder interface (HashEmbedder default offline, Voyage when key set), tsvector, department access tag, embed_model stored; re-embed job.",
+    "Search API and page: full-text plus up to 10 filters; access filter in SQL; results link to the document page.",
+    "Chat: conversations/messages tables, standalone-question rewrite, router (query tools vs retrieval), hybrid retrieval (vector top 40 + FTS top 40, reciprocal rank fusion) with access filter inside SQL, Reranker interface to 8-12 chunks, answer prompt chat_answer.v1 with document text passed as untrusted data and page citations, 'not found' answers, clarifying questions. Fixed read-only query tools (spend_by_vendor, renewals_in_window, totals_by_department) with parameters only. SSE streaming at POST /api/v1/chat/conversations/{id}/messages. Per-user rate limit (429 + Retry-After) and the LLM spend cap.",
+    "Chat page: conversation list, streaming answer, clickable citations opening the PDF page with highlight.",
+    "Summaries: summary prompt summarize_contract.v1 (parties, term and renewal, money, obligations, risks, notable clauses), each line page-cited, faithfulness check (quotes verified); summary tab in contract detail.",
+    "Long documents (path C): section split never inside a clause or table, definitions attached to every part, field routing, per-part candidates merged with precedence rules, conflict flags with both quotes, multi-agreement splitting, cost estimate with Admin approval above a page limit, progress via job SSE. Long-document sample files: 200+ pages, bundle of three agreements, conflicting amendment, definitions in an exhibit.",
+    "Chat eval (~25 questions incl. not-found, not-allowed, prompt-injection document) added to make eval with recorded responses.",
+    "Tests: RRF unit tests, access filter integration test (Viewer from another department retrieves zero restricted chunks and the model input never contains them), injection document test, long-document tests, Playwright search and chat with citation click."
+  ],
+  "acceptance_criteria": [
+    "A Viewer from another department gets no restricted chunks in search or chat (tested at SQL level)",
+    "Chat eval citations point to the right page; long-document tests pass; conflicts flagged with both quotes",
+    "Playwright search and chat tests pass"
+  ],
+  "verification": ["make lint", "make test", "make eval", "make e2e"],
+  "blocked_reason": null,
+  "findings": ""
+}

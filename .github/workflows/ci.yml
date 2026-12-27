@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: ledgerlens
+          POSTGRES_PASSWORD: ledgerlens
+          POSTGRES_DB: ledgerlens
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ledgerlens -d ledgerlens"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      APP_ENV: test
+      MODEL_PROVIDER: recorded
+      EMBEDDINGS_PROVIDER: hash
+      DATABASE_URL: postgresql+psycopg://ledgerlens:ledgerlens@localhost:5432/ledgerlens
+      DATABASE_URL_TEST: postgresql+psycopg://ledgerlens:ledgerlens@localhost:5432/ledgerlens_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --locked
+      - name: Create test database
+        run: |
+          PGPASSWORD=ledgerlens psql -h localhost -U ledgerlens -d ledgerlens -f ../scripts/db/init.sql
+      - name: Ruff
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Mypy
+        run: uv run mypy
+      - name: Import contracts
+        run: uv run lint-imports
+      - name: Pytest
+        run: uv run pytest -m "not eval" --cov --cov-report=xml
+      - name: Eval (recorded responses)
+        run: if [ -d tests/eval ]; then uv run pytest -m eval tests/eval; fi
+      - name: OpenAPI spec is up to date
+        run: |
+          if [ -f openapi.json ]; then
+            uv run python -c "import json; from ledgerlens.api.app import create_app; print(json.dumps(create_app().openapi(), indent=2, sort_keys=True))" > /tmp/openapi.json
+            diff -u openapi.json /tmp/openapi.json
+          fi
+      - name: Bandit
+        run: uv run bandit -c pyproject.toml -r ledgerlens
+      - name: pip-audit
+        run: uv export --no-dev --no-hashes --format requirements-txt > /tmp/req.txt && uv run pip-audit -r /tmp/req.txt --strict
+
+  openapi-diff:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check for breaking API changes
+        run: |
+          if git cat-file -e "origin/${{ github.base_ref }}:backend/openapi.json" 2>/dev/null && [ -f backend/openapi.json ]; then
+            git show "origin/${{ github.base_ref }}:backend/openapi.json" > /tmp/base-openapi.json
+            docker run --rm -v /tmp:/base -v "$PWD/backend:/head" tufin/oasdiff breaking \
+              /base/base-openapi.json /head/openapi.json --fail-on ERR
+          else
+            echo "No base spec to compare against"
+          fi
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: pnpm audit
+        run: pnpm audit --prod --audit-level high
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

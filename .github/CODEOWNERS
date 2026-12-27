@@ -1,0 +1,6 @@
+# Replace these placeholder teams with real GitHub users or teams once the repository is hosted.
+*                         @ledgerlens/engineering
+/backend/ledgerlens/ai/   @ledgerlens/ai
+/backend/migrations/      @ledgerlens/engineering @ledgerlens/data
+/docs/adr/                @ledgerlens/engineering
+/.github/                 @ledgerlens/engineering

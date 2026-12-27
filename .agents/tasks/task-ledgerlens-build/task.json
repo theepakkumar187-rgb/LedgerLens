@@ -1,0 +1,7 @@
+{
+  "task_id": "task-ledgerlens-build",
+  "task_description": "Build the LedgerLens single-tenant enterprise contracts and invoices platform locally (FastAPI modular monolith, Postgres, React enterprise UI, Anthropic via ModelClient with recorded mode), following the agreed engineering standards, built and tested end to end. AWS infrastructure is the documented final phase and out of scope here.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005", "FEAT-006", "FEAT-007"],
+  "blocked_reason": null
+}

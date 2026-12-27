@@ -1,0 +1,25 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Original Phase 2: documents in, contract record out, plus sample data and extraction eval. Modules: documents, contracts. Depends on FEAT-002 and FEAT-003.",
+  "status": "pending",
+  "steps": [
+    "Migrations: documents (sha256, storage key, mime, status, department_id, page_count, source), document_pages (text, words json with bboxes, ocr flag, confidence), pipeline_runs/pipeline_steps, contracts (family_id, parent_id, version_no, extraction_schema_version, department_id, status), contract_fields (name, value json, page, quote, bbox, confidence, model_id, prompt_version, source manual|ai, row_version), contract_clauses, field_edits history. RLS on all department-scoped tables.",
+    "modules/documents: ObjectStore interface (local filesystem impl and S3/MinIO impl), upload API (multipart, Idempotency-Key, returns 202 + job), type sniffing by magic bytes, size limit, virus-scan interface (ClamAV if present else no-op flagged), SHA-256 exact duplicate, near-duplicate proposal (text shingles), reject corrupt/empty/encrypted (needs password)/non-English (flag). Normalise images to PDF (img2pdf/Pillow), DOCX/XLSX via LibreOffice if present else flagged unsupported.",
+    "Pipeline steps registered with the runner: scan, dedupe, normalise, layout (local text+coords, OCR fallback), sections (headings, definitions, schedules, amendments, signature pages), classify (ModelClient, strict schema), extract (ModelClient, strict schema, every field with page+quote), verify (quote verification, value parses, business rules, second pass on key fields, computed confidence; failed values become null and go to review), link (families, version numbers, precedence for effective values), persist.",
+    "Versioned prompts in ai/prompts/: classify.v1, extract_contract.v1, with schemas and eval cases. Recorded responses for all sample documents committed so tests and eval run without an API key.",
+    "Contracts API: list (cursor pagination, filters: vendor, type, department, renewal window, status; sort), detail, fields with provenance, PATCH field with If-Match (412 on mismatch) and audit, clauses, version timeline, review queue (low-confidence/null fields), document page image/PDF endpoint with access check.",
+    "samples/generate.py (reportlab, openpyxl): 10 contracts (SaaS, services, licence, maintenance, lease; 3 auto-renew; 2 near renewal; deep clauses), 2 families with 6 versions, 20 invoices (clean, alias vendor, missing project code, over budget, one scanned image-only), budget workbook (~30 lines), samples/answer_key.json. `make samples` and `make seed` load them.",
+    "make eval: per-field accuracy vs answer key, share of values without a valid quote, review-queue rate; writes docs/eval/extraction.md; fails if below the baseline stored in backend/tests/eval/baseline.json.",
+    "UI: Upload page (drag and drop, per-file status via job SSE), Contracts list (DataTable, filters, renewal badge), Contract detail (react-pdf viewer with quote highlight from bbox, fields panel with confidence and source, inline edit with ETag conflict handling, clauses tab, version timeline, audit tab), Review queue.",
+    "Tests: domain unit tests (quote verification, precedence, confidence), integration (pipeline idempotent re-run, duplicate upload), API (412 on stale edit, RLS hiding other department), Playwright: upload a contract, see fields, edit one, audit log shows it."
+  ],
+  "acceptance_criteria": [
+    "make seed processes all 10 sample contracts in recorded mode; make eval passes its baseline",
+    "Every extracted value shows page and quote; values with an unverifiable quote are null and in the review queue",
+    "Playwright upload/edit/audit test passes"
+  ],
+  "verification": ["make lint", "make test", "make eval", "make e2e"],
+  "blocked_reason": null,
+  "findings": ""
+}

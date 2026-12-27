@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Enterprise-grade React shell: OIDC login against the mock provider, app layout, role-based navigation, route guards, generated API client, error handling, accessibility, Playwright per-role login. Depends on FEAT-002 (openapi.json, mock OIDC).",
+  "status": "pending",
+  "steps": [
+    "web/: Vite + React 18 + TypeScript strict, Mantine v7 (AppShell, theme tokens, light/dark, consistent spacing/typography), TanStack Query, react-router v6 data routers, ESLint + Prettier, Vitest + RTL, Playwright + @axe-core/playwright.",
+    "web/src/api/generated/: TS client generated from backend/openapi.json (`make gen-client`, e.g. openapi-typescript + openapi-fetch). web/src/api/: auth-aware fetch wrapper (bearer token, If-Match from ETag, Idempotency-Key on creates), Problem Details parsing to typed errors, query key factory convention per feature.",
+    "web/src/app/: OIDC auth (authorization code + PKCE via oidc-client-ts against the mock provider), AuthProvider, route guards by permission, AppShell with header (search box, user menu with role and department, sign out), collapsible sidebar with role-filtered navigation (Dashboard, Contracts, Review queue, Invoices, Exceptions, Budget, Vendors, Search, Chat, Alerts, Admin), breadcrumbs, notifications, error boundary per page, 403/404 pages, loading skeletons, empty states.",
+    "web/src/features/<module>/ folders mirroring backend modules, initially with placeholder pages wired to the router.",
+    "Shared components in web/src/components/: DataTable (sortable, server cursor pagination, filters, column visibility, row selection), PageHeader, StatusBadge, MoneyText, DateText, ConfidenceBadge, ConfirmDialog, ProblemAlert.",
+    "Vitest tests for nav filtering by role, Problem Details mapping, guards. Playwright: login as each seeded role and assert visible menu items; axe check on shell pages with zero serious/critical violations."
+  ],
+  "acceptance_criteria": [
+    "pnpm lint, pnpm typecheck, pnpm test and pnpm build pass",
+    "Playwright: each role logs in through the mock OIDC flow and sees only its menu; axe reports no serious or critical violations"
+  ],
+  "verification": [
+    "cd web && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "make e2e"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

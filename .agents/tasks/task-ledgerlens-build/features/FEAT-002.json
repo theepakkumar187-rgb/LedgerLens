@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Backend foundation and skeleton: core platform, identity, schema base, audit, jobs, ModelClient and local extraction. Depends on FEAT-001 toolchain.",
+  "status": "pending",
+  "steps": [
+    "backend/ledgerlens/core/: config.py (pydantic-settings, feature flags), db.py (SQLAlchemy 2 async or sync engine, session per request, SET LOCAL app.user_id / app.departments / app.roles for RLS), ids.py (UUIDv7), money.py (Money value object, Decimal, numeric(19,4), JSON {amount, currency}), time.py (clock abstraction for tests), errors.py (RFC 9457 problem details with stable codes), logging.py (structlog JSON with request_id, trace_id, user_id, module), events.py (transactional outbox with versioned event names), audit.py (audit_log write in same transaction; access_log separate), auth.py (OIDC token validation via JWKS, group-to-role/department mapping from config), authz.py (permission registry; every route declares a permission; app startup fails if a route has none).",
+    "Mock OIDC provider for dev (e.g. backend/ledgerlens/devtools/mock_oidc.py mounted only when OIDC_MOCK=true, issuing RS256 tokens via authorization-code + PKCE) with seeded users per role and two departments (e.g. IT, Operations): admin, owner.it, finance, viewer.it, viewer.ops. Document logins in README.",
+    "backend/ledgerlens/api/: app factory, middleware (request id, trace, access log, ETag/If-Match helpers, Idempotency-Key store, rate limiting with 429 + Retry-After, camelCase serialization via pydantic alias generator), /api/v1 router, /health/live and /health/ready, /api/v1/me, /api/v1/jobs/{id} with SSE progress.",
+    "Alembic migrations in backend/migrations/: base tables users, departments, roles, user_roles, audit_log (append-only: REVOKE UPDATE, DELETE from the app role), access_log, outbox, jobs (status, attempts, next_run_at, idempotency_key unique, dead-letter reason), idempotency_keys, schedules/scheduler_runs. Common columns id uuid, created_at, updated_at, created_by, updated_by, row_version. Create an app DB role that is not the owner so RLS applies. RLS policy helper for department-scoped tables.",
+    "backend/ledgerlens/worker/: queue consumer using SELECT ... FOR UPDATE SKIP LOCKED, retries with exponential backoff + jitter, dead-letter, pipeline runner with stored step input/output keyed by (file hash, step), advisory-lock scheduler with missed-run catch-up. Entry point `python -m ledgerlens.worker`.",
+    "backend/ledgerlens/ai/: model_client.py with Provider protocol, AnthropicProvider (anthropic SDK, structured outputs via tool use with strict JSON schema additionalProperties false, prompt caching, retries via tenacity), RecordedProvider (reads/writes fixtures keyed by prompt_version + input hash), FakeProvider for unit tests; usage, token, cost and latency logged and stored per call (llm_calls table) with model_id and prompt_version; daily spend cap; prompts/ directory with versioned YAML/JSON prompt files + schema + eval cases. Embedder protocol (VoyageEmbedder, LocalEmbedder stub, HashEmbedder deterministic 1024-dim) and Reranker protocol (Voyage, passthrough).",
+    "backend/ledgerlens/core/extraction or modules/documents/domain: text extraction with pdfplumber words and bounding boxes per page, pypdfium2 render, OCR fallback hook (tesseract if present, else flagged), quote verification function (normalised whitespace/case match on page, returns bbox).",
+    "import-linter contracts in backend/pyproject.toml enforcing layers and module independence. ruff + mypy --strict config.",
+    "Tests: unit (money, ids, problem details, quote verification, retry/backoff, authz registry startup failure), integration on real Postgres (RLS hides other-department rows from the app role, audit_log UPDATE denied, queue SKIP LOCKED with two workers, scheduler advisory lock single run and catch-up, outbox), API (health, /me per role, 401 without token, permission-matrix test generated from route metadata). `make openapi` writes backend/openapi.json."
+  ],
+  "acceptance_criteria": [
+    "make migrate applies cleanly on empty Postgres; make test passes all backend unit, integration and API tests",
+    "Starting the app with a route lacking a permission raises at startup (tested)",
+    "Every mutating API call writes an audit_log row in the same transaction; audit_log UPDATE/DELETE fail for the app role (tested)",
+    "ModelClient works in recorded mode with no API key; Anthropic provider is used when ANTHROPIC_API_KEY is set",
+    "backend/openapi.json is generated and committed; ruff, mypy --strict and import-linter pass"
+  ],
+  "verification": [
+    "make migrate",
+    "make lint",
+    "make test",
+    "make openapi && git diff --exit-code backend/openapi.json"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

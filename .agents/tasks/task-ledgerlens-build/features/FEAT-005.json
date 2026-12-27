@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Original Phases 3 and 4: vendors, budget import, dashboard, notification rules and renewal alerts, invoices and the allocation ledger. Modules: vendors, budget, alerts, invoices, allocations. Depends on FEAT-004.",
+  "status": "pending",
+  "steps": [
+    "Vendors: vendors + vendor_aliases tables, vendor master import (CSV/XLSX), RapidFuzz match proposals confirmed by a user, merge with audit.",
+    "Budget: budget_versions, budget_lines (numeric(19,4)+currency, department, project code, fiscal year, cost centre), import_templates (saved column mapping). Import wizard API: upload, sheet pick, mapping, preview with validation (duplicates, merged cells, hidden rows, multiple sheets), commit with Idempotency-Key, version diff endpoint.",
+    "Alerts: notification_rules (max 25: contract type, value band, department, days before list, channels), alerts (unique alert key), holiday calendar table. Domain: next renewal and notice deadline from term data (auto-renew roll-forward, business-day notice adjustment), pure functions with hypothesis tests. Daily job via the advisory-lock scheduler with missed-day catch-up; Mail adapter (SMTP to Mailpit or log sink) and Teams log adapter. Needs-date queue (relative dates) and evergreen queue. Acknowledge API.",
+    "Invoices: invoices, invoice_lines, pipeline steps (layout via local extraction, ModelClient normalisation prompt extract_invoice.v1 with strict schema, checks qty x price = amount and lines + tax - discount = total, duplicate and credit-note handling, quote/proforma detection, fiscal-year assignment).",
+    "Allocations: allocation_ledger append-only (DB grants), allocation_rules (learned), balance view computed from ledger. Matcher: learned rules first, SQL candidates by vendor/project/department/fiscal year/remaining balance, ModelClient ranking prompt match_allocation.v1 with similar confirmed examples, thresholds, low confidence to exceptions. Commands: POST /api/v1/allocations/{id}/confirm, reject, reassign, split, reverse (reversal rows), over-budget requires reason, idempotent confirm. Bulk endpoint with per-item results and concurrency caps. Allocation eval added to make eval.",
+    "Dashboard API: contracts by vendor, renewals due 30/60/90, annual value at risk, budget burn by department.",
+    "UI: Dashboard (KPI cards + charts, e.g. @mantine/charts), Vendors (list, alias proposals), Budget (import wizard stepper, versions, diff, budget/spent/remaining table), Alerts (list, acknowledge), Notification rules editor, Invoices list and detail with PDF and line table, Exceptions page (top candidates, one-click confirm).",
+    "Tests: freezegun alert tests (double run, missed days), ledger idempotency (double confirm makes one row), balance computation, RLS, Playwright: Finance confirms an exception; budget import wizard."
+  ],
+  "acceptance_criteria": [
+    "Alert job run twice on the same day creates no duplicate alerts; a missed day is caught up (tested)",
+    "Double confirm creates one ledger row; balances come only from the ledger (tested)",
+    "Allocation eval meets its baseline; Playwright exception-confirm test passes"
+  ],
+  "verification": ["make lint", "make test", "make eval", "make e2e"],
+  "blocked_reason": null,
+  "findings": ""
+}

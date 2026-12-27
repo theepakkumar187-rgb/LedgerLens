@@ -1,0 +1,22 @@
+{
+  "id": "FEAT-007",
+  "type": "feat",
+  "description": "Original Phases 7 and 8: connectors, admin, retention and exports, then hardening, docs and the demo run. Modules: connectors, admin. Depends on FEAT-006. Infrastructure (Terraform, Bedrock, Textract, real Entra) stays out of scope and is documented as the final phase in LedgerLens_Implementation_Plan_v2.md.",
+  "status": "pending",
+  "steps": [
+    "Connectors: connectors and connector_cursors tables, Connector protocol (list_changes(since), fetch(item)), local drop-folder connector, fixture-driven mocks for SharePoint/OneDrive delta, mailbox attachments, ManageEngine (read-only), PPM (read-only project/code sync). Handle token expiry, throttling with Retry-After, expired delta tokens (full resync), source downtime. Sync job via scheduler. Fixture tests per connector.",
+    "Admin pages and APIs: users and role/group mappings (read from IdP claims, local overrides audited), notification rules, connectors with status and manual sync, retention rules (up to 10 types) and retention job (archive, never hard delete, audit entry for each action), audit log viewer and access log viewer with filters, jobs page (status, retries, dead-letter with reason, retry button), LLM usage and spend page.",
+    "Monthly burn CSV export for the CFO (streaming, access-filtered, audited).",
+    "Hardening: permission-matrix test covers every route and role; prompt-injection documents; bandit, pip-audit, pnpm audit, gitleaks configured; performance report script (summary time per document, chat latency, cost per document) writing docs/eval/performance.md.",
+    "Accessibility: axe checks on every page in Playwright; keyboard navigation for tables and dialogs.",
+    "Docs: README (quick start, commands, logins per role, live-key vs recorded mode), docs/runbook.md, docs/demo-script.md, docs/eval/ reports. Full Playwright demo run: upload, fields with quotes, edit, trigger alert, import budget, allocate invoice, resolve exception, search, chat, audit log."
+  ],
+  "acceptance_criteria": [
+    "Each connector passes its fixture tests; permission-matrix test covers all routes",
+    "`make up && make migrate && make seed && make test && make eval && make e2e` pass from a clean checkout",
+    "README documents run commands and the login for each role"
+  ],
+  "verification": ["make lint", "make test", "make eval", "make e2e"],
+  "blocked_reason": null,
+  "findings": ""
+}

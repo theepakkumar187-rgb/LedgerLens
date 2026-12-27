@@ -1,0 +1,116 @@
+# LedgerLens developer commands. Run `make help` for the list.
+# Requires uv (Python 3.12) and pnpm (Node 22). Install them with scripts/bootstrap.sh.
+
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+# Docker is optional. If it is not on PATH, try the Docker Desktop location; without Docker,
+# `make up` falls back to scripts/local_services.sh (Postgres from bootstrap, local FS, file mail).
+DOCKER ?= $(shell command -v docker 2>/dev/null || ( [ -x /Applications/Docker.app/Contents/Resources/bin/docker ] && echo /Applications/Docker.app/Contents/Resources/bin/docker ))
+COMPOSE := $(DOCKER) compose
+UV ?= uv
+PNPM ?= pnpm
+BACKEND := cd backend &&
+WEB := cd web &&
+
+.PHONY: help
+help: ## Show targets
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
+
+.PHONY: install
+install: ## Install backend and web dependencies
+	$(BACKEND) $(UV) sync
+	$(WEB) $(PNPM) install
+
+.PHONY: up
+up: ## Start local services (Docker Compose, or local Postgres without Docker)
+	@if [ -n "$(DOCKER)" ] && $(DOCKER) info >/dev/null 2>&1; then \
+		$(COMPOSE) up -d --wait postgres minio mailpit && $(COMPOSE) up minio-init; \
+	else \
+		echo "Docker not available; using scripts/local_services.sh"; \
+		./scripts/local_services.sh start; \
+	fi
+
+.PHONY: down
+down: ## Stop local services
+	@if [ -n "$(DOCKER)" ] && $(DOCKER) info >/dev/null 2>&1; then \
+		$(COMPOSE) down; \
+	else \
+		./scripts/local_services.sh stop; \
+	fi
+
+.PHONY: migrate
+migrate: ## Apply database migrations
+	@if [ -f backend/alembic.ini ]; then $(BACKEND) $(UV) run alembic upgrade head; \
+	else echo "migrate: no migrations yet (added in the Skeleton phase)"; fi
+
+.PHONY: seed
+seed: ## Load synthetic seed data
+	@if [ -f backend/ledgerlens/seed.py ]; then $(BACKEND) $(UV) run python -m ledgerlens.seed; \
+	else echo "seed: no seed data yet (added in the Skeleton phase)"; fi
+
+.PHONY: samples
+samples: ## Generate synthetic sample documents into samples/out
+	@if [ -f samples/generate.py ]; then $(BACKEND) $(UV) run python ../samples/generate.py; \
+	else echo "samples: generator not written yet (Phase 2)"; fi
+
+.PHONY: lint
+lint: lint-backend lint-web ## Run all linters and type checks
+
+.PHONY: lint-backend
+lint-backend:
+	$(BACKEND) $(UV) run ruff check .
+	$(BACKEND) $(UV) run ruff format --check .
+	$(BACKEND) $(UV) run mypy
+	$(BACKEND) $(UV) run lint-imports
+
+.PHONY: lint-web
+lint-web:
+	$(WEB) $(PNPM) lint
+	$(WEB) $(PNPM) typecheck
+
+.PHONY: format
+format: ## Auto-format backend and web code
+	$(BACKEND) $(UV) run ruff check --fix .
+	$(BACKEND) $(UV) run ruff format .
+	$(WEB) $(PNPM) format
+
+.PHONY: test
+test: test-backend test-web ## Run backend and web tests
+
+.PHONY: test-backend
+test-backend:
+	$(BACKEND) $(UV) run pytest -m "not eval"
+
+.PHONY: test-web
+test-web:
+	$(WEB) $(PNPM) test
+
+.PHONY: eval
+eval: ## Run AI evaluation in recorded-response mode
+	@if [ -d backend/tests/eval ]; then $(BACKEND) MODEL_PROVIDER=recorded $(UV) run pytest -m eval tests/eval; \
+	else echo "eval: no eval cases yet (Phase 2)"; fi
+
+.PHONY: record
+record: ## Refresh recorded model responses (needs ANTHROPIC_API_KEY)
+	@test -n "$$ANTHROPIC_API_KEY" || (echo "ANTHROPIC_API_KEY is not set" && exit 1)
+	$(BACKEND) MODEL_PROVIDER=anthropic RECORD_MODE=1 $(UV) run pytest -m eval tests/eval
+
+.PHONY: e2e
+e2e: ## Run Playwright end-to-end tests
+	$(WEB) $(PNPM) e2e
+
+.PHONY: openapi
+openapi: ## Export the OpenAPI spec to backend/openapi.json
+	$(BACKEND) $(UV) run python -c "import json; from ledgerlens.api.app import create_app; print(json.dumps(create_app().openapi(), indent=2, sort_keys=True))" > openapi.json
+
+.PHONY: gen-client
+gen-client: openapi ## Generate the TypeScript API client from the spec
+	$(WEB) $(PNPM) gen-client
+
+.PHONY: dev
+dev: ## Run API (port 8000) and web (port 5173) with reload
+	@trap 'kill 0' INT TERM; \
+	( $(BACKEND) $(UV) run uvicorn ledgerlens.api.app:app --reload --port 8000 ) & \
+	( $(WEB) $(PNPM) dev ) & \
+	wait
