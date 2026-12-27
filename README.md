@@ -89,6 +89,17 @@ With `OIDC_PROVIDER=mock` (local and test only) the API serves an OIDC provider 
 
 Groups map to roles and departments through `backend/ledgerlens/core/auth/group_mapping.default.json` (override with `OIDC_GROUP_MAPPING_FILE`). The departments are `IT` and `OPS` (Operations). Admin and Finance see every department. `make seed` provisions the five users ahead of their first sign-in. The signing key is kept in `.local/mock-oidc/` so tokens survive restarts.
 
+In the web app (http://localhost:5173 after `make dev`, or 5174 if 5173 is busy) choose **Sign in with single sign-on**, then pick a user on the mock provider page. The sidebar shows only the areas the role can open:
+
+| Role | Menu |
+| --- | --- |
+| Admin | Dashboard, Contracts, Review queue, Invoices, Exceptions, Budget, Vendors, Search, Chat, Alerts, Admin |
+| Owner | Everything except Exceptions and Admin |
+| Finance | Everything except Admin |
+| Viewer | Dashboard, Contracts, Vendors, Search, Chat |
+
+The menu and route guards come from the `permissions` in `/api/v1/me` (area permissions in `backend/ledgerlens/core/authz.py`); opening an area outside the role shows a 403 page. In local and test, the API accepts CORS requests from any loopback origin, so other dev ports work. Optional web settings are in `web/.env.example`. `make e2e` starts its own API on port 8013 and web server on 5180 (Postgres must be startable with `make up`).
+
 ## Everyday commands
 
 | Command | What it does |

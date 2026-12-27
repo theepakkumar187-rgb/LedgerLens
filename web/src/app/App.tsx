@@ -1,18 +1,27 @@
-import { MantineProvider, Stack, Text, Title } from '@mantine/core';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
-import { cssVariablesResolver, theme } from './theme';
+import { AppProviders } from './AppProviders';
+import { ShellSkeleton } from './layout/ShellSkeleton';
+import { routes } from './routes';
+
+const router = createBrowserRouter(routes, {
+  future: {
+    v7_relativeSplatPath: true,
+    v7_fetcherPersist: true,
+    v7_normalizeFormMethod: true,
+    v7_partialHydration: true,
+    v7_skipActionErrorRevalidation: true,
+  },
+});
 
 export function App() {
   return (
-    <MantineProvider
-      theme={theme}
-      cssVariablesResolver={cssVariablesResolver}
-      defaultColorScheme="light"
-    >
-      <Stack component="main" p="xl" gap="xs">
-        <Title order={1}>LedgerLens</Title>
-        <Text c="dimmed">Contracts and invoices, with sources.</Text>
-      </Stack>
-    </MantineProvider>
+    <AppProviders>
+      <RouterProvider
+        router={router}
+        future={{ v7_startTransition: true }}
+        fallbackElement={<ShellSkeleton />}
+      />
+    </AppProviders>
   );
 }

@@ -1,0 +1,81 @@
+/* Status tones with text/background pairs that meet WCAG 2.1 AA (4.5:1) in light and dark. */
+.tone {
+  color: var(--tone-fg);
+  background-color: var(--tone-bg);
+  border: 1px solid var(--tone-bd);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+
+  &[data-tone='success'] {
+    --tone-fg: #1e6b34;
+    --tone-bg: #e6f4ea;
+    --tone-bd: #b7dfc2;
+
+    @mixin dark {
+      --tone-fg: #8fd6a3;
+      --tone-bg: rgba(46, 160, 67, 0.16);
+      --tone-bd: rgba(46, 160, 67, 0.4);
+    }
+  }
+
+  &[data-tone='warning'] {
+    --tone-fg: #7a4a00;
+    --tone-bg: #fff4db;
+    --tone-bd: #f3d48f;
+
+    @mixin dark {
+      --tone-fg: #f2c46d;
+      --tone-bg: rgba(210, 153, 34, 0.16);
+      --tone-bd: rgba(210, 153, 34, 0.4);
+    }
+  }
+
+  &[data-tone='danger'] {
+    --tone-fg: #a61b1b;
+    --tone-bg: #fdecec;
+    --tone-bd: #f3bcbc;
+
+    @mixin dark {
+      --tone-fg: #f4a3a3;
+      --tone-bg: rgba(218, 54, 51, 0.16);
+      --tone-bd: rgba(218, 54, 51, 0.4);
+    }
+  }
+
+  &[data-tone='info'] {
+    --tone-fg: #1f4fa0;
+    --tone-bg: #e8effb;
+    --tone-bd: #bccdf0;
+
+    @mixin dark {
+      --tone-fg: #a8c1f0;
+      --tone-bg: rgba(71, 111, 202, 0.18);
+      --tone-bd: rgba(71, 111, 202, 0.45);
+    }
+  }
+
+  &[data-tone='progress'] {
+    --tone-fg: #5a2ea6;
+    --tone-bg: #f1ebfb;
+    --tone-bd: #d3c2f1;
+
+    @mixin dark {
+      --tone-fg: #c9b5f5;
+      --tone-bg: rgba(137, 87, 229, 0.18);
+      --tone-bd: rgba(137, 87, 229, 0.45);
+    }
+  }
+
+  &[data-tone='neutral'] {
+    --tone-fg: #3d4451;
+    --tone-bg: #eef0f3;
+    --tone-bd: #d5d9df;
+
+    @mixin dark {
+      --tone-fg: #c1c7d0;
+      --tone-bg: rgba(139, 148, 158, 0.14);
+      --tone-bd: rgba(139, 148, 158, 0.35);
+    }
+  }
+}

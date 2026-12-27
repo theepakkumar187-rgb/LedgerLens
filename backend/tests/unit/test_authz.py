@@ -75,6 +75,39 @@ def test_role_permissions() -> None:
     assert "audit:read" not in permissions_for_roles(["Finance"])
 
 
+AREA_PERMISSIONS = [
+    "dashboard:read",
+    "contracts:read",
+    "review:read",
+    "invoices:read",
+    "exceptions:read",
+    "budget:read",
+    "vendors:read",
+    "search:use",
+    "chat:use",
+    "alerts:read",
+    "admin:access",
+]
+
+
+@pytest.mark.parametrize(
+    ("role", "expected"),
+    [
+        ("Admin", set(AREA_PERMISSIONS)),
+        ("Owner", set(AREA_PERMISSIONS) - {"exceptions:read", "admin:access"}),
+        ("Finance", set(AREA_PERMISSIONS) - {"admin:access"}),
+        (
+            "Viewer",
+            {"dashboard:read", "contracts:read", "vendors:read", "search:use", "chat:use"},
+        ),
+    ],
+)
+def test_area_permissions_per_role(role: str, expected: set[str]) -> None:
+    # The web navigation is filtered by these; keep in sync with web/src/app/navigation.ts.
+    granted = set(permissions_for_roles([role])) & set(AREA_PERMISSIONS)
+    assert granted == expected
+
+
 def test_default_group_mapping() -> None:
     mapping = GroupMapping.from_settings(make_settings())
     owner = mapping.map_groups(["LL-Owners-IT", "Unknown-Group"])

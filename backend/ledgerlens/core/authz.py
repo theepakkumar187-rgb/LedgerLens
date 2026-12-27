@@ -80,6 +80,28 @@ register_permission("jobs:read", "Read jobs you started (Admin: all jobs)", ROLE
 register_permission("jobs:manage", "Retry dead-lettered jobs", ["Admin"])
 register_permission("audit:read", "Read the audit and access logs", ["Admin"])
 
+# Area permissions. The web app builds its navigation and route guards from the permissions in
+# /api/v1/me, so each functional area has a read permission from the start. Feature modules reuse
+# these names on their read routes and add finer write permissions next to them.
+_ALL = ROLES
+register_permission("dashboard:read", "See the dashboard", _ALL)
+register_permission("contracts:read", "Read contracts in your departments", _ALL)
+register_permission(
+    "review:read", "Work the extraction review queue", ["Admin", "Owner", "Finance"]
+)
+register_permission(
+    "invoices:read", "Read invoices in your departments", ["Admin", "Owner", "Finance"]
+)
+register_permission("exceptions:read", "Read invoice matching exceptions", ["Admin", "Finance"])
+register_permission(
+    "budget:read", "Read budget lines and allocations", ["Admin", "Owner", "Finance"]
+)
+register_permission("vendors:read", "Read vendors", _ALL)
+register_permission("search:use", "Search documents you can see", _ALL)
+register_permission("chat:use", "Ask questions about documents you can see", _ALL)
+register_permission("alerts:read", "Read renewal and budget alerts", ["Admin", "Owner", "Finance"])
+register_permission("admin:access", "Open the administration area", ["Admin"])
+
 
 class PermissionRequirement:
     """FastAPI dependency that authenticates the caller and checks one permission.

@@ -1,0 +1,68 @@
+.wrapper {
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+}
+
+.toolbar {
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  border-bottom: 1px solid var(--ll-border);
+  min-height: 48px;
+}
+
+.selectionBar {
+  padding: 6px var(--mantine-spacing-sm);
+  border-bottom: 1px solid var(--ll-border);
+  background: var(--ll-nav-active-bg);
+}
+
+.scroll {
+  max-height: var(--ll-table-max-height, none);
+  overflow: auto;
+}
+
+.table {
+  & thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--ll-table-header-bg);
+  }
+
+  & th {
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+    color: var(--mantine-color-dimmed);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--ll-border);
+  }
+
+  & td {
+    vertical-align: middle;
+  }
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  color: inherit;
+  border-radius: var(--mantine-radius-sm);
+  padding: 2px 4px;
+  margin: -2px -4px;
+
+  &:hover {
+    color: var(--mantine-color-text);
+  }
+}
+
+.footer {
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  border-top: 1px solid var(--ll-border);
+}

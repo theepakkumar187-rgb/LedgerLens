@@ -1,0 +1,53 @@
+import type { Me } from '../app/auth/sessionContext';
+
+const BASE = [
+  'me:read',
+  'jobs:read',
+  'dashboard:read',
+  'contracts:read',
+  'vendors:read',
+  'search:use',
+  'chat:use',
+];
+
+// Mirrors backend/ledgerlens/core/authz.py (tested there by test_area_permissions_per_role).
+export const ROLE_PERMISSIONS: Record<string, string[]> = {
+  Admin: [
+    ...BASE,
+    'jobs:manage',
+    'audit:read',
+    'review:read',
+    'invoices:read',
+    'exceptions:read',
+    'budget:read',
+    'alerts:read',
+    'admin:access',
+  ],
+  Owner: [...BASE, 'review:read', 'invoices:read', 'budget:read', 'alerts:read'],
+  Finance: [
+    ...BASE,
+    'review:read',
+    'invoices:read',
+    'exceptions:read',
+    'budget:read',
+    'alerts:read',
+  ],
+  Viewer: [...BASE],
+};
+
+export function makeMe(role: keyof typeof ROLE_PERMISSIONS, overrides: Partial<Me> = {}): Me {
+  const all = role === 'Admin' || role === 'Finance';
+  return {
+    id: '01890000-0000-7000-8000-000000000001',
+    subject: `mock|${role.toLowerCase()}`,
+    email: `${role.toLowerCase()}@ledgerlens.example`,
+    displayName: `${role} User`,
+    roles: [role],
+    departments: all
+      ? []
+      : [{ id: '01890000-0000-7000-8000-0000000000aa', code: 'IT', name: 'IT' }],
+    allDepartments: all,
+    permissions: ROLE_PERMISSIONS[role] ?? [],
+    ...overrides,
+  };
+}

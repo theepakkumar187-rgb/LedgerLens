@@ -2,13 +2,27 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+// The dev server proxies the API so the app calls it same-origin. E2E points it at its own API.
+const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:8000';
+
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
     proxy: {
-      '/api': 'http://localhost:8000',
-      '/health': 'http://localhost:8000',
+      '/api': apiTarget,
+      '/health': apiTarget,
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          mantine: ['@mantine/core', '@mantine/hooks', '@mantine/notifications', '@mantine/modals'],
+          query: ['@tanstack/react-query', 'openapi-fetch', 'oidc-client-ts'],
+        },
+      },
     },
   },
   test: {

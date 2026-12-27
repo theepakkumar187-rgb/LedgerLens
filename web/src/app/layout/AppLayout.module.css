@@ -1,0 +1,95 @@
+.header {
+  background: var(--ll-surface);
+  border-bottom: 1px solid var(--ll-border);
+}
+
+.navbar {
+  background: var(--ll-surface);
+  border-right: 1px solid var(--ll-border);
+  transition: width 150ms ease;
+}
+
+.main {
+  background: var(--ll-app-bg);
+  min-height: 100vh;
+}
+
+.content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-xl) var(--mantine-spacing-xl);
+
+  @media (max-width: $mantine-breakpoint-md) {
+    padding: var(--mantine-spacing-md);
+  }
+}
+
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mantine-color-dimmed);
+  padding: 0 var(--mantine-spacing-xs);
+  margin: var(--mantine-spacing-md) 0 4px;
+}
+
+.navLink {
+  border-radius: var(--mantine-radius-md);
+  color: var(--mantine-color-text);
+  font-weight: 500;
+  padding: 7px 10px;
+  margin-bottom: 2px;
+
+  &[data-active] {
+    background: var(--ll-nav-active-bg);
+    color: var(--ll-nav-active-fg);
+    font-weight: 600;
+  }
+
+  &[data-active]:hover {
+    background: var(--ll-nav-active-bg);
+  }
+}
+
+.navLinkCollapsed {
+  justify-content: center;
+  padding: 8px;
+}
+
+.skipLink {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 1000;
+  padding: 8px 12px;
+  background: var(--mantine-color-brand-8);
+  color: #fff;
+  border-radius: var(--mantine-radius-md);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: 8px;
+  }
+}
+
+.envBadge {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.userText {
+  @media (max-width: $mantine-breakpoint-md) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.searchKbd {
+  font-size: 11px;
+}

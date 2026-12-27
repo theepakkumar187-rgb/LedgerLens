@@ -95,6 +95,13 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
+        # Local and test: any loopback origin (Vite may pick another port when 5173 is busy, and
+        # e2e uses its own port). Staging and production use the explicit allow list only.
+        allow_origin_regex=(
+            r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
+            if settings.app_env in ("local", "test")
+            else None
+        ),
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=[

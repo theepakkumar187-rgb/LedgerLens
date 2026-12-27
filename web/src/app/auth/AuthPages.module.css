@@ -1,0 +1,40 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
+  background: var(--ll-app-bg);
+
+  @media (max-width: $mantine-breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brandPanel {
+  background: linear-gradient(160deg, #1b2f5e 0%, #24478f 55%, #3153a1 100%);
+  color: #fff;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @media (max-width: $mantine-breakpoint-md) {
+    display: none;
+  }
+}
+
+.brandText {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--ll-surface);
+}
+
+.featureIcon {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}

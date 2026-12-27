@@ -124,7 +124,7 @@ record: ## Refresh recorded model responses (needs ANTHROPIC_API_KEY)
 	$(BACKEND) MODEL_PROVIDER=anthropic RECORD_MODE=1 $(UV) run pytest -m eval tests/eval
 
 .PHONY: e2e
-e2e: ## Run Playwright end-to-end tests
+e2e: up ## Run Playwright end-to-end tests (starts its own API on :8013 and web on :5180)
 	$(WEB) $(PNPM) e2e
 
 .PHONY: openapi
