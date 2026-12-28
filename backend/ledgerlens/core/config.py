@@ -139,8 +139,23 @@ class Settings(BaseSettings):
     mail_smtp_host: str = "localhost"
     mail_smtp_port: int = 1025
     mail_from: str = "ledgerlens@example.com"
-    # Teams messages are logged until a webhook connector is configured (Phase 7).
+    # Teams messages are only logged; a Teams webhook sender is not built yet.
     teams_backend: Literal["log"] = "log"
+
+    # Connectors. The SharePoint/OneDrive, mailbox, ManageEngine and PPM connectors replay the
+    # fixture files in connector_fixtures_path until real credentials exist; the drop-folder
+    # connector reads PDFs from a folder per connector under connector_drop_folder_path.
+    connector_fixtures_path: str = "samples/connectors"
+    # Files the fixtures refer to (the generated samples, `make samples`).
+    connector_fixture_files_path: str = "samples/out"
+    connector_drop_folder_path: str = ".local/drop-folder"
+    # Seconds to wait when a source answers 429 without a Retry-After header.
+    connector_default_retry_after_seconds: int = 60
+    # Pages listed per sync run (guards against a source that never stops paging).
+    connector_max_pages_per_run: int = 200
+
+    # Retention: at most this many rules (one per document type).
+    retention_max_rules: int = 10
 
     # Worker
     worker_poll_interval_seconds: float = 1.0

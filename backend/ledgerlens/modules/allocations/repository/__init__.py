@@ -431,3 +431,25 @@ def confirmed_examples(
         .mappings()
         .all()
     )
+
+
+# --------------------------------------------------------------------------- monthly burn export
+
+
+def ledger_by_line_and_invoice(
+    conn: Connection, fiscal_year: str, department_id: uuid.UUID | None
+) -> list[RowMapping]:
+    """Net ledger amount per budget line and invoice for a fiscal year (RLS applies)."""
+    return list(
+        conn.execute(
+            text(
+                "SELECT line_key, invoice_id, department_id, currency, sum(amount) AS spent,"
+                " min(posted_at) AS first_posted_at FROM allocation_ledger"
+                " WHERE fiscal_year = :fy AND (CAST(:dep AS uuid) IS NULL OR department_id = :dep)"
+                " GROUP BY line_key, invoice_id, department_id, currency"
+            ),
+            {"fy": fiscal_year, "dep": department_id},
+        )
+        .mappings()
+        .all()
+    )

@@ -8,11 +8,12 @@ import time
 from typing import Any
 
 from ledgerlens.core.auth.mapping import GroupMapping
-from ledgerlens.core.auth.principal import Principal
+from ledgerlens.core.auth.principal import Department, Principal
 from ledgerlens.core.auth.tokens import TokenVerifier
 from ledgerlens.core.auth.users import (
     all_departments,
     departments_by_code,
+    local_grants,
     sync_roles,
     upsert_user,
 )
@@ -71,15 +72,30 @@ class Authenticator:
                     continue
                 grants.add((grant.role, by_code.get(grant.department or "")))
             sync_roles(conn, user_id, grants)
-            departments = all_departments(conn) if mapped.all_departments else scoped
+            roles = set(mapped.roles)
+            all_departments_flag = mapped.all_departments
+            extra: dict[Any, Department] = {}
+            # Local overrides (Admin > Users and roles) add roles and departments on top of the
+            # IdP groups. They are audited when granted or revoked.
+            for role, department in local_grants(conn, user_id):
+                roles.add(role)
+                if role in self.mapping.all_department_roles:
+                    all_departments_flag = True
+                if department is not None:
+                    extra[department.id] = department
+            if all_departments_flag:
+                departments = all_departments(conn)
+            else:
+                merged = {d.id: d for d in scoped} | extra
+                departments = sorted(merged.values(), key=lambda d: d.code)
         return Principal(
             user_id=user_id,
             subject=subject,
             email=email,
             display_name=name,
-            roles=mapped.roles,
+            roles=frozenset(roles),
             departments=tuple(departments),
-            all_departments=mapped.all_departments,
+            all_departments=all_departments_flag,
         )
 
     def clear_cache(self) -> None:

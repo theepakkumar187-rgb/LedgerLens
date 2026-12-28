@@ -333,7 +333,8 @@ function RuleCard({
   );
 }
 
-export function NotificationRulesPage() {
+/** The rules list with its editor; used by the Alerts rules page and by Admin. */
+export function NotificationRulesManager({ embedded = false }: { embedded?: boolean }) {
   const { can } = useSession();
   const canManage = can('alerts:manage');
   const query = useRules();
@@ -343,36 +344,48 @@ export function NotificationRulesPage() {
   const [archiving, setArchiving] = useState<Rule | null>(null);
   const rules = query.data?.items ?? [];
   const max = query.data?.maxRules ?? 25;
+  const newRule = canManage ? (
+    <Button
+      leftSection={<IconBellPlus size={16} aria-hidden />}
+      onClick={() => setCreating(true)}
+      disabled={rules.length >= max}
+    >
+      New rule
+    </Button>
+  ) : null;
+  const count = query.data ? (
+    <Badge variant="light" color="gray" radius="sm">
+      {rules.length} of {max}
+    </Badge>
+  ) : null;
 
   return (
     <>
-      <PageHeader
-        title="Notification rules"
-        description={`Who hears about which renewals and notice deadlines, and when. Up to ${max} rules.`}
-        badge={
-          query.data ? (
-            <Badge variant="light" color="gray" radius="sm">
-              {rules.length} of {max}
-            </Badge>
-          ) : null
-        }
-        actions={
-          <>
-            <Button component={Link} to="/alerts" variant="default">
-              Back to alerts
-            </Button>
-            {canManage ? (
-              <Button
-                leftSection={<IconBellPlus size={16} aria-hidden />}
-                onClick={() => setCreating(true)}
-                disabled={rules.length >= max}
-              >
-                New rule
+      {embedded ? (
+        <Group justify="space-between" mb="sm">
+          <Group gap="xs">
+            <Text size="sm" c="dimmed">
+              Who hears about which renewals and notice deadlines, and when.
+            </Text>
+            {count}
+          </Group>
+          {newRule}
+        </Group>
+      ) : (
+        <PageHeader
+          title="Notification rules"
+          description={`Who hears about which renewals and notice deadlines, and when. Up to ${max} rules.`}
+          badge={count}
+          actions={
+            <>
+              <Button component={Link} to="/alerts" variant="default">
+                Back to alerts
               </Button>
-            ) : null}
-          </>
-        }
-      />
+              {newRule}
+            </>
+          }
+        />
+      )}
       {query.error ? (
         <ProblemAlert error={query.error} onRetry={() => void query.refetch()} />
       ) : null}
@@ -419,4 +432,8 @@ export function NotificationRulesPage() {
       />
     </>
   );
+}
+
+export function NotificationRulesPage() {
+  return <NotificationRulesManager />;
 }

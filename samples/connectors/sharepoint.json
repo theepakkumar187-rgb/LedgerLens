@@ -1,0 +1,43 @@
+{
+  "kind": "sharepoint",
+  "description": "Mock of the Microsoft Graph delta API for the IT Contracts document library. Changes are numbered; the delta token is delta:<last change>. Tokens older than oldestValidChange answer 410 (full resync). The access token expires every tokenLifetimeCalls calls.",
+  "drive": "b!it-contracts-library",
+  "pageSize": 2,
+  "tokenLifetimeCalls": 3,
+  "oldestValidChange": 0,
+  "changes": [
+    {
+      "change": 1,
+      "id": "01SP7QUANTIX",
+      "name": "C07-quantix-analytics-licence.pdf",
+      "eTag": "\"{6A1F07},1\"",
+      "file": "contracts/C07-quantix-analytics-licence.pdf"
+    },
+    {
+      "change": 2,
+      "id": "01SP10SENTINEL",
+      "name": "C10-sentinel-endpoint-security.pdf",
+      "eTag": "\"{6A1F10},1\"",
+      "file": "contracts/C10-sentinel-endpoint-security.pdf"
+    },
+    {
+      "change": 3,
+      "id": "01SPNOTES",
+      "name": "renewal-notes.txt",
+      "eTag": "\"{6A1F99},1\"",
+      "file": "contracts/C10-sentinel-endpoint-security.pdf"
+    },
+    {
+      "change": 4,
+      "id": "01SP10SENTINEL",
+      "name": "C10-sentinel-endpoint-security.pdf",
+      "eTag": "\"{6A1F10},2\"",
+      "file": "contracts/C10-sentinel-endpoint-security.pdf"
+    },
+    {
+      "change": 5,
+      "id": "01SPNOTES",
+      "deleted": true
+    }
+  ]
+}

@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+    "/api/v1/access-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Access log (who opened which document, search and chat sources), newest first */
+        get: operations["access_log_api_v1_access_log_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/access-log/filters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Actions and resource types that appear in the access log */
+        get: operations["access_filters_api_v1_access_log_filters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/alert-queues/{queue}": {
         parameters: {
             query?: never;
@@ -259,6 +293,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/audit-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit log (every change), newest first, with filters */
+        get: operations["audit_log_api_v1_audit_log_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit-log/filters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Actions and entity types that appear in the audit log */
+        get: operations["audit_filters_api_v1_audit_log_filters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/budget-balances": {
         parameters: {
             query?: never;
@@ -302,6 +370,23 @@ export interface paths {
         };
         /** Budget, spent and remaining per department and currency for a fiscal year */
         get: operations["budget_burn_api_v1_budget_burn_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/budget-burn/monthly-export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Monthly budget burn per line as CSV (streamed; only your departments; audited) */
+        get: operations["export_monthly_burn_api_v1_budget_burn_monthly_export_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -511,6 +596,92 @@ export interface paths {
         put?: never;
         /** Ask a question; the answer streams as Server-Sent Events */
         post: operations["post_message_api_v1_chat_conversations__conversation_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connectors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Connectors with their sync status */
+        get: operations["list_connectors_api_v1_connectors_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connectors/{connector_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One connector */
+        get: operations["get_connector_api_v1_connectors__connector_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Enable or disable a connector, or change its sync interval (If-Match required) */
+        patch: operations["update_connector_api_v1_connectors__connector_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/connectors/{connector_id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Items seen by a connector, newest first */
+        get: operations["list_items_api_v1_connectors__connector_id__items_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connectors/{connector_id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recent sync runs with their counts and errors */
+        get: operations["list_runs_api_v1_connectors__connector_id__runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/connectors/{connector_id}/syncs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a sync now (returns the job; a sync already running is returned) */
+        post: operations["start_sync_api_v1_connectors__connector_id__syncs_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -790,6 +961,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/external-projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Projects and project codes synced from the PPM system */
+        get: operations["list_projects_api_v1_external_projects_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/group-mappings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** IdP groups and the role and department each one grants */
+        get: operations["group_mappings_api_v1_group_mappings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/import-templates": {
         parameters: {
             query?: never;
@@ -833,6 +1038,23 @@ export interface paths {
         };
         /** Invoice with lines, arithmetic checks, verified sources and allocation */
         get: operations["get_invoice_api_v1_invoices__invoice_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** All jobs with status, retries and dead-letter reasons, newest first */
+        get: operations["list_jobs_api_v1_jobs_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -892,6 +1114,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/llm-usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Model calls, tokens and spend by day and by prompt */
+        get: operations["llm_usage_api_v1_llm_usage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me": {
         parameters: {
             query?: never;
@@ -940,6 +1179,59 @@ export interface paths {
         post?: never;
         /** Archive a notification rule (If-Match required; nothing is deleted) */
         delete: operations["archive_rule_api_v1_notification_rules__rule_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/retention-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retention rules (one per document type) with what each would archive now */
+        get: operations["list_retention_rules_api_v1_retention_rules_get"];
+        put?: never;
+        /** Add a retention rule */
+        post: operations["create_retention_rule_api_v1_retention_rules_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/retention-rules/{rule_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change a retention rule (If-Match required) */
+        put: operations["update_retention_rule_api_v1_retention_rules__rule_id__put"];
+        post?: never;
+        /** Archive a retention rule (If-Match required; nothing is deleted) */
+        delete: operations["archive_retention_rule_api_v1_retention_rules__rule_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/retention-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run retention now (it also runs every day); archives, never deletes */
+        post: operations["run_retention_api_v1_retention_runs_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1008,6 +1300,74 @@ export interface paths {
         /** Re-embed or rebuild the search index (runs in a job) */
         post: operations["rebuild_index_api_v1_search_index_rebuilds_post"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Users with their active roles (from IdP groups and local overrides) */
+        get: operations["list_users_api_v1_users_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One user with the full history of role grants */
+        get: operations["get_user_api_v1_users__user_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/role-grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a local role override (audited; takes effect at the user's next request) */
+        post: operations["grant_role_api_v1_users__user_id__role_grants_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/role-grants/{grant_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke a local role override (IdP grants change in the IdP; nothing is deleted) */
+        delete: operations["revoke_role_api_v1_users__user_id__role_grants__grant_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1171,6 +1531,48 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AccessEntryOut */
+        AccessEntryOut: {
+            /** Action */
+            action: string;
+            /** Departmentid */
+            departmentId: string | null;
+            /** Departmentname */
+            departmentName: string | null;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Occurredat
+             * Format: date-time
+             */
+            occurredAt: string;
+            /** Requestid */
+            requestId: string | null;
+            /** Resourceid */
+            resourceId: string | null;
+            /** Resourcetype */
+            resourceType: string;
+            /** Useremail */
+            userEmail: string | null;
+            /** Userid */
+            userId: string | null;
+            /** Username */
+            userName: string | null;
+        };
+        /** AccessPage */
+        AccessPage: {
+            /** Items */
+            items: components["schemas"]["AccessEntryOut"][];
+            /** Nextcursor */
+            nextCursor: string | null;
+        };
         /** AlertList */
         AlertList: {
             /** Items */
@@ -1388,6 +1790,50 @@ export interface components {
             updatedAt: string;
             /** Vendorid */
             vendorId: string | null;
+        };
+        /** AuditEntryOut */
+        AuditEntryOut: {
+            /** Action */
+            action: string;
+            /** Actoremail */
+            actorEmail: string | null;
+            /** Actorname */
+            actorName: string | null;
+            /** Actoruserid */
+            actorUserId: string | null;
+            /** After */
+            after?: unknown;
+            /** Before */
+            before?: unknown;
+            /** Departmentid */
+            departmentId: string | null;
+            /** Departmentname */
+            departmentName: string | null;
+            /** Entityid */
+            entityId: string | null;
+            /** Entitytype */
+            entityType: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Occurredat
+             * Format: date-time
+             */
+            occurredAt: string;
+            /** Requestid */
+            requestId: string | null;
+            /** Traceid */
+            traceId: string | null;
+        };
+        /** AuditPage */
+        AuditPage: {
+            /** Items */
+            items: components["schemas"]["AuditEntryOut"][];
+            /** Nextcursor */
+            nextCursor: string | null;
         };
         /** BalanceList */
         BalanceList: {
@@ -1879,6 +2325,164 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** ConnectorItemOut */
+        ConnectorItemOut: {
+            /** Detail */
+            detail: string | null;
+            /** Documentid */
+            documentId: string | null;
+            /** Externalid */
+            externalId: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Itemkind
+             * @enum {string}
+             */
+            itemKind: "file" | "record";
+            /**
+             * Lastseenat
+             * Format: date-time
+             */
+            lastSeenAt: string;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "imported" | "duplicate" | "skipped" | "failed" | "deleted" | "synced";
+            /** Version */
+            version: string;
+        };
+        /** ConnectorItemPage */
+        ConnectorItemPage: {
+            /** Items */
+            items: components["schemas"]["ConnectorItemOut"][];
+            /** Nextcursor */
+            nextCursor: string | null;
+        };
+        /** ConnectorList */
+        ConnectorList: {
+            /** Items */
+            items: components["schemas"]["ConnectorOut"][];
+        };
+        /** ConnectorOut */
+        ConnectorOut: {
+            /** Consecutivefailures */
+            consecutiveFailures: number;
+            /** Departmentid */
+            departmentId: string | null;
+            /** Departmentname */
+            departmentName: string | null;
+            /** Description */
+            description: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Etag */
+            etag: string;
+            /** Fullresyncs */
+            fullResyncs: number;
+            /**
+             * Hascursor
+             * @description False until the first full sync has finished
+             */
+            hasCursor: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Importeditems */
+            importedItems: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "drop_folder" | "sharepoint" | "mailbox" | "manageengine" | "ppm";
+            /** Lasterror */
+            lastError: string | null;
+            /** Lasterrorcode */
+            lastErrorCode: string | null;
+            /** Lastfullresyncat */
+            lastFullResyncAt: string | null;
+            /** Lastsuccessat */
+            lastSuccessAt: string | null;
+            /** Lastsyncfinishedat */
+            lastSyncFinishedAt: string | null;
+            /** Lastsyncstartedat */
+            lastSyncStartedAt: string | null;
+            /** Name */
+            name: string;
+            /** Nextsyncat */
+            nextSyncAt: string | null;
+            /** Seenitems */
+            seenItems: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "idle" | "syncing" | "ok" | "throttled" | "degraded" | "error";
+            /** Syncintervalminutes */
+            syncIntervalMinutes: number;
+            /** Tokenrefreshes */
+            tokenRefreshes: number;
+        };
+        /** ConnectorPatch */
+        ConnectorPatch: {
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Syncintervalminutes */
+            syncIntervalMinutes?: number | null;
+        };
+        /** ConnectorRunList */
+        ConnectorRunList: {
+            /** Items */
+            items: components["schemas"]["ConnectorRunOut"][];
+        };
+        /** ConnectorRunOut */
+        ConnectorRunOut: {
+            /** Error */
+            error: string | null;
+            /** Errorcode */
+            errorCode: string | null;
+            /** Finishedat */
+            finishedAt: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Jobid */
+            jobId: string | null;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "delta" | "full";
+            /**
+             * Startedat
+             * Format: date-time
+             */
+            startedAt: string;
+            /** Stats */
+            stats: {
+                [key: string]: number;
+            };
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "running" | "succeeded" | "failed" | "throttled";
+            /**
+             * Trigger
+             * @enum {string}
+             */
+            trigger: "schedule" | "manual";
+        };
         /** ContractList */
         ContractList: {
             /** Items */
@@ -2346,6 +2950,36 @@ export interface components {
             /** Uploadedby */
             uploadedBy: string | null;
         };
+        /** ExternalProjectList */
+        ExternalProjectList: {
+            /** Items */
+            items: components["schemas"]["ExternalProjectOut"][];
+        };
+        /** ExternalProjectOut */
+        ExternalProjectOut: {
+            /** Code */
+            code: string;
+            /** Departmentcode */
+            departmentCode: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Lastsyncedat
+             * Format: date-time
+             */
+            lastSyncedAt: string;
+            /** Manager */
+            manager: string | null;
+            /** Name */
+            name: string;
+            /** Sourceversion */
+            sourceVersion: string;
+            /** Status */
+            status: string;
+        };
         /** FieldList */
         FieldList: {
             /** Items */
@@ -2430,6 +3064,58 @@ export interface components {
              * @description Typed value for the field; null clears it
              */
             value: boolean | number | string | components["schemas"]["MoneyModel"] | null;
+        };
+        /** GrantHistoryOut */
+        GrantHistoryOut: {
+            /** Departmentcode */
+            departmentCode: string | null;
+            /** Departmentid */
+            departmentId: string | null;
+            /** Departmentname */
+            departmentName: string | null;
+            /**
+             * Grantedat
+             * Format: date-time
+             */
+            grantedAt: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Revokedat */
+            revokedAt: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "Admin" | "Owner" | "Finance" | "Viewer";
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "idp" | "local";
+        };
+        /** GroupMappingList */
+        GroupMappingList: {
+            /** Alldepartmentroles */
+            allDepartmentRoles: ("Admin" | "Owner" | "Finance" | "Viewer")[];
+            /** Departments */
+            departments: components["schemas"]["DepartmentOut"][];
+            /** Items */
+            items: components["schemas"]["GroupMappingOut"][];
+        };
+        /** GroupMappingOut */
+        GroupMappingOut: {
+            /** Departmentcode */
+            departmentCode: string | null;
+            /** Group */
+            group: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "Admin" | "Owner" | "Finance" | "Viewer";
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -2806,6 +3492,19 @@ export interface components {
              */
             updatedAt: string;
         };
+        /** JobPage */
+        JobPage: {
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Items */
+            items: components["schemas"]["JobSummaryOut"][];
+            /** Jobtypes */
+            jobTypes: string[];
+            /** Nextcursor */
+            nextCursor: string | null;
+        };
         /** JobProgress */
         JobProgress: {
             /**
@@ -2823,6 +3522,56 @@ export interface components {
              * @default 0
              */
             total: number;
+        };
+        /** JobSummaryOut */
+        JobSummaryOut: {
+            /** Attempts */
+            attempts: number;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Deadletterreason */
+            deadLetterReason: string | null;
+            /** Finishedat */
+            finishedAt: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Jobtype */
+            jobType: string;
+            /** Lasterror */
+            lastError: string | null;
+            /** Maxattempts */
+            maxAttempts: number;
+            /**
+             * Nextrunat
+             * Format: date-time
+             */
+            nextRunAt: string;
+            /** Priority */
+            priority: number;
+            /** Progressmessage */
+            progressMessage: string;
+            /** Requestedby */
+            requestedBy: string | null;
+            /** Requestedbyname */
+            requestedByName: string | null;
+            /** Startedat */
+            startedAt: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "succeeded" | "dead" | "cancelled";
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
         };
         /** LedgerEntryOut */
         LedgerEntryOut: {
@@ -2883,6 +3632,13 @@ export interface components {
         LiveResponse: {
             /** Status */
             status: string;
+        };
+        /** LogFilters */
+        LogFilters: {
+            /** Actions */
+            actions: string[];
+            /** Types */
+            types: string[];
         };
         /** MappingIn */
         MappingIn: {
@@ -3305,6 +4061,91 @@ export interface components {
             /** Withindays */
             withinDays: number;
         };
+        /** RetentionRuleIn */
+        RetentionRuleIn: {
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Documenttype
+             * @enum {string}
+             */
+            documentType: "contract" | "invoice" | "purchase_order" | "other";
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /** Retaindays */
+            retainDays: number;
+        };
+        /** RetentionRuleList */
+        RetentionRuleList: {
+            /** Documenttypes */
+            documentTypes: ("contract" | "invoice" | "purchase_order" | "other")[];
+            /** Items */
+            items: components["schemas"]["RetentionRuleOut"][];
+            /** Maxrules */
+            maxRules: number;
+        };
+        /** RetentionRuleOut */
+        RetentionRuleOut: {
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Description */
+            description: string;
+            /**
+             * Documenttype
+             * @enum {string}
+             */
+            documentType: "contract" | "invoice" | "purchase_order" | "other";
+            /**
+             * Eligiblenow
+             * @description Documents the rule would archive if it ran now
+             */
+            eligibleNow: number;
+            /** Enabled */
+            enabled: boolean;
+            /** Etag */
+            etag: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Retaindays */
+            retainDays: number;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
+        /** RetentionRuleUpdate */
+        RetentionRuleUpdate: {
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Retaindays */
+            retainDays: number;
+        };
+        /** RetentionRunAccepted */
+        RetentionRunAccepted: {
+            /**
+             * Jobid
+             * Format: uuid
+             */
+            jobId: string;
+        };
         /** ReviewItemOut */
         ReviewItemOut: {
             /**
@@ -3367,6 +4208,58 @@ export interface components {
             title: string | null;
             /** Vendorname */
             vendorName: string | null;
+        };
+        /** RoleGrantCreated */
+        RoleGrantCreated: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /** RoleGrantIn */
+        RoleGrantIn: {
+            /** Departmentid */
+            departmentId?: string | null;
+            /**
+             * Reason
+             * @description Why the override is needed
+             */
+            reason: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "Admin" | "Owner" | "Finance" | "Viewer";
+        };
+        /** RoleGrantOut */
+        RoleGrantOut: {
+            /** Departmentcode */
+            departmentCode: string | null;
+            /** Departmentid */
+            departmentId: string | null;
+            /** Departmentname */
+            departmentName: string | null;
+            /**
+             * Grantedat
+             * Format: date-time
+             */
+            grantedAt: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "Admin" | "Owner" | "Finance" | "Viewer";
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "idp" | "local";
         };
         /** RuleIn */
         RuleIn: {
@@ -3696,6 +4589,14 @@ export interface components {
             /** Lines */
             lines: components["schemas"]["SummaryLineOut"][];
         };
+        /** SyncAccepted */
+        SyncAccepted: {
+            /**
+             * Jobid
+             * Format: uuid
+             */
+            jobId: string;
+        };
         /** TemplateList */
         TemplateList: {
             /** Items */
@@ -3767,6 +4668,141 @@ export interface components {
              * Format: uuid
              */
             jobId: string;
+        };
+        /** UsageDay */
+        UsageDay: {
+            /** Calls */
+            calls: number;
+            /** Costusd */
+            costUsd: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Inputtokens */
+            inputTokens: number;
+            /** Outputtokens */
+            outputTokens: number;
+        };
+        /** UsageOut */
+        UsageOut: {
+            /** Byday */
+            byDay: components["schemas"]["UsageDay"][];
+            /** Byprompt */
+            byPrompt: components["schemas"]["UsagePrompt"][];
+            /** Dailyspendcapusd */
+            dailySpendCapUsd: string;
+            /** Days */
+            days: number;
+            /**
+             * Provider
+             * @description anthropic (live), recorded or fake
+             */
+            provider: string;
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /** Spenttodayusd */
+            spentTodayUsd: string;
+            totals: components["schemas"]["UsageTotals"];
+        };
+        /** UsagePrompt */
+        UsagePrompt: {
+            /** Avglatencyms */
+            avgLatencyMs: number;
+            /** Calls */
+            calls: number;
+            /** Costusd */
+            costUsd: string;
+            /** Errors */
+            errors: number;
+            /** Inputtokens */
+            inputTokens: number;
+            /** Modelid */
+            modelId: string;
+            /** Outputtokens */
+            outputTokens: number;
+            /** Promptname */
+            promptName: string;
+            /** Promptversion */
+            promptVersion: string;
+            /** Provider */
+            provider: string;
+        };
+        /** UsageTotals */
+        UsageTotals: {
+            /** Avglatencyms */
+            avgLatencyMs: number;
+            /** Cachereadtokens */
+            cacheReadTokens: number;
+            /** Cachewritetokens */
+            cacheWriteTokens: number;
+            /** Calls */
+            calls: number;
+            /** Costusd */
+            costUsd: string;
+            /** Errors */
+            errors: number;
+            /** Inputtokens */
+            inputTokens: number;
+            /** Outputtokens */
+            outputTokens: number;
+        };
+        /** UserDetail */
+        UserDetail: {
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Displayname */
+            displayName: string;
+            /** Email */
+            email: string;
+            /** Grants */
+            grants: components["schemas"]["RoleGrantOut"][];
+            /** History */
+            history: components["schemas"]["GrantHistoryOut"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lastloginat */
+            lastLoginAt: string | null;
+            /** Subject */
+            subject: string;
+        };
+        /** UserList */
+        UserList: {
+            /** Items */
+            items: components["schemas"]["UserOut"][];
+        };
+        /** UserOut */
+        UserOut: {
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Displayname */
+            displayName: string;
+            /** Email */
+            email: string;
+            /** Grants */
+            grants: components["schemas"]["RoleGrantOut"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lastloginat */
+            lastLoginAt: string | null;
+            /** Subject */
+            subject: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -3987,6 +5023,67 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    access_log_api_v1_access_log_get: {
+        parameters: {
+            query?: {
+                userId?: string | null;
+                /** @description Action prefix */
+                action?: string | null;
+                resourceType?: string | null;
+                resourceId?: string | null;
+                departmentId?: string | null;
+                dateFrom?: string | null;
+                /** @description Inclusive */
+                dateTo?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    access_filters_api_v1_access_log_filters_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogFilters"];
+                };
+            };
+        };
+    };
     date_queue_api_v1_alert_queues__queue__get: {
         parameters: {
             query?: never;
@@ -4618,6 +5715,67 @@ export interface operations {
             };
         };
     };
+    audit_log_api_v1_audit_log_get: {
+        parameters: {
+            query?: {
+                actorId?: string | null;
+                /** @description Action prefix */
+                action?: string | null;
+                entityType?: string | null;
+                entityId?: string | null;
+                departmentId?: string | null;
+                dateFrom?: string | null;
+                /** @description Inclusive */
+                dateTo?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    audit_filters_api_v1_audit_log_filters_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogFilters"];
+                };
+            };
+        };
+    };
     list_balances_api_v1_budget_balances_get: {
         parameters: {
             query?: {
@@ -4705,6 +5863,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BurnList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_monthly_burn_api_v1_budget_burn_monthly_export_get: {
+        parameters: {
+            query?: {
+                fiscalYear?: string | null;
+                departmentId?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
                 };
             };
             /** @description Validation Error */
@@ -5270,6 +6460,193 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    list_connectors_api_v1_connectors_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectorList"];
+                };
+            };
+        };
+    };
+    get_connector_api_v1_connectors__connector_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                connector_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_connector_api_v1_connectors__connector_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                connector_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectorPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_connectors__connector_id__items_get: {
+        parameters: {
+            query?: {
+                status?: ("imported" | "duplicate" | "skipped" | "failed" | "deleted" | "synced") | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                connector_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectorItemPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_runs_api_v1_connectors__connector_id__runs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                connector_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectorRunList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_sync_api_v1_connectors__connector_id__syncs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                connector_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
@@ -5877,6 +7254,57 @@ export interface operations {
             };
         };
     };
+    list_projects_api_v1_external_projects_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalProjectList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    group_mappings_api_v1_group_mappings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMappingList"];
+                };
+            };
+        };
+    };
     list_templates_api_v1_import_templates_get: {
         parameters: {
             query?: never;
@@ -5953,6 +7381,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InvoiceDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_jobs_api_v1_jobs_get: {
+        parameters: {
+            query?: {
+                status?: ("queued" | "running" | "succeeded" | "dead" | "cancelled") | null;
+                jobType?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobPage"];
                 };
             };
             /** @description Validation Error */
@@ -6046,6 +7508,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["JobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    llm_usage_api_v1_llm_usage_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageOut"];
                 };
             };
             /** @description Validation Error */
@@ -6228,6 +7721,147 @@ export interface operations {
             };
         };
     };
+    list_retention_rules_api_v1_retention_rules_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionRuleList"];
+                };
+            };
+        };
+    };
+    create_retention_rule_api_v1_retention_rules_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetentionRuleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionRuleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_retention_rule_api_v1_retention_rules__rule_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                rule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetentionRuleUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionRuleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_retention_rule_api_v1_retention_rules__rule_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                rule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_retention_api_v1_retention_runs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionRunAccepted"];
+                };
+            };
+        };
+    };
     review_queue_api_v1_review_queue_get: {
         parameters: {
             query?: {
@@ -6349,6 +7983,137 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RebuildAccepted"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_users_api_v1_users_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                role?: ("Admin" | "Owner" | "Finance" | "Viewer") | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_user_api_v1_users__user_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    grant_role_api_v1_users__user_id__role_grants_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleGrantIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoleGrantCreated"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_role_api_v1_users__user_id__role_grants__grant_id__delete: {
+        parameters: {
+            query?: {
+                reason?: string | null;
+            };
+            header?: never;
+            path: {
+                user_id: string;
+                grant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

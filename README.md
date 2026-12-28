@@ -8,6 +8,109 @@ LedgerLens is a single-tenant AI platform for a company's contracts and invoices
 
 All data in this repository is synthetic.
 
+## Run it
+
+Everything below runs on a Mac without Docker or Homebrew. All tools and data stay in the
+gitignored `.local/` folder of this repository.
+
+### 1. One-time setup
+
+```sh
+scripts/bootstrap.sh
+```
+
+This installs uv and Python 3.12, Node 22 (checksum verified), pnpm, Postgres 16 with pgvector
+(only when Docker is not usable), the project dependencies, Playwright Chromium and gitleaks, and
+creates `.env` from `.env.example`. Re-running it is safe.
+
+### 2. Start LedgerLens
+
+```sh
+make up && make migrate && make seed && make dev
+```
+
+| Step | What it does |
+| --- | --- |
+| `make up` | Starts Postgres 16 + pgvector on `127.0.0.1:5432` (Docker Compose when Docker works, otherwise the local Postgres in `.local/pgdata`) |
+| `make migrate` | Creates or upgrades the schema |
+| `make seed` | Loads the synthetic data (5 users, vendor master, FY2027 budget, alert rules, the sample contracts including 4 long ones, 23 invoices, connectors and retention rules) and processes it |
+| `make dev` | Runs the API, the background worker and the web app together; Ctrl+C stops all three |
+
+`make dev` prints the URLs it uses:
+
+| What | URL |
+| --- | --- |
+| Web app | http://localhost:5173. If 5173 is taken (another app often uses it), Vite takes the next free port, for example http://localhost:5174, and prints it. |
+| API | http://localhost:8000. If 8000 is taken, `make dev` uses the next free port (8001, ...) and points the web app and the sign-in at it. |
+| API docs | http://localhost:8000/api/v1/docs (same port as the API) |
+| Health | http://localhost:8000/health/ready |
+
+Pin the ports with `make dev API_PORT=8010 WEB_PORT=5190`. `make seed` can be re-run at any time;
+it skips what is already there.
+
+### 3. Sign in
+
+Open the web app, choose **Sign in with single sign-on** and pick a user on the local sign-in
+page (there are no passwords; this mock identity provider exists only in local and test).
+
+| Login | Name | Role | Departments | What they see |
+| --- | --- | --- | --- | --- |
+| `admin` | Avery Admin | Admin | all | Everything, including **Admin**: users and role overrides, connectors, jobs, audit and access logs, LLM usage, notification rules, retention, cost approvals and the search index |
+| `owner.it` | Olivia Owner | Owner | IT | IT contracts and invoices, review queue, budget, alerts, search and chat; can upload and correct values. No Exceptions, no Admin |
+| `finance` | Felix Finance | Finance | all | Every department's contracts, invoices, exceptions (allocation decisions), budget import and the monthly burn CSV export, vendors, alerts. No Admin |
+| `viewer.it` | Vera Viewer | Viewer | IT | Read-only: dashboard, IT contracts, vendors, search and chat |
+| `viewer.ops` | Omar Ops | Viewer | Operations | Read-only, Operations only: the IT documents never appear in lists, search or chat |
+
+A good first tour: sign in as `admin`, open **Contracts**, then a contract to see each value
+with its page and quote; **Exceptions** for invoices waiting for a decision; **Search** and
+**Chat**; **Admin > Connectors** and press **Sync now**. The full walkthrough is in
+[docs/demo-script.md](docs/demo-script.md).
+
+### 4. Switch to live Claude (when you have an API key)
+
+Without a key, model answers replay recorded responses (tests and the demo work fully offline;
+chat questions without a recording get a clearly labelled extractive "Offline mode" answer).
+To use Claude:
+
+1. Edit `.env` (never commit it):
+
+   ```sh
+   ANTHROPIC_API_KEY=sk-ant-...
+   MODEL_PROVIDER=auto
+   ```
+
+   If your `.env` was created by an older version it says `MODEL_PROVIDER=recorded`, which never
+   calls Claude even with a key. Change it to `auto`. `make env-check` (also run by `make dev`)
+   tells you which mode is active and warns about this.
+2. Restart `make dev`. Uploads, summaries and chat now call Claude
+   (`ANTHROPIC_MODEL_FAST` and `ANTHROPIC_MODEL_STRONG` pin the model ids). Spend is limited by
+   `LLM_DAILY_SPEND_CAP` (USD per day, default 20) and shown under **Admin > LLM usage**.
+3. Optional: `make record` re-records the eval responses with the live model, `make eval` then
+   scores it, and `make perf` measures processing time, chat latency and cost per document with
+   Claude in the loop.
+
+`make test`, `make eval` and `make e2e` always use recorded responses, so they never spend money.
+
+### With Docker instead
+
+When Docker Desktop is running, `make up` uses `docker-compose.yml`: Postgres + pgvector on 5432,
+MinIO on 9000 (console 9001) and Mailpit on 1025 (web UI http://localhost:8025). Stop the local
+Postgres first (`make down` before starting Docker), because both use port 5432. To store files in
+MinIO and send mail to Mailpit, set `OBJECT_STORE_BACKEND=s3` and `MAIL_BACKEND=smtp` in `.env`.
+Without Docker, files go to `.local/objects` and emails are written as `.eml` files to
+`.local/mail`.
+
+### If something does not start
+
+- `make up` says the port is in use: another Postgres runs on 5432. Stop it, or stop ours with
+  `make down`.
+- `make migrate` or `make seed` cannot connect: run `make up` first.
+- The sign-in page does not load: the API is not running or runs on another port; use the URLs
+  `make dev` printed.
+- Uploads stay "Queued": the worker is not running (`make dev` starts it; `make worker` runs it
+  alone).
+- More in [docs/runbook.md](docs/runbook.md).
+
 ## Stack
 
 | Layer | Choice |
@@ -31,7 +134,7 @@ docker-compose.yml  Postgres+pgvector, MinIO, Mailpit
 Makefile            developer commands (make help)
 ```
 
-## Getting started
+## Setup details
 
 ### 1. Toolchain (once)
 
@@ -68,8 +171,8 @@ Restricted sandboxes (for example an AI coding agent's macOS sandbox) let proces
 
 ```sh
 make migrate
-make seed    # mock users, vendor master, FY2027 budget, alert rules, 10 sample contracts and
-             # 23 sample invoices processed by the worker, then an alert run for today
+make seed    # mock users, vendor master, FY2027 budget, alert rules, sample contracts and
+             # invoices processed by the worker, connectors, retention rules, an alert run
 make dev     # API http://localhost:8000, worker, and web http://localhost:5173
 ```
 
@@ -116,6 +219,11 @@ The menu and route guards come from the `permissions` in `/api/v1/me` (area perm
 | `make gen-client` | regenerate the TypeScript client in `web/src/api/generated/` |
 | `make samples` | generate the synthetic sample documents into `samples/out/` and `samples/answer_key.json` |
 | `make record-samples` | re-author the synthetic recordings for the samples and the chat eval (no API key needed; needs `make up`) |
+| `make dev` | API, worker and web together (ports 8000 and 5173, or the next free ones) |
+| `make env-check` | which AI mode `.env` selects (live Claude or recorded), with warnings |
+| `make audit` | bandit, pip-audit, pnpm audit and gitleaks |
+| `make perf` | performance report (processing time, summary time, chat latency, cost per document) to `docs/eval/performance.md` |
+| `make down` | stop Postgres (and the Docker services) |
 
 ## Documents and contracts
 
@@ -158,9 +266,58 @@ The sample recordings in `backend/tests/fixtures/recordings/` are synthetic (`"r
 | Approve long-document costs (`documents:approve`) | yes | | | |
 | Re-embed or rebuild the search index (`search:manage`) | yes | | | |
 
+## Connectors, administration, retention and exports
+
+- **Connectors** (**Admin > Connectors**): a local drop folder (`.local/drop-folder/it-contracts`;
+  put PDFs there and press **Sync now**) and fixture-driven mocks of SharePoint/OneDrive (Graph
+  delta), the accounts payable mailbox (attachments), ManageEngine ServiceDesk Plus (contract
+  documents, read-only) and the PPM system (project codes, read-only). The mocks replay
+  `samples/connectors/*.json` until real credentials exist. Every connector implements the same
+  protocol (`list_changes(since)`, `fetch(item)`), files go through the normal upload checks with
+  source `connector`, and an item is recorded by external id and version, so nothing is imported
+  twice. Expired access tokens are refreshed, a 429 waits for its Retry-After (status
+  "Throttled"), an expired delta token triggers a full resync, and a source that is down marks the
+  connector degraded (error after three failed runs) while the job retries with backoff and then
+  dead-letters. The scheduler queues due connectors every 5 minutes (each has its own interval);
+  after `make seed` nothing syncs until the first interval passes or you press **Sync now**. With
+  the sample data most files are already in the library and show as "Already in library".
+- **Users and roles**: roles come from IdP groups at every sign-in. An Admin can add a local
+  override (role and department, with a reason) for cover, and revoke it; both are audited and
+  apply from the user's next request. IdP grants can only change in the IdP.
+- **Jobs**: every background job with status, attempts and dead-letter reason; **Retry** gives a
+  dead job a fresh set of attempts (audited).
+- **Audit log** and **Access log**: filter by action, type, person, id and dates; open an entry
+  for the before and after values. Viewing the logs is itself recorded in the access log.
+- **LLM usage**: calls, tokens, spend per day and per prompt and model, against the daily cap.
+- **Retention** (at most 10 rules, one per document type; seeded: contracts 10 years, invoices
+  7 years after upload): a daily job, or **Run retention now**, archives older documents with the
+  contract, invoice and search rows read from them. Nothing is deleted: rows get `archived_at`,
+  the stored file stays, and each archived document has its own audit row.
+- **Monthly burn export** (**Budget > Export monthly burn (CSV)**, Admin and Finance): one row per
+  budget line and month of the fiscal year with the month's spend (dated by invoice date), spend
+  to date, remaining and percentage used. It streams, contains only the departments you may see
+  (row-level security), neutralises spreadsheet formulas in text cells, and is recorded in the
+  audit and access logs.
+
+| Action | Admin | Owner | Finance | Viewer |
+| --- | --- | --- | --- | --- |
+| Connectors, users and role overrides, retention, LLM usage, jobs, audit and access logs | yes | | | |
+| Export the monthly burn CSV (`budget:export`) | yes | | yes | |
+| See PPM project codes (`budget:read`) | yes | yes | yes | |
+
+Every API route declares one permission; the permission-matrix test calls every route as every
+role (`backend/tests/api/test_permission_matrix.py`).
+
+## Security checks and performance
+
+`make audit` runs bandit (medium severity and confidence and up), pip-audit on the runtime
+dependencies, `pnpm audit --prod` and gitleaks over the git history (`.gitleaks.toml`). CI runs
+the same checks. Accepted findings are listed in [docs/runbook.md](docs/runbook.md). `make perf`
+writes [docs/eval/performance.md](docs/eval/performance.md).
+
 ## AI configuration
 
-All model calls go through `ModelClient` (`backend/ledgerlens/ai/model_client.py`). With `MODEL_PROVIDER=auto` (the default in `.env.example`) it uses the live Claude API when `ANTHROPIC_API_KEY` is set and replays recorded responses from `backend/tests/fixtures/recordings/` otherwise, so tests and `make eval` run offline. `MODEL_PROVIDER=anthropic` forces live calls and `MODEL_PROVIDER=recorded` forces replay (if your `.env` was copied from an older example it may still say `recorded`; change it to `auto` when you add a key). `make record` refreshes recordings with a live key. Model ids are pinned in `ANTHROPIC_MODEL_FAST` and `ANTHROPIC_MODEL_STRONG`. Every call is stored in `llm_calls` with model id, prompt version, tokens, cost and latency; `LLM_DAILY_SPEND_CAP` (USD) refuses live calls once reached and `CHAT_RATE_LIMIT_PER_MIN` limits chat traffic. Prompts are versioned under `backend/ledgerlens/ai/prompts/<name>/v<N>/`.
+All model calls go through `ModelClient` (`backend/ledgerlens/ai/model_client.py`). With `MODEL_PROVIDER=auto` (the default in `.env.example`) it uses the live Claude API when `ANTHROPIC_API_KEY` is set and replays recorded responses from `backend/tests/fixtures/recordings/` otherwise, so tests and `make eval` run offline. `MODEL_PROVIDER=anthropic` forces live calls and `MODEL_PROVIDER=recorded` forces replay (if your `.env` was copied from an older example it may still say `recorded`; change it to `auto` when you add a key, see [Switch to live Claude](#4-switch-to-live-claude-when-you-have-an-api-key)). `make record` refreshes recordings with a live key. Model ids are pinned in `ANTHROPIC_MODEL_FAST` and `ANTHROPIC_MODEL_STRONG`. Every call is stored in `llm_calls` with model id, prompt version, tokens, cost and latency; `LLM_DAILY_SPEND_CAP` (USD) refuses live calls once reached and `CHAT_RATE_LIMIT_PER_MIN` limits chat traffic. Prompts are versioned under `backend/ledgerlens/ai/prompts/<name>/v<N>/`.
 
 ## Contributing
 

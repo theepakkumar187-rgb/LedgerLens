@@ -506,6 +506,7 @@ __all__ = [
     "InvoiceLine",
     "InvoiceSteps",
     "VendorSpend",
+    "archive_for_document",
     "find_invoice",
     "get_invoice",
     "invoice_for_document",
@@ -515,3 +516,10 @@ __all__ = [
     "spend_by_vendor",
     "status_counts",
 ]
+
+
+def archive_for_document(
+    conn: Connection, document_id: uuid.UUID, now: datetime, actor: uuid.UUID | None = None
+) -> list[uuid.UUID]:
+    """Archive the invoice read from a document. Ledger postings stay (budgets keep the spend)."""
+    return repo.archive_by_document(conn, document_id, actor, now)

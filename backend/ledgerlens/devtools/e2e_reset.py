@@ -24,9 +24,11 @@ from pathlib import Path
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
+from ledgerlens.core.auth.users import upsert_user
 from ledgerlens.core.config import REPO_ROOT, get_settings
 from ledgerlens.core.db import Database, DbContext
 from ledgerlens.core.storage import build_object_store
+from ledgerlens.devtools.admin_seed import seed_connectors_and_retention
 from ledgerlens.devtools.finance_seed import seed_budget, seed_rules, seed_vendors
 from ledgerlens.modules.documents import service as documents
 
@@ -94,6 +96,21 @@ def main() -> int:
                 )
             )
             conn.execute(text("UPDATE jobs SET status = 'cancelled' WHERE status = 'queued'"))
+            # Connectors left by backend tests (they share this database) are archived.
+            conn.execute(
+                text(
+                    "UPDATE connectors SET archived_at = now(), enabled = false"
+                    " WHERE name LIKE 'test %' AND archived_at IS NULL"
+                )
+            )
+            # Connectors only sync when a spec asks (Sync now), never on their own during e2e.
+            conn.execute(
+                text(
+                    "UPDATE connectors SET next_sync_at = now() + interval '1 day', enabled = true,"
+                    " status = 'idle', updated_at = now(), row_version = row_version + 1"
+                    " WHERE archived_at IS NULL"
+                )
+            )
     finally:
         engine.dispose()
     db = Database(settings.effective_app_database_url, pool_size=2)
@@ -101,6 +118,15 @@ def main() -> int:
         seed_vendors(db)
         versions = seed_budget(db, settings, force=True)
         seed_rules(db, settings)
+        seed_connectors_and_retention(db, settings)
+        with db.transaction(DbContext.system()) as conn:
+            # A user without IdP roles, for the Admin > Users and roles spec (local overrides).
+            upsert_user(
+                conn,
+                subject="mock|new.starter",
+                email="new.starter@ledgerlens.example",
+                display_name="Nora Newstart",
+            )
         store = build_object_store(settings)
         uploads = [*E2E_CONTRACTS, *((relative, "IT") for relative in E2E_INVOICES)]
         for relative, department_code in uploads:

@@ -4,24 +4,17 @@ import { AppProviders } from './AppProviders';
 import { ShellSkeleton } from './layout/ShellSkeleton';
 import { routes } from './routes';
 
-const router = createBrowserRouter(routes, {
-  future: {
-    v7_relativeSplatPath: true,
-    v7_fetcherPersist: true,
-    v7_normalizeFormMethod: true,
-    v7_partialHydration: true,
-    v7_skipActionErrorRevalidation: true,
-  },
-});
+// While the first lazy page loads, the shell skeleton is shown (React Router 7 HydrateFallback).
+const router = createBrowserRouter(
+  routes.map((route) =>
+    route.path === '/' ? { ...route, hydrateFallbackElement: <ShellSkeleton /> } : route,
+  ),
+);
 
 export function App() {
   return (
     <AppProviders>
-      <RouterProvider
-        router={router}
-        future={{ v7_startTransition: true }}
-        fallbackElement={<ShellSkeleton />}
-      />
+      <RouterProvider router={router} />
     </AppProviders>
   );
 }

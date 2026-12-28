@@ -248,3 +248,18 @@ def spend_by_vendor(
         .mappings()
         .all()
     )
+
+
+def archive_by_document(
+    conn: Connection, document_id: uuid.UUID, actor: uuid.UUID | None, now: datetime
+) -> list[uuid.UUID]:
+    """Archive the invoice read from a document (its ledger postings stay). Returns ids."""
+    rows = conn.execute(
+        text(
+            "UPDATE invoices SET archived_at = :now, archived_by = :actor, updated_at = :now,"
+            " row_version = row_version + 1"
+            " WHERE document_id = :id AND archived_at IS NULL RETURNING id"
+        ),
+        {"id": document_id, "now": now, "actor": actor},
+    ).all()
+    return [uuid.UUID(str(r[0])) for r in rows]

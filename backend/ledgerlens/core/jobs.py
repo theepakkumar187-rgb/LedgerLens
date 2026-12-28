@@ -31,6 +31,16 @@ class PermanentJobError(Exception):
     """Raised by a job handler for failures that retrying cannot fix (goes to dead-letter)."""
 
 
+class RetryLater(Exception):
+    """Raised by a job handler that must wait before retrying, for example a source that
+    answered 429 with Retry-After. The job is requeued no earlier than `seconds` from now."""
+
+    def __init__(self, seconds: float, reason: str) -> None:
+        super().__init__(reason)
+        self.seconds = max(0.0, float(seconds))
+        self.reason = reason
+
+
 @dataclass(frozen=True)
 class Job:
     id: uuid.UUID
@@ -208,12 +218,15 @@ def fail(
     retryable: bool = True,
     clock: Clock = system_clock,
     rng: random.Random | None = None,
+    min_delay_seconds: float = 0.0,
 ) -> str:
-    """Record a failure. Returns the new status: `queued` (will retry) or `dead`."""
+    """Record a failure. Returns the new status: `queued` (will retry) or `dead`.
+
+    `min_delay_seconds` (for example a Retry-After) is a floor under the jittered backoff."""
     now = clock.now()
     error = error[:4000]
     if retryable and job.attempts < job.max_attempts:
-        delay = backoff_seconds(job.attempts, rng=rng)
+        delay = max(min_delay_seconds, backoff_seconds(job.attempts, rng=rng))
         conn.execute(
             text(
                 "UPDATE jobs SET status = 'queued', next_run_at = :next, last_error = :error,"

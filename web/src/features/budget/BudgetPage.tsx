@@ -41,6 +41,7 @@ import {
   type BalanceParams,
 } from '../allocations/api';
 import { useBudgetVersions, useVersionDiff, useVersionLines, type BudgetVersion } from './api';
+import { ExportBurnButton } from './ExportBurnButton';
 
 function burnColor(percent: number): string {
   if (percent > 100) return 'red';
@@ -168,7 +169,7 @@ function LineLedgerDrawer({ line, onClose }: { line: Balance | null; onClose: ()
 }
 
 function BalancesPanel() {
-  const { me } = useSession();
+  const { me, can } = useSession();
   const [fiscalYear, setFiscalYear] = useState<string | null>(null);
   const burn = useBudgetBurn(fiscalYear ?? undefined);
   const year = fiscalYear ?? burn.data?.fiscalYear ?? undefined;
@@ -297,6 +298,9 @@ function BalancesPanel() {
               }}
               allowDeselect={false}
             />
+            {can('budget:export') ? (
+              <ExportBurnButton fiscalYear={year} departmentId={departmentId} />
+            ) : null}
             <TextInput
               size="xs"
               w={240}

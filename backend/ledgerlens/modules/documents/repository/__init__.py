@@ -337,3 +337,70 @@ def latest_run(conn: Connection, document_id: uuid.UUID) -> RowMapping | None:
         .mappings()
         .first()
     )
+
+
+# --------------------------------------------------------------------------- retention
+
+
+def retention_candidates(
+    conn: Connection,
+    document_type: str,
+    cutoff: datetime,
+    limit: int,
+    department_ids: list[uuid.UUID] | None = None,
+) -> list[RowMapping]:
+    """Live documents of a type uploaded before the cutoff that are not being processed."""
+    return list(
+        conn.execute(
+            text(
+                "SELECT id, department_id, filename, created_at FROM documents"
+                " WHERE archived_at IS NULL AND document_type = :type AND created_at < :cutoff"
+                " AND status NOT IN ('received', 'processing', 'awaiting_approval')"
+                " AND (CAST(:deps AS uuid[]) IS NULL OR department_id = ANY(CAST(:deps AS uuid[])))"
+                " ORDER BY created_at, id LIMIT :limit"
+            ),
+            {"type": document_type, "cutoff": cutoff, "limit": limit, "deps": department_ids},
+        )
+        .mappings()
+        .all()
+    )
+
+
+def count_retention_candidates(conn: Connection, document_type: str, cutoff: datetime) -> int:
+    return int(
+        conn.execute(
+            text(
+                "SELECT count(*) FROM documents"
+                " WHERE archived_at IS NULL AND document_type = :type AND created_at < :cutoff"
+                " AND status NOT IN ('received', 'processing', 'awaiting_approval')"
+            ),
+            {"type": document_type, "cutoff": cutoff},
+        ).scalar_one()
+    )
+
+
+def archive_document(
+    conn: Connection,
+    document_id: uuid.UUID,
+    *,
+    reason: str,
+    retention_rule_id: uuid.UUID | None,
+    actor: uuid.UUID | None,
+    now: datetime,
+) -> bool:
+    row = conn.execute(
+        text(
+            "UPDATE documents SET archived_at = :now, archived_by = :actor,"
+            " archive_reason = :reason, retention_rule_id = :rule,"
+            " updated_at = :now, updated_by = :actor,"
+            " row_version = row_version + 1 WHERE id = :id AND archived_at IS NULL RETURNING id"
+        ),
+        {
+            "id": document_id,
+            "now": now,
+            "actor": actor,
+            "reason": reason,
+            "rule": retention_rule_id,
+        },
+    ).first()
+    return row is not None

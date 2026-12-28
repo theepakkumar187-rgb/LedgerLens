@@ -1,0 +1,20 @@
+{
+  "kind": "ppm",
+  "description": "Mock of the PPM system's project API (read-only). Project codes match the FY2027 budget workbook.",
+  "pageSize": 10,
+  "tokenLifetimeCalls": 0,
+  "projects": [
+    { "code": "PRJ-CRM-01", "name": "CRM platform", "department": "IT", "status": "active", "manager": "Olivia Owner", "version": 3, "updatedAt": "2026-09-01T00:00:00Z" },
+    { "code": "PRJ-DC-02", "name": "Data centre refresh", "department": "IT", "status": "active", "manager": "Olivia Owner", "version": 2, "updatedAt": "2026-09-01T00:00:00Z" },
+    { "code": "PRJ-BI-03", "name": "Analytics and BI", "department": "IT", "status": "active", "manager": "Olivia Owner", "version": 1, "updatedAt": "2026-09-02T00:00:00Z" },
+    { "code": "PRJ-SEC-04", "name": "Endpoint security", "department": "IT", "status": "active", "manager": "Olivia Owner", "version": 4, "updatedAt": "2026-09-02T00:00:00Z" },
+    { "code": "PRJ-ERP-05", "name": "ERP upgrade", "department": "IT", "status": "on_hold", "manager": "Olivia Owner", "version": 1, "updatedAt": "2026-09-03T00:00:00Z" },
+    { "code": "PRJ-M365-06", "name": "Microsoft 365", "department": "IT", "status": "active", "manager": "Olivia Owner", "version": 1, "updatedAt": "2026-09-03T00:00:00Z" },
+    { "code": "PRJ-WAN-07", "name": "Wide area network", "department": "OPS", "status": "active", "manager": "Omar Ops", "version": 2, "updatedAt": "2026-09-04T00:00:00Z" },
+    { "code": "PRJ-DC-08", "name": "Data centre power", "department": "IT", "status": "active", "manager": "Olivia Owner", "version": 1, "updatedAt": "2026-09-04T00:00:00Z" },
+    { "code": "PRJ-FAC-01", "name": "Facilities services", "department": "OPS", "status": "active", "manager": "Omar Ops", "version": 1, "updatedAt": "2026-09-05T00:00:00Z" },
+    { "code": "PRJ-LOG-21", "name": "Logistics", "department": "OPS", "status": "active", "manager": "Omar Ops", "version": 1, "updatedAt": "2026-09-05T00:00:00Z" },
+    { "code": "PRJ-HSE-23", "name": "Health and safety", "department": "OPS", "status": "closed", "manager": "Omar Ops", "version": 5, "updatedAt": "2026-09-06T00:00:00Z" },
+    { "code": "PRJ-MNT-27", "name": "Building maintenance", "department": "OPS", "status": "active", "manager": "Omar Ops", "version": 1, "updatedAt": "2026-09-06T00:00:00Z" }
+  ]
+}

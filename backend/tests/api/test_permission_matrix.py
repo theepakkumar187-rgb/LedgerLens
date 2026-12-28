@@ -35,6 +35,34 @@ def test_every_api_v1_route_is_protected() -> None:
     assert public_api == []
 
 
+def test_matrix_covers_every_route_and_every_role() -> None:
+    """The matrix below runs for every (method, path) the app serves and for a mock user of
+    every role, so a new route or role cannot slip past it."""
+    from fastapi.routing import APIRoute, iter_route_contexts
+
+    from ledgerlens.core.auth.principal import ROLES
+
+    app = create_app(make_settings())
+    served = {
+        (method, str(ctx.path))
+        for ctx in iter_route_contexts(app.routes)
+        if isinstance(ctx.original_route, APIRoute)
+        for method in ctx.methods or []
+    }
+    assert served == {key for key, _ in ROUTES}
+    roles = {
+        {
+            "LL-Admins": "Admin",
+            "LL-Finance": "Finance",
+            "LL-Owners-IT": "Owner",
+            "LL-Viewers-IT": "Viewer",
+            "LL-Viewers-OPS": "Viewer",
+        }[u.groups[0]]
+        for u in MOCK_USERS
+    }
+    assert roles == set(ROLES)
+
+
 @pytest.mark.parametrize(
     ("route", "permission"), PROTECTED, ids=[f"{m} {p}" for (m, p), _ in PROTECTED]
 )

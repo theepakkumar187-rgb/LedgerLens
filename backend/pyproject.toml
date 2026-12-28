@@ -117,9 +117,11 @@ root_package = "ledgerlens"
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Top-level layers: entrypoints > devtools > modules > ai > core"
+name = "Top-level layers: reports > entrypoints > devtools > modules > ai > core"
 type = "layers"
 layers = [
+  # Developer reports drive the whole app through its API (in process).
+  "ledgerlens.perf_report",
   "ledgerlens.api | ledgerlens.worker | ledgerlens.seed",
   "ledgerlens.devtools",
   "ledgerlens.modules",
@@ -322,4 +324,57 @@ forbidden_modules = [
   "ledgerlens.modules.budget",
   "ledgerlens.modules.vendors",
   "ledgerlens.modules.dashboard",
+]
+
+# Connectors and admin (FEAT-007). Connectors bring documents in through the documents service
+# only; admin composes documents, contracts, invoices and search for retention. No business
+# module depends on connectors or admin.
+[[tool.importlinter.contracts]]
+name = "No business module depends on connectors or admin"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.invoices",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.contracts",
+  "ledgerlens.modules.documents",
+  "ledgerlens.modules.dashboard",
+  "ledgerlens.modules.search",
+  "ledgerlens.modules.chat",
+]
+forbidden_modules = ["ledgerlens.modules.connectors", "ledgerlens.modules.admin"]
+
+[[tool.importlinter.contracts]]
+name = "Connectors depend only on documents among business modules"
+type = "forbidden"
+source_modules = ["ledgerlens.modules.connectors"]
+forbidden_modules = [
+  "ledgerlens.modules.admin",
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.invoices",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.contracts",
+  "ledgerlens.modules.dashboard",
+  "ledgerlens.modules.search",
+  "ledgerlens.modules.chat",
+]
+
+[[tool.importlinter.contracts]]
+name = "Admin does not depend on connectors, finance workflows, chat or the dashboard"
+type = "forbidden"
+# Direct imports only: contracts and invoices reach other services indirectly.
+allow_indirect_imports = true
+source_modules = ["ledgerlens.modules.admin"]
+forbidden_modules = [
+  "ledgerlens.modules.connectors",
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.dashboard",
+  "ledgerlens.modules.chat",
 ]

@@ -4,7 +4,8 @@ Provisions the mock OIDC users with their roles and departments, exactly as thei
 would; loads the sample vendor master, imports the sample FY2027 budget through the import
 wizard steps and creates the default notification rules; uploads the 10 sample contracts and
 23 sample invoices (`make samples`) for the worker to process; and queues an alert run for
-today after them. Safe to run repeatedly: users are upserted, the budget is imported once, and
+today after them; creates the default connectors (drop folder and fixture mocks) and
+retention rules. Safe to run repeatedly: users are upserted, the budget is imported once, and
 documents already present are skipped.
 """
 
@@ -24,6 +25,7 @@ from ledgerlens.core.db import Database, DbContext
 from ledgerlens.core.logging import configure_logging, get_logger
 from ledgerlens.core.storage import build_object_store
 from ledgerlens.core.time import system_clock
+from ledgerlens.devtools.admin_seed import seed_connectors_and_retention
 from ledgerlens.devtools.finance_seed import seed_budget, seed_rules, seed_vendors
 from ledgerlens.devtools.mock_users import MOCK_USERS
 from ledgerlens.modules.alerts import service as alerts
@@ -176,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
         vendor_count = seed_vendors(db)
         versions = seed_budget(db, settings)
         rules = seed_rules(db, settings)
+        connector_count, retention_rules = seed_connectors_and_retention(db, settings)
         queued, present = seed_documents(db, settings)
         queue_alert_run(db)
         queue_index_sync(db)
@@ -184,6 +187,7 @@ def main(argv: list[str] | None = None) -> int:
     log.info("seeded_users", count=count)
     log.info("seeded_finance", vendors=vendor_count, budget_versions=versions, rules=rules)
     log.info("seeded_documents", queued=queued, already_present=present)
+    log.info("seeded_admin", connectors=connector_count, retention_rules=retention_rules)
     return 0
 
 

@@ -58,6 +58,12 @@ from ledgerlens.modules.allocations.domain import (
     score_choice,
     validate_split,
 )
+from ledgerlens.modules.allocations.domain.burn import (
+    BurnLine,
+    fiscal_months,
+    month_of,
+    monthly_rows,
+)
 from ledgerlens.modules.allocations.repository import AllocationFilters
 from ledgerlens.modules.budget import service as budget_service
 from ledgerlens.modules.invoices import service as invoices_service
@@ -1324,6 +1330,87 @@ def current_fiscal_year(today: date, start_month: int) -> str:
     return f"FY{today.year + 1}" if today.month >= start_month else f"FY{today.year}"
 
 
+# --------------------------------------------------------------------------- monthly burn export
+
+register_permission(
+    "budget:export", "Export the monthly budget burn as CSV (CFO report)", ["Admin", "Finance"]
+)
+
+
+def monthly_burn_rows(
+    conn: Connection,
+    fiscal_year: str,
+    *,
+    start_month: int,
+    department_id: uuid.UUID | None = None,
+    page_size: int = 500,
+) -> Iterator[list[str]]:
+    """CSV rows (without the header) of the monthly burn: one row per active budget line and
+    month of the fiscal year. Spend comes from the ledger and is dated by the invoice date.
+    Row-level security limits both budget lines and ledger to the caller's departments."""
+    months = fiscal_months(fiscal_year, start_month)
+    entries = repo.ledger_by_line_and_invoice(conn, fiscal_year, department_id)
+    invoices = invoices_service.invoices_by_id(conn, list({e["invoice_id"] for e in entries}))
+    spend: dict[str, dict[date, Decimal]] = {}
+    for entry in entries:
+        invoice = invoices.get(entry["invoice_id"])
+        when = invoice.invoice_date if invoice and invoice.invoice_date else None
+        month = month_of(when or entry["first_posted_at"].date())
+        month = min(max(month, months[0]), months[-1])
+        by_month = spend.setdefault(entry["line_key"], {})
+        by_month[month] = by_month.get(month, Decimal(0)) + Decimal(entry["spent"])
+    after: tuple[str, uuid.UUID] | None = None
+    while True:
+        lines, after = budget_service.list_lines(
+            conn,
+            active_only=True,
+            fiscal_year=fiscal_year,
+            department_id=department_id,
+            after=after,
+            limit=page_size,
+        )
+        for line in lines:
+            yield from monthly_rows(
+                BurnLine(
+                    line_key=line.line_key,
+                    fiscal_year=line.fiscal_year,
+                    department_code=line.department_code,
+                    department_name=line.department_name,
+                    cost_centre=line.cost_centre,
+                    project_code=line.project_code,
+                    vendor=line.vendor_name,
+                    description=line.description,
+                    currency=line.currency,
+                    budget=line.amount,
+                ),
+                spend.pop(line.line_key, {}),
+                months,
+            )
+        if after is None:
+            break
+    # Spend on lines that are no longer in the active budget version (kept, never dropped).
+    for key in sorted(spend):
+        parts = key.split("|")
+        cost_centre, project = (parts[2], parts[3]) if len(parts) >= 5 else ("", "")
+        currency = parts[4] if len(parts) >= 5 else ""
+        yield from monthly_rows(
+            BurnLine(
+                line_key=key,
+                fiscal_year=fiscal_year,
+                department_code="",
+                department_name="",
+                cost_centre=cost_centre,
+                project_code=project,
+                vendor=None,
+                description="Spend on a line not in the active budget",
+                currency=currency,
+                budget=None,
+            ),
+            spend[key],
+            months,
+        )
+
+
 __all__ = [
     "Allocation",
     "AllocationFilters",
@@ -1349,6 +1436,7 @@ __all__ = [
     "ledger_entries",
     "line_entries",
     "list_allocations",
+    "monthly_burn_rows",
     "ranking_inputs",
     "reassign",
     "reject",

@@ -1,0 +1,17 @@
+{
+  "kind": "manageengine",
+  "description": "Mock of the ManageEngine ServiceDesk Plus v3 contracts API (read-only). Contracts are listed in updated order with their attached documents.",
+  "pageSize": 50,
+  "tokenLifetimeCalls": 0,
+  "contracts": [
+    {
+      "id": "SDP-1042",
+      "name": "Atlas hardware maintenance",
+      "vendor": "Atlas Hardware Services",
+      "updatedAt": "2026-10-14T09:00:00Z",
+      "attachments": [
+        { "id": "a-1", "name": "C08-atlas-hardware-maintenance.pdf", "file": "contracts/C08-atlas-hardware-maintenance.pdf" }
+      ]
+    }
+  ]
+}

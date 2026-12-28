@@ -4,13 +4,16 @@ balances computed from the ledger."""
 
 from __future__ import annotations
 
+import csv
+import io
 import uuid
+from collections.abc import Iterator
 from datetime import datetime
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Header, Query, Request
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 from pydantic import Field
 
 from ledgerlens.core.authz import require_permission
@@ -25,6 +28,7 @@ from ledgerlens.core.web import (
     encode_position,
 )
 from ledgerlens.modules.allocations import service as allocations
+from ledgerlens.modules.allocations.domain.burn import CSV_COLUMNS
 from ledgerlens.modules.budget import service as budget_service
 
 router = APIRouter(prefix="/api/v1", tags=["allocations"])
@@ -662,4 +666,70 @@ def budget_burn(
             )
             for b in allocations.burn_by_department(uow.conn, year)
         ],
+    )
+
+
+@router.get(
+    "/budget-burn/monthly-export",
+    dependencies=[require_permission("budget:export")],
+    summary="Monthly budget burn per line as CSV (streamed; only your departments; audited)",
+    response_class=StreamingResponse,
+    responses={200: {"content": {"text/csv": {"schema": {"type": "string"}}}}},
+)
+def export_monthly_burn(
+    uow: UoW,
+    request: Request,
+    fiscal_year: Annotated[str | None, Query(alias="fiscalYear", pattern=r"^FY\d{4}$")] = None,
+    department_id: Annotated[uuid.UUID | None, Query(alias="departmentId")] = None,
+) -> StreamingResponse:
+    settings = request.app.state.settings
+    year = fiscal_year or allocations.current_fiscal_year(
+        system_clock.now().date(), settings.fiscal_year_start_month
+    )
+    principal = uow.principal
+    scope = "all" if principal.all_departments else [d.code for d in principal.departments]
+    uow.audit(
+        "budget.burn_exported",
+        "budget_burn_export",
+        None,
+        department_id=department_id,
+        after={"fiscalYear": year, "departmentId": department_id, "scope": scope},
+    )
+    uow.access(
+        "budget.burn_exported",
+        "budget_burn_export",
+        None,
+        department_id=department_id,
+        details={"fiscalYear": year},
+    )
+    db = request.app.state.db
+    start_month = settings.fiscal_year_start_month
+
+    def rows() -> Iterator[str]:
+        # A transaction of its own with the caller's RLS context: the request's unit of work
+        # (with the audit row) has committed before the body streams.
+        buffer = io.StringIO()
+        writer = csv.writer(buffer, lineterminator="\r\n")
+        writer.writerow(CSV_COLUMNS)
+        with db.transaction(principal.db_context()) as conn:
+            for count, row in enumerate(
+                allocations.monthly_burn_rows(
+                    conn, year, start_month=start_month, department_id=department_id
+                ),
+                start=1,
+            ):
+                writer.writerow(row)
+                if count % 200 == 0:
+                    yield buffer.getvalue()
+                    buffer.seek(0)
+                    buffer.truncate()
+        yield buffer.getvalue()
+
+    return StreamingResponse(
+        rows(),
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="monthly-burn-{year}.csv"',
+            "Cache-Control": "no-store",
+        },
     )

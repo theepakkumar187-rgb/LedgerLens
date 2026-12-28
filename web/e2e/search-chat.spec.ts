@@ -105,6 +105,7 @@ test.describe('search and chat', () => {
   test('Admin sees the approvals queue and the search index', async ({ page }) => {
     await signIn(page, 'admin', '/admin');
     await expect(page.getByRole('heading', { level: 1, name: 'Admin' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Approvals' }).click();
     await expect(page.getByRole('tab', { name: 'Approvals' })).toHaveAttribute(
       'aria-selected',
       'true',

@@ -13,7 +13,7 @@ import hashlib
 import uuid
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, datetime
 from typing import Any, Literal
 
 from sqlalchemy import Connection
@@ -555,6 +555,7 @@ __all__ = [
     "RetrievedChunk",
     "SearchFilters",
     "SearchResults",
+    "archive_index_for",
     "departments_for",
     "index_document",
     "index_status",
@@ -564,3 +565,8 @@ __all__ = [
     "retrieve",
     "search",
 ]
+
+
+def archive_index_for(conn: Connection, document_id: uuid.UUID, now: datetime) -> None:
+    """Archive a document's chunks inside the caller's transaction (retention)."""
+    repo.archive_index(conn, document_id, now)

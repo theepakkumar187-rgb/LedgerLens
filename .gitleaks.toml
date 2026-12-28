@@ -1,0 +1,29 @@
+# gitleaks configuration (CI job "gitleaks" and `make audit`).
+# Uses the default rules and allows only files that hold placeholders or synthetic data.
+title = "LedgerLens gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders, synthetic samples and recorded model responses"
+paths = [
+  # Example settings with empty secrets and local-only placeholders; the real .env is ignored.
+  '''^\.env\.example$''',
+  '''^web/\.env\.example$''',
+  # Synthetic documents and recorded (synthetic) model responses contain no credentials.
+  '''^samples/''',
+  '''^backend/tests/fixtures/recordings/''',
+  # Generated API spec and client.
+  '''^backend/openapi\.json$''',
+  '''^web/src/api/generated/''',
+  # Lock files list package hashes, not secrets.
+  '''^backend/uv\.lock$''',
+  '''^web/pnpm-lock\.yaml$''',
+]
+# Local development credentials that are documented as such (never used outside local/test).
+regexes = [
+  '''ledgerlens_app''',
+  '''change-me-local-only''',
+  '''minioadmin''',
+]

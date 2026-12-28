@@ -238,7 +238,12 @@ export function DataTable<T>({
         </Group>
       ) : null}
 
-      <div className={classes.scroll} style={maxHeight ? { maxHeight } : undefined}>
+      <div
+        className={classes.scroll}
+        style={maxHeight ? { maxHeight } : undefined}
+        // A height-limited table scrolls on its own: make it reachable from the keyboard.
+        {...(maxHeight ? { tabIndex: 0, role: 'region', 'aria-label': caption } : {})}
+      >
         <Table
           className={classes.table}
           highlightOnHover={rows.length > 0}

@@ -26,10 +26,12 @@ from ledgerlens.core.logging import configure_logging
 from ledgerlens.core.ratelimit import RateLimiter
 from ledgerlens.core.storage import ObjectStore, build_object_store
 from ledgerlens.core.telemetry import configure_tracing
+from ledgerlens.modules.admin import api as admin_api
 from ledgerlens.modules.alerts import api as alerts_api
 from ledgerlens.modules.allocations import api as allocations_api
 from ledgerlens.modules.budget import api as budget_api
 from ledgerlens.modules.chat import api as chat_api
+from ledgerlens.modules.connectors import api as connectors_api
 from ledgerlens.modules.contracts import api as contracts_api
 from ledgerlens.modules.dashboard import api as dashboard_api
 from ledgerlens.modules.documents import api as documents_api
@@ -110,6 +112,8 @@ def create_app(
     app.include_router(dashboard_api.router)
     app.include_router(search_api.router)
     app.include_router(chat_api.router)
+    app.include_router(connectors_api.router)
+    app.include_router(admin_api.router)
     for router in extra_routers:
         app.include_router(router)
 

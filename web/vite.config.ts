@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 // The dev server proxies the API so the app calls it same-origin. E2E points it at its own API.
-const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:8000';
+const apiTarget = process.env.API_PROXY_TARGET ?? 'http://127.0.0.1:8000';
 
 export default defineConfig({
   plugins: [react()],

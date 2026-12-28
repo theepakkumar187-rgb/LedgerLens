@@ -630,3 +630,18 @@ def latest_summary(conn: Connection, contract_id: uuid.UUID) -> RowMapping | Non
         .mappings()
         .first()
     )
+
+
+def archive_by_document(
+    conn: Connection, document_id: uuid.UUID, actor: uuid.UUID | None, now: datetime
+) -> list[uuid.UUID]:
+    """Archive the contract version read from a document. Returns the affected family ids."""
+    rows = conn.execute(
+        text(
+            "UPDATE contracts SET archived_at = :now, archived_by = :actor, updated_at = :now,"
+            " row_version = row_version + 1"
+            " WHERE document_id = :id AND archived_at IS NULL RETURNING family_id"
+        ),
+        {"id": document_id, "now": now, "actor": actor},
+    ).all()
+    return [uuid.UUID(str(r[0])) for r in rows]

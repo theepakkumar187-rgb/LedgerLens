@@ -61,10 +61,16 @@ jobs:
             uv run python -m ledgerlens.api.openapi /tmp/openapi.json
             diff -u openapi.json /tmp/openapi.json
           fi
+      # Same checks as `make audit`. Bandit reports medium severity and confidence and up; the
+      # low-confidence B608 hits are constant SQL fragments with bound values (ruff S608 noqa).
       - name: Bandit
-        run: uv run bandit -c pyproject.toml -r ledgerlens
+        run: uv run bandit -q -c pyproject.toml -r ledgerlens --severity-level medium --confidence-level medium
+      # GHSA-rr9w-vmjp-9cg9 (pillow ImageMath) has no fixed release and ImageMath is unused; see
+      # docs/runbook.md, Security checks.
       - name: pip-audit
-        run: uv export --no-dev --no-hashes --format requirements-txt > /tmp/req.txt && uv run pip-audit -r /tmp/req.txt --strict
+        run: |
+          uv export --no-dev --no-hashes --no-emit-project --format requirements-txt -q > /tmp/req.txt
+          uv run pip-audit -r /tmp/req.txt --no-deps --disable-pip --strict --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   openapi-diff:
     if: github.event_name == 'pull_request'
@@ -115,3 +121,4 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml

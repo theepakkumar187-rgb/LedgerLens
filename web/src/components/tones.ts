@@ -32,6 +32,18 @@ export const STATUSES: Record<string, StatusDefinition> = {
   failed: { label: 'Failed', tone: 'danger' },
   dead: { label: 'Dead-lettered', tone: 'danger' },
   overdue: { label: 'Overdue', tone: 'danger' },
+  // Connectors and their items
+  ok: { label: 'Healthy', tone: 'success' },
+  idle: { label: 'Idle', tone: 'neutral' },
+  syncing: { label: 'Syncing', tone: 'progress' },
+  throttled: { label: 'Throttled', tone: 'warning' },
+  degraded: { label: 'Degraded', tone: 'warning' },
+  error: { label: 'Error', tone: 'danger' },
+  imported: { label: 'Imported', tone: 'success' },
+  synced: { label: 'Synced', tone: 'success' },
+  duplicate: { label: 'Duplicate', tone: 'info' },
+  skipped: { label: 'Skipped', tone: 'neutral' },
+  closed: { label: 'Closed', tone: 'neutral' },
 };
 
 export function humanise(value: string): string {

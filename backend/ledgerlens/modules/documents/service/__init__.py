@@ -863,8 +863,10 @@ __all__ = [
     "PageRange",
     "UploadResult",
     "approve_cost",
+    "archive_document",
     "check_pdf",
     "children_of",
+    "count_retention_candidates",
     "department_id_for_code",
     "find_document",
     "get_document",
@@ -877,8 +879,43 @@ __all__ = [
     "pdf_bytes",
     "record_run",
     "request_cost_approval",
+    "retention_candidates",
     "split_document",
     "split_pdf_pages",
     "start_run",
     "upload_document",
 ]
+
+
+# --------------------------------------------------------------------------- retention
+
+
+def retention_candidates(
+    conn: Connection,
+    document_type: str,
+    cutoff: datetime,
+    limit: int = 200,
+    department_ids: list[uuid.UUID] | None = None,
+) -> list[RowMapping]:
+    """Live documents of a type uploaded before the cutoff (oldest first)."""
+    return repo.retention_candidates(conn, document_type, cutoff, limit, department_ids)
+
+
+def count_retention_candidates(conn: Connection, document_type: str, cutoff: datetime) -> int:
+    return repo.count_retention_candidates(conn, document_type, cutoff)
+
+
+def archive_document(
+    conn: Connection,
+    document_id: uuid.UUID,
+    *,
+    reason: str,
+    retention_rule_id: uuid.UUID | None = None,
+    actor: uuid.UUID | None = None,
+    now: datetime,
+) -> bool:
+    """Archive (never delete) a document. The stored file is kept. Returns False if it was
+    already archived."""
+    return repo.archive_document(
+        conn, document_id, reason=reason, retention_rule_id=retention_rule_id, actor=actor, now=now
+    )

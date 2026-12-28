@@ -81,7 +81,11 @@ export function ExceptionDrawer({ allocationId, canDecide, onClose }: ExceptionD
   const split = useSplitAllocation();
 
   useEffect(() => {
-    setChosen(allocation?.proposedLineId ?? allocation?.candidates[0]?.budgetLineId ?? null);
+    // The proposal may point at a line of an earlier budget version (a re-import since); then
+    // the best-ranked candidate on the active version is preselected.
+    const candidates = allocation?.candidates ?? [];
+    const proposed = candidates.find((c) => c.budgetLineId === allocation?.proposedLineId);
+    setChosen(proposed?.budgetLineId ?? candidates[0]?.budgetLineId ?? null);
     setReason('');
     setError(null);
     setMode('line');

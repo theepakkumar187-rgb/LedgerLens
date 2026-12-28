@@ -122,6 +122,13 @@ def test_area_permissions_per_role(role: str, expected: set[str]) -> None:
         ("documents:approve", {"Admin"}),
         ("search:manage", {"Admin"}),
         ("contracts:summarize", {"Admin", "Owner", "Finance", "Viewer"}),
+        ("connectors:manage", {"Admin"}),
+        ("users:manage", {"Admin"}),
+        ("retention:manage", {"Admin"}),
+        ("usage:read", {"Admin"}),
+        ("audit:read", {"Admin"}),
+        ("jobs:manage", {"Admin"}),
+        ("budget:export", {"Admin", "Finance"}),
     ],
 )
 def test_document_and_contract_write_permissions(permission: str, roles: set[str]) -> None:
@@ -160,6 +167,15 @@ def test_document_and_contract_routes_declare_their_permissions() -> None:
     )
     assert perms[("GET", "/api/v1/contracts/{contract_id}/summary")] == "contracts:read"
     assert perms[("POST", "/api/v1/contracts/{contract_id}/summaries")] == "contracts:summarize"
+    assert perms[("POST", "/api/v1/connectors/{connector_id}/syncs")] == "connectors:manage"
+    assert perms[("POST", "/api/v1/users/{user_id}/role-grants")] == "users:manage"
+    assert perms[("GET", "/api/v1/audit-log")] == "audit:read"
+    assert perms[("GET", "/api/v1/access-log")] == "audit:read"
+    assert perms[("GET", "/api/v1/jobs")] == "jobs:manage"
+    assert perms[("GET", "/api/v1/llm-usage")] == "usage:read"
+    assert perms[("POST", "/api/v1/retention-runs")] == "retention:manage"
+    assert perms[("GET", "/api/v1/budget-burn/monthly-export")] == "budget:export"
+    assert perms[("GET", "/api/v1/external-projects")] == "budget:read"
 
 
 def test_default_group_mapping() -> None:

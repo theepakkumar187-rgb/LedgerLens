@@ -146,10 +146,27 @@ gen-client: openapi ## Generate the TypeScript API client from the spec
 worker: ## Run the job queue worker and scheduler
 	$(BACKEND) $(UV) run python -m ledgerlens.worker
 
+.PHONY: env-check
+env-check: ## Show which AI mode .env selects (live Claude or recorded) and warn about mistakes
+	@./scripts/env_check.sh
+
 .PHONY: dev
-dev: ## Run API (port 8000), worker and web (port 5173) with reload
-	@trap 'kill 0' INT TERM; \
-	( $(BACKEND) $(UV) run uvicorn ledgerlens.api.app:app --reload --port 8000 ) & \
-	( $(BACKEND) $(UV) run python -m ledgerlens.worker ) & \
-	( $(WEB) $(PNPM) dev ) & \
-	wait
+dev: ## Run API (8000, or the next free port), worker and web (5173, or the next free port)
+	@UV="$(UV)" PNPM="$(PNPM)" API_PORT="$(or $(API_PORT),8000)" WEB_PORT="$(or $(WEB_PORT),5173)" ./scripts/dev.sh
+
+# pillow GHSA-rr9w-vmjp-9cg9 (ImageMath INT32_MIN / -1 crash): no fixed release yet, and
+# LedgerLens never calls ImageMath. Remove the ignore when a fixed Pillow ships (docs/runbook.md).
+PIP_AUDIT_IGNORE := --ignore-vuln GHSA-rr9w-vmjp-9cg9
+
+.PHONY: audit
+audit: ## Security checks: bandit, pip-audit, pnpm audit and gitleaks
+	$(BACKEND) $(UV) run bandit -q -c pyproject.toml -r ledgerlens --severity-level medium --confidence-level medium
+	$(BACKEND) $(UV) export --no-dev --no-hashes --no-emit-project --format requirements-txt -q > $(LOCAL)/tmp/requirements-audit.txt
+	$(BACKEND) $(UV) run pip-audit -r $(LOCAL)/tmp/requirements-audit.txt --no-deps --disable-pip --strict $(PIP_AUDIT_IGNORE)
+	$(WEB) $(PNPM) audit --prod
+	@if command -v gitleaks >/dev/null 2>&1; then gitleaks git --no-banner --redact --config .gitleaks.toml .; \
+	else echo "gitleaks is not installed (scripts/bootstrap.sh installs it into .local/bin); CI runs it"; fi
+
+.PHONY: perf
+perf: ## Performance report (processing, summary and chat times, cost per document) to docs/eval/performance.md
+	$(BACKEND) LOG_LEVEL=WARNING $(UV) run python -m ledgerlens.perf_report

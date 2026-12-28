@@ -11,7 +11,7 @@ from typing import Any
 from ledgerlens.core import jobs
 from ledgerlens.core.db import Database
 from ledgerlens.core.events import Subscriptions, relay_outbox
-from ledgerlens.core.jobs import Job, PermanentJobError
+from ledgerlens.core.jobs import Job, PermanentJobError, RetryLater
 from ledgerlens.core.logging import bind_request_context, get_logger
 from ledgerlens.core.time import Clock, system_clock
 
@@ -90,6 +90,10 @@ class Worker:
             result = handler(JobContext(job, self.db, self.clock, self.worker_id))
         except PermanentJobError as exc:
             return self._fail(job, f"{type(exc).__name__}: {exc}", retryable=False)
+        except RetryLater as exc:
+            return self._fail(
+                job, f"RetryLater: {exc.reason}", retryable=True, min_delay=exc.seconds
+            )
         except Exception as exc:  # any handler failure is retried with backoff
             return self._fail(job, f"{type(exc).__name__}: {exc}", retryable=True)
         with self.db.transaction() as conn:
@@ -97,10 +101,16 @@ class Worker:
         log.info("job_succeeded", attempt=job.attempts)
         return "succeeded"
 
-    def _fail(self, job: Job, error: str, *, retryable: bool) -> str:
+    def _fail(self, job: Job, error: str, *, retryable: bool, min_delay: float = 0.0) -> str:
         with self.db.transaction() as conn:
             status = jobs.fail(
-                conn, job, error, retryable=retryable, clock=self.clock, rng=self.rng
+                conn,
+                job,
+                error,
+                retryable=retryable,
+                clock=self.clock,
+                rng=self.rng,
+                min_delay_seconds=min_delay,
             )
         log.warning(
             "job_failed", attempt=job.attempts, next_status=status, error_type=error.split(":")[0]

@@ -23,6 +23,7 @@ source "$ROOT/scripts/dev_env.sh"
 
 LOCAL="$ROOT/.local"
 NODE_MAJOR=22
+GITLEAKS_VERSION=8.24.2
 NODE_HOME="$LOCAL/node"
 SKIP_PLAYWRIGHT=0
 FORCE_LOCAL_PG=0
@@ -108,6 +109,35 @@ else
     || fail "pgserver Postgres does not include pgvector"
 fi
 
+# ---------------------------------------------------------------- gitleaks (optional)
+log "gitleaks  (secret scanner for make audit; optional)"
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64) gl_arch=darwin_arm64 ;;
+  Darwin-x86_64) gl_arch=darwin_x64 ;;
+  Linux-x86_64) gl_arch=linux_x64 ;;
+  Linux-aarch64 | Linux-arm64) gl_arch=linux_arm64 ;;
+  *) gl_arch="" ;;
+esac
+if [[ -x "$LOCAL/bin/gitleaks" ]]; then
+  echo "Using $LOCAL/bin/gitleaks ($("$LOCAL/bin/gitleaks" version))"
+elif [[ -n "$gl_arch" ]]; then
+  gl_base="https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION"
+  gl_file="gitleaks_${GITLEAKS_VERSION}_${gl_arch}.tar.gz"
+  if curl -fsSL "$gl_base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" -o "$LOCAL/downloads/gitleaks_checksums.txt" \
+    && curl -fsSL "$gl_base/$gl_file" -o "$LOCAL/downloads/$gl_file"; then
+    expected="$(awk -v f="$gl_file" '$2 == f {print $1}' "$LOCAL/downloads/gitleaks_checksums.txt")"
+    actual="$(shasum -a 256 "$LOCAL/downloads/$gl_file" | awk '{print $1}')"
+    if [[ -n "$expected" && "$actual" == "$expected" ]]; then
+      tar -xzf "$LOCAL/downloads/$gl_file" -C "$LOCAL/bin" gitleaks
+      echo "Installed gitleaks $("$LOCAL/bin/gitleaks" version)"
+    else
+      echo "gitleaks checksum mismatch; skipped (make audit notes it, CI still runs it)"
+    fi
+  else
+    echo "Could not download gitleaks; skipped (make audit notes it, CI still runs it)"
+  fi
+fi
+
 # ---------------------------------------------------------------- Project dependencies
 log "Backend dependencies (uv sync)"
 (cd "$ROOT/backend" && uv sync)
@@ -123,14 +153,15 @@ fi
 if [[ ! -f "$ROOT/.env" ]]; then
   cp "$ROOT/.env.example" "$ROOT/.env"
   echo "Created .env from .env.example"
+elif grep -q '^MODEL_PROVIDER=recorded' "$ROOT/.env"; then
+  echo "Note: .env says MODEL_PROVIDER=recorded (an older default), which never calls Claude."
+  echo "      Change it to MODEL_PROVIDER=auto when you add ANTHROPIC_API_KEY (see README)."
 fi
 
 log "Done"
 echo "Everything is installed under $LOCAL. The Makefile finds it automatically."
 echo "For direct uv/pnpm/psql use in your shell: source scripts/dev_env.sh"
 echo
-echo "Next steps:"
-echo "  make up        # start Postgres (+ MinIO and Mailpit with Docker)"
-echo "  make lint"
-echo "  make test"
-echo "  make dev       # API on :8000, web on :5173"
+echo "Next steps (see README, Run it):"
+echo "  make up && make migrate && make seed && make dev"
+echo "  then open http://localhost:5173 (or the port Vite prints) and sign in as admin"

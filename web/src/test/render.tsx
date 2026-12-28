@@ -54,17 +54,10 @@ export function renderRoutes(
 ) {
   const router = createMemoryRouter(routes, {
     initialEntries: [path],
-    future: {
-      v7_relativeSplatPath: true,
-      v7_fetcherPersist: true,
-      v7_normalizeFormMethod: true,
-      v7_partialHydration: true,
-      v7_skipActionErrorRevalidation: true,
-    },
   });
   const utils = render(
     <TestProviders auth={auth} queryClient={testQueryClient(me)}>
-      <RouterProvider router={router} future={{ v7_startTransition: true }} />
+      <RouterProvider router={router} />
     </TestProviders>,
   );
   return { ...utils, router };

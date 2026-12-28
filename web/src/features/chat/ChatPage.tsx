@@ -119,7 +119,7 @@ function SourceDrawer({ citation, onClose }: { citation: Citation | null; onClos
           ) : pdf.error ? (
             <ProblemAlert error={pdf.error} onRetry={() => void pdf.refetch()} />
           ) : (
-            <Skeleton height={560} radius="md" aria-label="Loading document" />
+            <Skeleton height={560} radius="md" role="status" aria-label="Loading document" />
           )}
         </Stack>
       ) : null}

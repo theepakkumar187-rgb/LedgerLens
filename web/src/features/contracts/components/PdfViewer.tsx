@@ -135,7 +135,9 @@ export function PdfViewer({ data, page, onPageChange, highlight, title }: PdfVie
             setPageCount(pdf.numPages);
             if (page > pdf.numPages) onPageChange(1);
           }}
-          loading={<Skeleton height={720} radius="sm" aria-label="Loading document" />}
+          loading={
+            <Skeleton height={720} radius="sm" role="status" aria-label="Loading document" />
+          }
           error={
             <Text size="sm" c="dimmed" p="md" role="alert">
               The document could not be displayed. Reload the page to try again.

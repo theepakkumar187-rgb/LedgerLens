@@ -1383,6 +1383,7 @@ __all__ = [
     "ReviewItem",
     "SummaryView",
     "apply_conflicts",
+    "archive_for_document",
     "check_summary",
     "clauses",
     "confirm_field",
@@ -1407,3 +1408,14 @@ __all__ = [
     "verification_from_state",
     "versions",
 ]
+
+
+def archive_for_document(
+    conn: Connection, document_id: uuid.UUID, now: datetime, actor: uuid.UUID | None = None
+) -> list[uuid.UUID]:
+    """Archive the contract version read from a document and re-order its family, so the
+    previous version becomes the head again. Returns the affected family ids."""
+    families = repo.archive_by_document(conn, document_id, actor, now)
+    for family_id in set(families):
+        refresh_family(conn, family_id, now)
+    return families

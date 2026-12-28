@@ -1,0 +1,38 @@
+{
+  "kind": "mailbox",
+  "description": "Mock of the accounts payable shared mailbox (Graph messages with attachments), in received order. Inline images and files LedgerLens does not import are skipped.",
+  "mailbox": "invoices@northwind.example",
+  "pageSize": 2,
+  "tokenLifetimeCalls": 0,
+  "messages": [
+    {
+      "id": "AAMk-0001",
+      "receivedAt": "2026-11-02T08:15:00Z",
+      "from": "billing@quantix.example",
+      "subject": "Invoice QX-2026-0005",
+      "attachments": [
+        { "id": "att-1", "name": "logo.png", "inline": true, "file": "invoices/I05-quantix-clean.pdf" },
+        { "id": "att-2", "name": "I05-quantix-clean.pdf", "file": "invoices/I05-quantix-clean.pdf" }
+      ]
+    },
+    {
+      "id": "AAMk-0002",
+      "receivedAt": "2026-11-09T10:42:00Z",
+      "from": "accounts@sentinel.example",
+      "subject": "Sentinel invoice November",
+      "attachments": [
+        { "id": "att-1", "name": "I09-sentinel-clean.pdf", "file": "invoices/I09-sentinel-clean.pdf" },
+        { "id": "att-2", "name": "remittance.zip", "file": "invoices/I09-sentinel-clean.pdf" }
+      ]
+    },
+    {
+      "id": "AAMk-0003",
+      "receivedAt": "2026-11-20T16:05:00Z",
+      "from": "noreply@atlas.example",
+      "subject": "Maintenance invoice",
+      "attachments": [
+        { "id": "att-1", "name": "I06-atlas-clean.pdf", "file": "invoices/I06-atlas-clean.pdf" }
+      ]
+    }
+  ]
+}
