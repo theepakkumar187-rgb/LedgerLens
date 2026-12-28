@@ -91,7 +91,7 @@ export function SummaryPanel({ contractId, canGenerate, onShowSource }: SummaryP
           icon={IconFileDescription}
           order={3}
           title="No summary yet"
-          description="A summary covers parties, term and renewal, money, obligations, risks and notable clauses. Every line quotes the page it comes from, and quotes are checked against the document."
+          description={`A summary covers parties, term and renewal, money, obligations, risks and notable clauses. Every line quotes the page it comes from, and quotes are checked against the document.${canGenerate ? '' : ' Summaries use the AI model, so the contract owner, Finance or an administrator generates them.'}`}
           action={action}
         />
       </Stack>

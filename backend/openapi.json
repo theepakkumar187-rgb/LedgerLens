@@ -6696,6 +6696,16 @@
       "MeResponse": {
         "additionalProperties": false,
         "properties": {
+          "aiProvider": {
+            "description": "The AI provider the server uses. With recorded or fake, only documents that have recorded model responses (the bundled samples) can be extracted.",
+            "enum": [
+              "anthropic",
+              "recorded",
+              "fake"
+            ],
+            "title": "Aiprovider",
+            "type": "string"
+          },
           "allDepartments": {
             "title": "Alldepartments",
             "type": "boolean"
@@ -6706,6 +6716,18 @@
             },
             "title": "Departments",
             "type": "array"
+          },
+          "departmentsByPermission": {
+            "additionalProperties": {
+              "items": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "description": "For each permission, the departments where the caller may use it. Roles are granted per department, so Owner in IT and Viewer in OPS may edit only in IT.",
+            "title": "Departmentsbypermission",
+            "type": "object"
           },
           "displayName": {
             "title": "Displayname",
@@ -6747,7 +6769,9 @@
           "roles",
           "departments",
           "allDepartments",
-          "permissions"
+          "permissions",
+          "departmentsByPermission",
+          "aiProvider"
         ],
         "title": "MeResponse",
         "type": "object"

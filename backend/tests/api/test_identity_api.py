@@ -234,3 +234,37 @@ def test_unknown_route_and_validation_errors_are_problem_details(
     body = invalid.json()
     assert body["code"] == "validation_failed"
     assert body["errors"][0]["pointer"] == "/path/job_id"
+
+
+def test_me_scopes_each_permission_to_the_departments_of_its_roles(
+    client: TestClient, oidc: MockOidcProvider
+) -> None:
+    # Owner in IT and Viewer in OPS: write permissions apply in IT only (review finding).
+    token = oidc.mint_access_token(
+        "viewer.ops",
+        extra={
+            "sub": "mock|mixed.owner-it.viewer-ops",
+            "email": "mixed@ledgerlens.example",
+            "name": "Mixed Groups",
+            "groups": ["LL-Owners-IT", "LL-Viewers-OPS"],
+        },
+    )
+    headers = {"Authorization": f"Bearer {token}"}
+    body = client.get("/api/v1/me", headers=headers).json()
+    assert body["roles"] == ["Owner", "Viewer"]
+    by_code = {d["code"]: d["id"] for d in body["departments"]}
+    it, ops = by_code["IT"], by_code["OPS"]
+    scopes = body["departmentsByPermission"]
+    for permission in ("contracts:edit", "documents:upload", "alerts:acknowledge", "invoices:read"):
+        assert scopes[permission] == [it], permission
+    assert sorted(scopes["contracts:read"]) == sorted([it, ops])
+    assert body["aiProvider"] in ("anthropic", "recorded", "fake")
+
+    upload = client.post(
+        "/api/v1/documents",
+        headers=headers,
+        files={"file": ("c.pdf", b"%PDF-1.4 not really", "application/pdf")},
+        data={"departmentId": ops},
+    )
+    assert upload.status_code == 422, upload.text
+    assert upload.json()["errors"][0]["pointer"] == "/departmentId"

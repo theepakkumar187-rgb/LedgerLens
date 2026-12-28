@@ -87,7 +87,11 @@ def create_app(
     mock_jwks = None
     if settings.oidc_provider == "mock":
         if settings.app_env not in ("local", "test"):
-            raise RuntimeError("the mock OIDC provider is only allowed in local and test")
+            raise RuntimeError(
+                "the mock OIDC provider is only allowed when APP_ENV is local or test"
+                f" (APP_ENV is {settings.app_env!r}). For development set APP_ENV=local in .env;"
+                " otherwise configure OIDC_PROVIDER=entra or generic."
+            )
         from ledgerlens.devtools.mock_oidc import MockOidcProvider, build_router
 
         provider = MockOidcProvider.from_settings(settings)

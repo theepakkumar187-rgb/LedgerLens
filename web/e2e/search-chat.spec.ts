@@ -45,7 +45,28 @@ test.describe('search and chat', () => {
     ).toBeVisible();
     await expect(page.getByTestId('pdf-highlight').first()).toBeVisible();
 
-    // A page-cited summary from the summary tab.
+    // Viewers read summaries but do not generate them (summaries are billed model calls).
+    await page.getByRole('tab', { name: 'Summary' }).click();
+    await expect(page.getByRole('tabpanel', { name: 'Summary' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Generate summary' })).toHaveCount(0);
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  test('an owner generates a page-cited summary from the summary tab', async ({ page }) => {
+    test.setTimeout(180_000);
+    await signIn(page, 'owner.it', '/search?q=failed+parts');
+    const hit = page.getByTestId('search-hit').first();
+    await expect(async () => {
+      await page.reload();
+      await expect(hit).toBeVisible({ timeout: 3_000 });
+    }).toPass({ timeout: PROCESSING_TIMEOUT });
+    await hit
+      .getByRole('link', { name: /^Open Hardware Maintenance Agreement at page \d+$/ })
+      .click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Hardware Maintenance Agreement' }),
+    ).toBeVisible();
+
     await page.getByRole('tab', { name: 'Summary' }).click();
     await page.getByRole('button', { name: 'Generate summary' }).click();
     const summary = page.getByTestId('contract-summary');

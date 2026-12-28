@@ -142,6 +142,7 @@ export const STAGE_LABELS: Record<string, string> = {
   querying: 'Calculating from your data',
   retrieving: 'Searching the documents you can see',
   answering: 'Writing the answer with sources',
+  fallback: 'The AI model is unavailable, so the answer quotes your documents',
 };
 
 export const ANSWER_LABELS: Record<

@@ -77,7 +77,7 @@ class Scheduler:
     def ensure(self) -> None:
         """Create or update schedule rows. New schedules start at the current aligned window."""
         now = self.clock.now()
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             for spec in self.specs.values():
                 conn.execute(
                     text(
@@ -113,7 +113,7 @@ class Scheduler:
         """Enqueue jobs for all due windows. Returns the number of runs created."""
         created = 0
         for name in self.specs:
-            with self.db.transaction() as conn:
+            with self.db.system_transaction() as conn:
                 created += self._tick_one(conn, name)
         return created
 

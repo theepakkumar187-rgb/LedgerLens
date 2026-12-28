@@ -34,7 +34,7 @@ def _contract_fields(app_db: Database, document_id: uuid.UUID) -> tuple[Any, dic
 
 
 def _step_output(app_db: Database, document_id: uuid.UUID, step: str) -> dict[str, Any]:
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         output = conn.execute(
             text(
                 "SELECT output FROM pipeline_steps WHERE file_sha256 LIKE :key AND step_name = :s"
@@ -195,7 +195,7 @@ def test_a_very_long_contract_waits_for_an_admin_cost_approval(
     assert contract.notice_period_days == 180
     assert fields["governing_law"].value == "England and Wales"
     assert fields["annual_value"].page == 204  # Schedule 4, before the signature page
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         part_calls = conn.execute(
             text(
                 "SELECT count(*) FROM llm_calls WHERE job_id = :job"

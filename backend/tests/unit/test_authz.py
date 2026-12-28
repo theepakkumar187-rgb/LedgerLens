@@ -1,12 +1,16 @@
+import uuid
+
 import pytest
 from fastapi import APIRouter, FastAPI
 from fastapi.testclient import TestClient
 
 from ledgerlens.api.app import create_app
 from ledgerlens.core.auth import GroupMapping
+from ledgerlens.core.auth.principal import Department, Principal, RoleGrant
 from ledgerlens.core.authz import (
     MissingPermissionError,
     permissions_for_roles,
+    principal_for_permission,
     public,
     register_permission,
     require_permission,
@@ -121,7 +125,7 @@ def test_area_permissions_per_role(role: str, expected: set[str]) -> None:
         ("alerts:acknowledge", {"Admin", "Owner", "Finance"}),
         ("documents:approve", {"Admin"}),
         ("search:manage", {"Admin"}),
-        ("contracts:summarize", {"Admin", "Owner", "Finance", "Viewer"}),
+        ("contracts:summarize", {"Admin", "Owner", "Finance"}),
         ("connectors:manage", {"Admin"}),
         ("users:manage", {"Admin"}),
         ("retention:manage", {"Admin"}),
@@ -188,3 +192,49 @@ def test_default_group_mapping() -> None:
     assert mapping.map_groups(["nothing"]).roles == frozenset()
     with pytest.raises(ValueError, match="unknown role"):
         GroupMapping.from_dict({"groups": {"G": {"role": "Root"}}})
+
+
+def _mixed_principal() -> Principal:
+    it = Department(uuid.UUID(int=1), "IT", "IT")
+    ops = Department(uuid.UUID(int=2), "OPS", "Operations")
+    return Principal(
+        user_id=uuid.UUID(int=9),
+        subject="mixed",
+        email="mixed@example.test",
+        display_name="Mixed",
+        roles=frozenset({"Owner", "Viewer"}),
+        departments=(it, ops),
+        all_departments=False,
+        grants=(RoleGrant("Owner", it), RoleGrant("Viewer", ops)),
+    )
+
+
+def test_restricting_a_principal_keeps_only_the_departments_of_the_permitted_roles() -> None:
+    create_app(make_settings())
+    principal = _mixed_principal()
+    edit = principal_for_permission(principal, "contracts:edit")
+    assert edit.roles == {"Owner"}
+    assert edit.department_ids == (uuid.UUID(int=1),)
+    assert edit.db_context().departments_setting == str(uuid.UUID(int=1))
+    assert principal_for_permission(principal, "contracts:read") is principal
+    nothing = principal_for_permission(principal, "exceptions:read")
+    assert nothing.roles == frozenset()
+    assert nothing.department_ids == ()
+    assert not nothing.all_departments
+
+
+def test_department_roles_without_a_department_apply_nowhere() -> None:
+    principal = Principal(
+        user_id=uuid.UUID(int=9),
+        subject="s",
+        email="s@example.test",
+        display_name="S",
+        roles=frozenset({"Owner", "Finance"}),
+        departments=(Department(uuid.UUID(int=1), "IT", "IT"),),
+        all_departments=True,
+        grants=(RoleGrant("Owner"), RoleGrant("Finance", all_departments=True)),
+    )
+    owner_only = principal.restricted_to({"Owner"})
+    assert owner_only.department_ids == ()
+    assert not owner_only.all_departments
+    assert principal.restricted_to({"Finance"}).all_departments

@@ -5,14 +5,16 @@ Users see the jobs they started; Admin sees all. Other jobs answer 404 (no hint 
 
 from __future__ import annotations
 
+import asyncio
 import json
 import time
 import uuid
-from collections.abc import Iterator
+from collections.abc import AsyncIterator
 from datetime import datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response, StreamingResponse
 
 from ledgerlens.core import jobs as job_queue
@@ -114,13 +116,20 @@ def stream_job(
     )
 
 
-def _events(db: Database, job_id: uuid.UUID) -> Iterator[str]:
+def _load(db: Database, job_id: uuid.UUID) -> job_queue.Job | None:
+    # The caller passed the access check in `stream_job`; jobs are not department rows.
+    with db.system_transaction() as conn:
+        return job_queue.get(conn, job_id)
+
+
+async def _events(db: Database, job_id: uuid.UUID) -> AsyncIterator[str]:
+    # Async, so a waiting stream holds no threadpool worker; only the short poll runs in one.
+    # Starlette cancels the generator when the client disconnects.
     started = time.monotonic()
     last_version = -1
     last_sent = time.monotonic()
     while time.monotonic() - started < SSE_MAX_SECONDS:
-        with db.transaction() as conn:
-            job = job_queue.get(conn, job_id)
+        job = await run_in_threadpool(_load, db, job_id)
         if job is None:
             return
         if job.row_version != last_version:
@@ -134,7 +143,7 @@ def _events(db: Database, job_id: uuid.UUID) -> Iterator[str]:
         if time.monotonic() - last_sent > SSE_HEARTBEAT_SECONDS:
             yield ": keepalive\n\n"
             last_sent = time.monotonic()
-        time.sleep(SSE_POLL_SECONDS)
+        await asyncio.sleep(SSE_POLL_SECONDS)
 
 
 @router.post(

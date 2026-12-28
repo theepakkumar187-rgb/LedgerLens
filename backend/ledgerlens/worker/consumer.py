@@ -26,7 +26,7 @@ class JobContext:
     worker_id: str
 
     def progress(self, current: int, total: int, message: str = "") -> None:
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             jobs.update_progress(
                 conn, self.job.id, current=current, total=total, message=message, clock=self.clock
             )
@@ -58,11 +58,11 @@ class Worker:
         self.job_types = job_types
 
     def relay(self) -> int:
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             return relay_outbox(conn, self.subscriptions, clock=self.clock)
 
     def claim(self) -> Job | None:
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             return jobs.claim(
                 conn,
                 self.worker_id,
@@ -96,13 +96,13 @@ class Worker:
             )
         except Exception as exc:  # any handler failure is retried with backoff
             return self._fail(job, f"{type(exc).__name__}: {exc}", retryable=True)
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             jobs.complete(conn, job.id, result or {}, clock=self.clock)
         log.info("job_succeeded", attempt=job.attempts)
         return "succeeded"
 
     def _fail(self, job: Job, error: str, *, retryable: bool, min_delay: float = 0.0) -> str:
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             status = jobs.fail(
                 conn,
                 job,

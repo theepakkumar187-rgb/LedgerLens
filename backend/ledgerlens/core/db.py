@@ -87,10 +87,19 @@ class Database:
         )
 
     @contextmanager
-    def transaction(self, ctx: DbContext | None = None) -> Iterator[Connection]:
-        """One transaction; commits on success, rolls back on error."""
+    def transaction(self, ctx: DbContext) -> Iterator[Connection]:
+        """One transaction with the caller's RLS context; commits on success, rolls back on
+        error. There is no default: use `system_transaction()` for the all-departments case."""
         with self.engine.begin() as conn:
-            apply_context(conn, ctx or DbContext.system())
+            apply_context(conn, ctx)
+            yield conn
+
+    @contextmanager
+    def system_transaction(self) -> Iterator[Connection]:
+        """A transaction with the system context, which sees every department. Only for
+        infrastructure (authentication, queue, scheduler, usage metering) and for reads that
+        follow an explicit access check."""
+        with self.transaction(DbContext.system()) as conn:
             yield conn
 
     @contextmanager

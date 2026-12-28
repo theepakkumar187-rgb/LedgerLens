@@ -18,13 +18,14 @@ const BASE = [
   'vendors:read',
   'search:use',
   'chat:use',
-  'contracts:summarize',
 ];
+const SUMMARIZE = ['contracts:summarize'];
 
 // Mirrors backend/ledgerlens/core/authz.py (tested there by test_area_permissions_per_role).
 export const ROLE_PERMISSIONS: Record<string, string[]> = {
   Admin: [
     ...BASE,
+    ...SUMMARIZE,
     ...WRITE,
     ...FINANCE_WRITE,
     'jobs:manage',
@@ -42,9 +43,18 @@ export const ROLE_PERMISSIONS: Record<string, string[]> = {
     'retention:manage',
     'usage:read',
   ],
-  Owner: [...BASE, ...WRITE, 'review:read', 'invoices:read', 'budget:read', 'alerts:read'],
+  Owner: [
+    ...BASE,
+    ...SUMMARIZE,
+    ...WRITE,
+    'review:read',
+    'invoices:read',
+    'budget:read',
+    'alerts:read',
+  ],
   Finance: [
     ...BASE,
+    ...SUMMARIZE,
     ...WRITE,
     ...FINANCE_WRITE,
     'review:read',
@@ -58,17 +68,23 @@ export const ROLE_PERMISSIONS: Record<string, string[]> = {
 
 export function makeMe(role: keyof typeof ROLE_PERMISSIONS, overrides: Partial<Me> = {}): Me {
   const all = role === 'Admin' || role === 'Finance';
+  const departments =
+    overrides.departments ??
+    (all ? [] : [{ id: '01890000-0000-7000-8000-0000000000aa', code: 'IT', name: 'IT' }]);
+  const permissions = overrides.permissions ?? ROLE_PERMISSIONS[role] ?? [];
+  // A single role applies in every listed department (as the API reports for one group).
+  const departmentIds = departments.map((d) => d.id);
   return {
     id: '01890000-0000-7000-8000-000000000001',
     subject: `mock|${role.toLowerCase()}`,
     email: `${role.toLowerCase()}@ledgerlens.example`,
     displayName: `${role} User`,
     roles: [role],
-    departments: all
-      ? []
-      : [{ id: '01890000-0000-7000-8000-0000000000aa', code: 'IT', name: 'IT' }],
+    departments,
     allDepartments: all,
-    permissions: ROLE_PERMISSIONS[role] ?? [],
+    permissions,
+    aiProvider: 'anthropic',
+    departmentsByPermission: Object.fromEntries(permissions.map((p) => [p, departmentIds])),
     ...overrides,
   };
 }

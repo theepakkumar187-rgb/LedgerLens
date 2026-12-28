@@ -10,15 +10,18 @@ Modules register their permissions with `register_permission` at import time.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.routing import APIRoute, iter_route_contexts
+from sqlalchemy import Connection
 
 from ledgerlens.core.auth.principal import ROLES, Principal
 from ledgerlens.core.auth.tokens import bearer_token
+from ledgerlens.core.db import apply_context
 from ledgerlens.core.errors import Forbidden, Unauthorized
 from ledgerlens.core.logging import bind_request_context
 
@@ -74,6 +77,32 @@ def principal_has_permission(principal: Principal, permission: str) -> bool:
     return spec is not None and bool(spec.roles & principal.roles)
 
 
+def principal_for_permission(principal: Principal, permission: str) -> Principal:
+    """`principal` restricted to the grants of the roles that hold `permission`, so its
+    departments (and its RLS context) are only those where it may use that permission."""
+    if permission in (PUBLIC, AUTHENTICATED):
+        return principal
+    spec = _REGISTRY.get(permission)
+    return principal.restricted_to(spec.roles if spec else ())
+
+
+@contextmanager
+def permission_scope(
+    conn: Connection, principal: Principal, permission: str
+) -> Iterator[Principal]:
+    """Run part of a transaction with the RLS context for one permission, then restore the
+    caller's context. Used where one route shows data guarded by several permissions."""
+    scoped = principal_for_permission(principal, permission)
+    if scoped is principal:
+        yield principal
+        return
+    apply_context(conn, scoped.db_context())
+    try:
+        yield scoped
+    finally:
+        apply_context(conn, principal.db_context())
+
+
 # Core permissions. Feature modules add their own.
 register_permission("me:read", "Read own profile", ROLES)
 register_permission("jobs:read", "Read jobs you started (Admin: all jobs)", ROLES)
@@ -126,7 +155,7 @@ class PermissionRequirement:
             limiter.hit(f"api:{principal.user_id}", settings.api_rate_limit_per_min, 60)
         if not principal_has_permission(principal, self.permission):
             raise Forbidden(code="auth.forbidden")
-        return principal
+        return principal_for_permission(principal, self.permission)
 
     def __repr__(self) -> str:
         return f"PermissionRequirement({self.permission!r})"
@@ -154,6 +183,18 @@ def authenticate_request(request: Request) -> Principal:
     request.state.principal = principal
     bind_request_context(user_id=str(principal.user_id))
     return principal
+
+
+def route_principal(request: Request) -> Principal:
+    """The caller restricted to the permission declared by the matched route (see
+    `principal_for_permission`). Independent of dependency order."""
+    principal = authenticate_request(request)
+    route = request.scope.get("route")
+    dependant = getattr(route, "dependant", None)
+    names = {r.permission for r in _find_requirements(dependant)} if dependant else set()
+    if len(names) != 1:
+        return principal
+    return principal_for_permission(principal, next(iter(names)))
 
 
 def _find_requirements(dependant: Any) -> list[PermissionRequirement]:
@@ -219,12 +260,15 @@ __all__ = [
     "PermissionSpec",
     "authenticate_request",
     "permission_registry",
+    "permission_scope",
     "permissions_for_roles",
+    "principal_for_permission",
     "principal_has_permission",
     "public",
     "register_permission",
     "require_permission",
     "role_has_permission",
     "route_permissions",
+    "route_principal",
     "validate_route_permissions",
 ]

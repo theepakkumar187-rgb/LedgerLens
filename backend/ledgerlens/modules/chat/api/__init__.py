@@ -277,7 +277,11 @@ def _engine(request: Request) -> chat.ChatEngine:
         reranker = build_reranker(settings)
         state.reranker = reranker
     db: Database = state.db
-    client = getattr(state, "chat_model_client", None) or build_model_client(settings, db=db)
+    # Built once per app: the ModelClient holds the provider HTTP client (connection pool).
+    client = getattr(state, "chat_model_client", None)
+    if client is None:
+        client = build_model_client(settings, db=db)
+        state.chat_model_client = client
     return chat.ChatEngine(db, settings, client, embedder, reranker)
 
 

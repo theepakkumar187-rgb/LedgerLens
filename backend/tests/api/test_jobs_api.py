@@ -21,7 +21,7 @@ def _user_id(client: TestClient, headers: dict[str, str]) -> uuid.UUID:
 
 
 def _job(app_db: Database, requested_by: uuid.UUID | None, *, dead: bool = False) -> uuid.UUID:
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         job_id = jobs.enqueue(
             conn,
             "test.api",
@@ -122,7 +122,7 @@ def test_job_events_stream_ends_for_terminal_jobs(
 ) -> None:
     owner = _user_id(client, auth_headers["owner.it"])
     job_id = _job(app_db, owner)
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         jobs.update_progress(conn, job_id, current=2, total=2, message="done")
         jobs.complete(conn, job_id, {"pages": 2})
     with client.stream(

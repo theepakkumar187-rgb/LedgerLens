@@ -137,4 +137,58 @@ describe('upload page', () => {
       await screen.findByRole('heading', { name: 'You do not have access to this page' }),
     ).toBeInTheDocument();
   });
+
+  it('offers only the departments where the user may upload, and warns in recorded mode', async () => {
+    const itDept = { id: 'd-it', code: 'IT', name: 'IT' };
+    const ops = { id: 'd-ops', code: 'OPS', name: 'Operations' };
+    // Owner in IT, Viewer in Operations.
+    const me = makeMe('Owner', { departments: [itDept, ops], aiProvider: 'recorded' });
+    me.departmentsByPermission = { ...me.departmentsByPermission, 'documents:upload': ['d-it'] };
+    renderRoutes(routes, { path: '/contracts/upload', me });
+    await screen.findByRole('heading', { level: 1, name: 'Upload documents' });
+    expect(screen.queryByRole('textbox', { name: /Department/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/Documents are added to/)).toHaveTextContent('IT');
+    const notice = screen.getByTestId('recorded-mode-notice');
+    expect(notice).toHaveTextContent('only the bundled sample documents can be read');
+    expect(notice).toHaveTextContent('MODEL_PROVIDER=auto');
+  });
+
+  it('streams progress for at most three files and polls the rest', async () => {
+    let uploaded = 0;
+    let streams = 0;
+    let polls = 0;
+    mockApi([
+      route('POST', /^\/api\/v1\/documents$/, () => {
+        uploaded += 1;
+        return json(
+          { document: { id: `${DOCUMENT_ID}-${uploaded}`, status: 'received' }, jobId: JOB_ID },
+          { status: 202 },
+        );
+      }),
+      route('GET', /\/jobs\/[^/]+\/events$/, () => {
+        streams += 1;
+        return sse(
+          `event: job\ndata: ${JSON.stringify(job('succeeded', 10, 'done'))}\n\n`,
+          'event: end\ndata: {}\n\n',
+        );
+      }),
+      route('GET', /\/jobs\/[^/]+$/, () => {
+        polls += 1;
+        return json(job('succeeded', 10, 'done'));
+      }),
+      route('GET', /^\/api\/v1\/documents\/[^/]+$/, () =>
+        json({ id: DOCUMENT_ID, status: 'processed', contractId: CONTRACT_ID }),
+      ),
+    ]);
+    renderRoutes(routes, { path: '/contracts/upload', me: makeMe('Owner') });
+    await screen.findByRole('heading', { level: 1, name: 'Upload documents' });
+    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+    await userEvent.upload(
+      input,
+      ['a', 'b', 'c', 'd', 'e', 'f'].map((n) => pdfFile(`${n}.pdf`)),
+    );
+    await waitFor(() => expect(screen.getAllByText('Done')).toHaveLength(6));
+    expect(streams).toBeLessThanOrEqual(3);
+    expect(streams + polls).toBe(6);
+  });
 });

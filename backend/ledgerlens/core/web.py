@@ -23,7 +23,7 @@ from sqlalchemy import Connection
 
 from ledgerlens.core.audit import write_access, write_audit
 from ledgerlens.core.auth.principal import Principal, system_principal
-from ledgerlens.core.authz import authenticate_request
+from ledgerlens.core.authz import route_principal
 from ledgerlens.core.db import Database
 from ledgerlens.core.errors import BadRequest, PreconditionFailed, PreconditionRequired
 from ledgerlens.core.events import publish
@@ -143,7 +143,7 @@ class UnitOfWork:
 
 
 def get_uow(request: Request) -> Iterator[UnitOfWork]:
-    principal = authenticate_request(request)
+    principal = route_principal(request)
     db: Database = request.app.state.db
     with db.transaction(principal.db_context()) as conn:
         uow = UnitOfWork(

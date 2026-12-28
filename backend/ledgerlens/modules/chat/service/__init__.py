@@ -33,10 +33,15 @@ from ledgerlens.ai.embeddings import Embedder, Reranker
 from ledgerlens.ai.extraction import find_quote
 from ledgerlens.ai.model_client import ModelClient
 from ledgerlens.ai.prompts import DocumentBlock, load_prompt
-from ledgerlens.ai.types import ModelError, ProviderNotConfigured, RecordingNotFound
+from ledgerlens.ai.types import (
+    ModelError,
+    ModelOutputInvalid,
+    ProviderNotConfigured,
+    RecordingNotFound,
+)
 from ledgerlens.core.audit import write_access, write_audit
 from ledgerlens.core.auth.principal import Principal
-from ledgerlens.core.authz import principal_has_permission
+from ledgerlens.core.authz import principal_for_permission, principal_has_permission
 from ledgerlens.core.config import Settings
 from ledgerlens.core.db import Database
 from ledgerlens.core.errors import AppError, NotFound, ValidationProblem
@@ -533,7 +538,16 @@ class ChatEngine:
                 request_id=request_id,
                 on_partial=on_partial,
             )
-        except OFFLINE_ERRORS:
+        except (*OFFLINE_ERRORS, ModelError) as exc:
+            # No model, or a live outage (timeouts, 5xx, overload): answer from the passages,
+            # labelled offline. Invalid model output is not an outage and still fails.
+            if isinstance(exc, ModelOutputInvalid):
+                raise
+            if not isinstance(exc, OFFLINE_ERRORS):
+                log.warning("chat_answer_failed_using_offline_answer", code=exc.code)
+            if streamed:
+                # Part of a live answer was already streamed; the client clears it.
+                emit("status", {"stage": "fallback"})
             offline = offline_answer(plan.standalone_question, sources)
             for piece in stream_pieces(offline.text):
                 emit("delta", {"text": piece})
@@ -634,7 +648,8 @@ class ChatEngine:
                 tool={**tool.to_json(), "label": label, "columns": [], "rows": []},
             )
         today = self.clock.now().date()
-        with self.db.transaction(principal.db_context()) as conn:
+        scoped = principal_for_permission(principal, TOOL_PERMISSIONS[tool.name])
+        with self.db.transaction(scoped.db_context()) as conn:
             if tool.name == "renewals_in_window":
                 content, columns, rows = _renewals(conn, tool, today)
             elif tool.name == "spend_by_vendor":

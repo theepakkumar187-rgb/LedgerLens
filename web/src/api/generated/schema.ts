@@ -3653,10 +3653,23 @@ export interface components {
         };
         /** MeResponse */
         MeResponse: {
+            /**
+             * Aiprovider
+             * @description The AI provider the server uses. With recorded or fake, only documents that have recorded model responses (the bundled samples) can be extracted.
+             * @enum {string}
+             */
+            aiProvider: "anthropic" | "recorded" | "fake";
             /** Alldepartments */
             allDepartments: boolean;
             /** Departments */
             departments: components["schemas"]["DepartmentOut"][];
+            /**
+             * Departmentsbypermission
+             * @description For each permission, the departments where the caller may use it. Roles are granted per department, so Owner in IT and Viewer in OPS may edit only in IT.
+             */
+            departmentsByPermission: {
+                [key: string]: string[];
+            };
             /** Displayname */
             displayName: string;
             /** Email */

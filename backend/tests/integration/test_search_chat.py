@@ -14,7 +14,7 @@ from sqlalchemy import Engine, text
 from ledgerlens.ai.embeddings import HashEmbedder, PassthroughReranker
 from ledgerlens.ai.model_client import ModelClient
 from ledgerlens.ai.providers import RecordedProvider
-from ledgerlens.ai.types import ProviderRequest
+from ledgerlens.ai.types import ModelError, ModelOutputInvalid, ProviderRequest
 from ledgerlens.core.auth.principal import Department, Principal
 from ledgerlens.core.config import Settings
 from ledgerlens.core.db import Database, DbContext
@@ -278,6 +278,42 @@ def test_offline_answer_quotes_passages_with_page_citations_and_highlights(
     assert names[0] == "message"
     assert "delta" in names
     assert "".join(p["text"] for e, p in events if e == "delta") == message.content
+
+
+def test_a_live_model_outage_in_the_answer_step_falls_back_to_the_offline_answer(
+    app_db: Database, setup: Setup
+) -> None:
+    def respond(request: ProviderRequest) -> dict[str, Any]:
+        if request.prompt_name == "chat_plan":
+            return plan_retrieval(request)
+        raise ModelError("upstream overloaded")
+
+    engine = _engine(app_db, setup.settings, _client(CapturingProvider(respond), setup.settings))
+    message = engine.ask(
+        setup.viewer_it,
+        _conversation(app_db, setup.viewer_it),
+        "How fast does the contractor replace failed hardware parts?",
+        emit=lambda *_: None,
+    )
+    assert message.offline is True
+    assert message.answer_type == "answered"
+    assert message.content.startswith("Offline answer:")
+    assert message.citations
+
+    def invalid(request: ProviderRequest) -> dict[str, Any]:
+        if request.prompt_name == "chat_plan":
+            return plan_retrieval(request)
+        raise ModelOutputInvalid("bad output")
+
+    strict = _engine(app_db, setup.settings, _client(CapturingProvider(invalid), setup.settings))
+    failed = strict.ask(
+        setup.viewer_it,
+        _conversation(app_db, setup.viewer_it),
+        "How fast does the contractor replace failed hardware parts?",
+        emit=lambda *_: None,
+    )
+    assert failed.offline is False
+    assert failed.answer_type != "answered"
 
 
 def test_offline_tools_answer_with_computed_figures_and_respect_roles(

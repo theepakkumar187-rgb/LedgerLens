@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import threading
 import uuid
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -749,13 +749,29 @@ def _post(
     )
 
 
+def _lock_lines(conn: Connection, line_keys: Iterable[str]) -> None:
+    """Take the ledger locks of several lines in one global order (sorted keys), so two
+    commands that touch the same lines in opposite directions cannot deadlock. The locks are
+    transaction-scoped and re-entrant, so later `lock_line` calls on these keys are no-ops."""
+    for key in sorted(set(line_keys)):
+        repo.lock_line(conn, key)
+
+
 def _reverse_all(
-    uow: UnitOfWork, row: RowMapping, reason: str, now: datetime
+    uow: UnitOfWork,
+    row: RowMapping,
+    reason: str,
+    now: datetime,
+    *,
+    new_lines: Iterable[budget_service.BudgetLine] = (),
 ) -> list[dict[str, Any]]:
+    """Reverse every open posting. `new_lines` are the lines about to be posted to; their locks
+    are taken together with the reversed lines, in sorted order."""
     reversed_: list[dict[str, Any]] = []
-    for posting in repo.open_postings(uow.conn, row["id"]):
+    postings = repo.open_postings(uow.conn, row["id"])
+    _lock_lines(uow.conn, [p["line_key"] for p in postings] + [ln.line_key for ln in new_lines])
+    for posting in postings:
         line = budget_service.get_line(uow.conn, posting["budget_line_id"])
-        repo.lock_line(uow.conn, posting["line_key"])
         _post(
             uow.conn,
             allocation_id=row["id"],
@@ -816,8 +832,8 @@ def _check_budget(
 ) -> list[str]:
     """Lock each line and return the keys that would go over budget (reason required)."""
     over = []
+    _lock_lines(conn, [line.line_key for line, _ in parts])
     for line, amount in sorted(parts, key=lambda p: p[0].line_key):
-        repo.lock_line(conn, line.line_key)
         if _balance(conn, line).over_after(amount):
             over.append(line.line_key)
     if over and not reason:
@@ -1005,7 +1021,7 @@ def reassign(
     line = _resolve_line(uow.conn, row, budget_line_id, "/budgetLineId")
     amount = Decimal(row["amount"])
     now = clock.now()
-    reversed_ = _reverse_all(uow, row, clean, now)
+    reversed_ = _reverse_all(uow, row, clean, now, new_lines=[line])
     over = _check_budget(uow.conn, [(line, amount)], clean)
     posted = _post_parts(uow, row, [(line, amount)], clean, now)
     _decided(uow, allocation_id, "confirmed", clean, now, proposed_line_id=line.id)
@@ -1054,7 +1070,7 @@ def split(
             [{"pointer": "/parts", "detail": e} for e in errors], detail=errors[0]
         )
     now = clock.now()
-    reversed_ = _reverse_all(uow, row, clean or "split", now)
+    reversed_ = _reverse_all(uow, row, clean or "split", now, new_lines=lines)
     pairs = list(zip(lines, [p.amount for p in parts], strict=True))
     over = _check_budget(uow.conn, pairs, clean)
     posted = _post_parts(uow, row, pairs, clean, now)
@@ -1156,6 +1172,18 @@ class BulkOutcome:
     results: list[BulkResult] = field(default_factory=list)
 
 
+def _bulk_line_keys(conn: Connection, items: list[BulkItem]) -> list[str]:
+    """Line keys a bulk confirm may post to (unknown items are skipped; confirm reports them)."""
+    keys = []
+    for item in items:
+        row = repo.get_allocation(conn, item.allocation_id)
+        line_id = item.budget_line_id or (row["proposed_line_id"] if row else None)
+        line = budget_service.find_line(conn, line_id) if line_id else None
+        if line is not None:
+            keys.append(line.line_key)
+    return keys
+
+
 def bulk_confirm(
     uow: UnitOfWork,
     items: list[BulkItem],
@@ -1172,7 +1200,11 @@ def bulk_confirm(
         )
     outcome = BulkOutcome()
     with bulk_slot(max_concurrent):
-        for index, item in enumerate(items):
+        # Every lock is held until the batch commits, so take the target lines' ledger locks up
+        # front in sorted order, and lock allocation rows in id order. Results keep the request
+        # order.
+        _lock_lines(uow.conn, _bulk_line_keys(uow.conn, items))
+        for index, item in sorted(enumerate(items), key=lambda p: p[1].allocation_id):
             try:
                 with uow.conn.begin_nested():
                     allocation = confirm(
@@ -1188,6 +1220,7 @@ def bulk_confirm(
                 outcome.results.append(
                     BulkResult(index, exc.status, problem=exc.to_problem(request_id=uow.request_id))
                 )
+        outcome.results.sort(key=lambda r: r.index)
         uow.audit(
             "allocation.bulk_confirmed",
             "allocation",

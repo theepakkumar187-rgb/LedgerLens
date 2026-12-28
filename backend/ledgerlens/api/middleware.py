@@ -237,7 +237,7 @@ def _reserve(
 ) -> dict[str, Any] | None:
     """Reserve the key. Returns the stored response to replay, or None to proceed."""
     now = utcnow()
-    with db.transaction() as conn:
+    with db.system_transaction() as conn:
         conn.execute(
             text(
                 "DELETE FROM idempotency_keys WHERE user_id = :u AND key = :k AND expires_at < :now"
@@ -282,7 +282,7 @@ def _reserve(
 
 
 def _release(db: Database, user_id: uuid.UUID, key: str) -> None:
-    with db.transaction() as conn:
+    with db.system_transaction() as conn:
         conn.execute(
             text(
                 "DELETE FROM idempotency_keys WHERE user_id = :u AND key = :k"
@@ -305,7 +305,7 @@ def _store(
         for k, v in raw_headers
         if k.decode("latin-1").lower() in _REPLAY_HEADERS
     }
-    with db.transaction() as conn:
+    with db.system_transaction() as conn:
         conn.execute(
             text(
                 "UPDATE idempotency_keys SET status = 'completed', response_status = :s,"

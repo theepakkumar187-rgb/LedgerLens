@@ -48,6 +48,14 @@ make up && make migrate && make seed && make dev
 Pin the ports with `make dev API_PORT=8010 WEB_PORT=5190`. `make seed` can be re-run at any time;
 it skips what is already there.
 
+> **Before you upload your own documents.** Without an Anthropic API key the app runs in
+> recorded mode: it replays recorded model responses, which exist only for the bundled sample
+> documents (`samples/out/`). Any other upload is accepted but ends as **Failed** ("Recorded
+> mode has no AI model"), and the upload page shows a yellow "Recorded mode" notice. To read
+> your own files, set both `MODEL_PROVIDER=auto` and `ANTHROPIC_API_KEY` in `.env` and restart
+> `make dev` (step 4). If your `.env` says `MODEL_PROVIDER=recorded`, adding the key alone
+> changes nothing. Chat and summaries still work without a key (labelled offline answers).
+
 ### 3. Sign in
 
 Open the web app, choose **Sign in with single sign-on** and pick a user on the local sign-in
@@ -58,8 +66,13 @@ page (there are no passwords; this mock identity provider exists only in local a
 | `admin` | Avery Admin | Admin | all | Everything, including **Admin**: users and role overrides, connectors, jobs, audit and access logs, LLM usage, notification rules, retention, cost approvals and the search index |
 | `owner.it` | Olivia Owner | Owner | IT | IT contracts and invoices, review queue, budget, alerts, search and chat; can upload and correct values. No Exceptions, no Admin |
 | `finance` | Felix Finance | Finance | all | Every department's contracts, invoices, exceptions (allocation decisions), budget import and the monthly burn CSV export, vendors, alerts. No Admin |
-| `viewer.it` | Vera Viewer | Viewer | IT | Read-only: dashboard, IT contracts, vendors, search and chat |
+| `viewer.it` | Vera Viewer | Viewer | IT | Read-only: dashboard, IT contracts (and existing summaries), vendors, search and chat |
 | `viewer.ops` | Omar Ops | Viewer | Operations | Read-only, Operations only: the IT documents never appear in lists, search or chat |
+
+Roles are granted per department. A user in two groups, for example Owner in IT and Viewer in
+Operations, can upload, edit and acknowledge alerts in IT only and reads Operations contracts as a
+Viewer; finance views (invoices, budget, review queue) cover only IT. Admin local role overrides
+work the same way.
 
 A good first tour: sign in as `admin`, open **Contracts**, then a contract to see each value
 with its page and quote; **Exceptions** for invoices waiting for a decision; **Search** and
@@ -262,7 +275,7 @@ The sample recordings in `backend/tests/fixtures/recordings/` are synthetic (`"r
 | Action | Admin | Owner | Finance | Viewer |
 | --- | --- | --- | --- | --- |
 | Search and chat (`search:use`, `chat:use`) | yes | yes | yes | yes |
-| Generate summaries (`contracts:summarize`) | yes | yes | yes | yes |
+| Generate summaries (`contracts:summarize`) | yes | yes | yes | no (reads existing summaries) |
 | Approve long-document costs (`documents:approve`) | yes | | | |
 | Re-embed or rebuild the search index (`search:manage`) | yes | | | |
 

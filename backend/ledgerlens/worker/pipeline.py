@@ -71,7 +71,7 @@ class PipelineRunner:
         self, file_sha256: str, step: Step, step_input: dict[str, Any], *, job_id: Any = None
     ) -> StepResult:
         key = {"sha": file_sha256, "name": step.name, "version": step.version}
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             row = (
                 conn.execute(
                     text(
@@ -119,7 +119,7 @@ class PipelineRunner:
         error: str | None,
         started: float,
     ) -> None:
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             conn.execute(
                 text(
                     "UPDATE pipeline_steps SET status = :status, output = CAST(:output AS jsonb),"

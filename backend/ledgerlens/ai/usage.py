@@ -107,7 +107,7 @@ class DbUsageSink:
         self.db = db
 
     def record(self, call: CallRecord) -> None:
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             conn.execute(
                 text(
                     "INSERT INTO llm_calls (id, occurred_at, provider, model_id, prompt_name,"
@@ -142,7 +142,7 @@ class DbUsageSink:
             )
 
     def spent_since(self, since: datetime) -> Decimal:
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             value = conn.execute(
                 text(
                     "SELECT coalesce(sum(cost_amount), 0) FROM llm_calls"

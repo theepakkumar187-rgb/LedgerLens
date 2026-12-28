@@ -26,6 +26,7 @@ from ledgerlens.core.errors import AppError
 from ledgerlens.core.ids import new_id
 from ledgerlens.core.web import UnitOfWork
 from ledgerlens.devtools.mock_oidc import MockOidcProvider
+from ledgerlens.modules.allocations import repository as allocations_repo
 from ledgerlens.modules.allocations import service as allocations
 from ledgerlens.modules.allocations.repository import find_rule
 from ledgerlens.modules.invoices import service as invoices
@@ -436,3 +437,44 @@ def test_confirm_after_reimport_uses_the_active_line(
     [posting] = response.json()["postings"]
     balance = _balance(client, env, "PRJ-DC-02", "CC-IT-110")
     assert posting["budgetLineId"] == balance["budgetLineId"]
+
+
+def test_reassign_takes_the_line_locks_in_sorted_order(
+    client: TestClient,
+    app_db: Database,
+    env: dict[str, Any],
+    oidc: MockOidcProvider,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Reversal and re-posting lock every affected line in one sorted pass, so two opposite
+    reassignments cannot deadlock (review finding)."""
+    allocation_id = env["allocations"]["I01"]
+    current = _get(client, env["finance"], allocation_id)
+    [posting] = current.json()["postings"]
+    old_key = posting["lineKey"]
+    lines = client.get(
+        f"/api/v1/allocations/{allocation_id}/candidate-lines", headers=env["finance"]
+    ).json()["items"]
+    target = next(i for i in lines if i["lineKey"] != old_key)
+    principal = client.app.state.authenticator.authenticate(  # type: ignore[attr-defined]
+        oidc.mint_access_token("finance")
+    )
+    seen: list[str] = []
+    original = allocations_repo.lock_line
+
+    def recording_lock(conn: Any, key: str) -> None:
+        seen.append(key)
+        original(conn, key)
+
+    monkeypatch.setattr(allocations_repo, "lock_line", recording_lock)
+    with app_db.transaction(principal.db_context()) as conn:
+        allocations.reassign(
+            UnitOfWork(conn, principal, None, None),
+            allocation_id,
+            if_match=current.headers["ETag"],
+            budget_line_id=uuid.UUID(target["budgetLineId"]),
+            reason="Lock order check",
+        )
+    first_pass = seen[:2]
+    assert sorted(first_pass) == sorted({old_key, target["lineKey"]})
+    assert first_pass == sorted(first_pass)

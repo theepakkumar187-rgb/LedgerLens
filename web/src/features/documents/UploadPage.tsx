@@ -1,7 +1,9 @@
 import {
+  Alert,
   Anchor,
   Button,
   Card,
+  Code,
   Grid,
   Group,
   List,
@@ -17,6 +19,7 @@ import {
   IconCloudUpload,
   IconFileText,
   IconFileTypePdf,
+  IconInfoCircle,
   IconShieldCheck,
   IconUpload,
   IconX,
@@ -112,14 +115,22 @@ function outcome(document: DocumentDetail): Pick<UploadItem, 'status' | 'message
 }
 
 const TERMINAL_JOB = new Set(['succeeded', 'dead', 'cancelled']);
+// Live progress streams per tab. Browsers allow six HTTP/1.1 connections per origin, so more
+// streams would queue every other API call; further files are followed by polling instead.
+const MAX_JOB_STREAMS = 3;
+const POLL_MS = 1500;
 
 export function UploadPage() {
   const { me } = useSession();
-  const [departmentId, setDepartmentId] = useState<string | null>(me.departments[0]?.id ?? null);
+  const uploadIds = me.departmentsByPermission['documents:upload'] ?? [];
+  const departments = me.departments.filter((d) => uploadIds.includes(d.id));
+  const [departmentId, setDepartmentId] = useState<string | null>(departments[0]?.id ?? null);
   const [items, setItems] = useState<UploadItem[]>([]);
   const [rejections, setRejections] = useState<string[]>([]);
   const controllers = useRef(new Set<AbortController>());
+  const streams = useRef(0);
   const openRef = useRef<() => void>(null);
+  const recorded = me.aiProvider !== 'anthropic';
 
   useEffect(() => {
     const active = controllers.current;
@@ -150,11 +161,20 @@ export function UploadPage() {
       }
     };
     try {
-      try {
-        await watchJob(jobId, onJob, controller.signal);
-      } catch (error) {
-        if (controller.signal.aborted) return;
-        // Stream interrupted: fall back to polling the job.
+      let streamed = false;
+      if (streams.current < MAX_JOB_STREAMS) {
+        streams.current += 1;
+        try {
+          await watchJob(jobId, onJob, controller.signal);
+          streamed = true;
+        } catch {
+          if (controller.signal.aborted) return;
+          // Stream interrupted: fall back to polling the job.
+        } finally {
+          streams.current -= 1;
+        }
+      }
+      if (!streamed) {
         for (;;) {
           const job = await unwrap(
             api.GET('/api/v1/jobs/{job_id}', {
@@ -164,9 +184,8 @@ export function UploadPage() {
           );
           onJob(job);
           if (TERMINAL_JOB.has(job.status)) break;
-          await new Promise((resolve) => setTimeout(resolve, 1500));
+          await new Promise((resolve) => setTimeout(resolve, POLL_MS));
         }
-        void error;
       }
       await finish(key, documentId, controller.signal);
     } catch {
@@ -248,11 +267,27 @@ export function UploadPage() {
         <Grid.Col span={{ base: 12, lg: 8 }}>
           <Card withBorder radius="md" padding="lg">
             <Stack gap="md">
-              {me.departments.length > 1 ? (
+              {recorded ? (
+                <Alert
+                  color="yellow"
+                  variant="light"
+                  icon={<IconInfoCircle size={18} aria-hidden />}
+                  title="Recorded mode: only the bundled sample documents can be read"
+                  data-testid="recorded-mode-notice"
+                >
+                  The server has no AI model configured, so it replays recorded responses for the
+                  sample contracts and invoices. Your own files will upload but stop with
+                  &quot;Failed&quot;. To read them, set <Code>MODEL_PROVIDER=auto</Code> and{' '}
+                  <Code>ANTHROPIC_API_KEY</Code> in <Code>.env</Code>, then restart{' '}
+                  <Code>make dev</Code>. Adding the key alone is not enough while <Code>.env</Code>{' '}
+                  says <Code>MODEL_PROVIDER=recorded</Code>.
+                </Alert>
+              ) : null}
+              {departments.length > 1 ? (
                 <Select
                   label="Department"
                   description="Who can see the documents. Only people in this department, Finance and administrators can open them."
-                  data={me.departments.map((d) => ({ value: d.id, label: d.name }))}
+                  data={departments.map((d) => ({ value: d.id, label: d.name }))}
                   value={departmentId}
                   onChange={setDepartmentId}
                   allowDeselect={false}
@@ -262,7 +297,7 @@ export function UploadPage() {
               ) : (
                 <Text size="sm">
                   Documents are added to{' '}
-                  <strong>{me.departments[0]?.name ?? 'your department'}</strong>.
+                  <strong>{departments[0]?.name ?? 'your department'}</strong>.
                 </Text>
               )}
               <Dropzone

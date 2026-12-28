@@ -27,7 +27,7 @@ def _type() -> str:
 
 
 def _enqueue(db: Database, job_type: str, n: int, **kwargs: Any) -> list[uuid.UUID]:
-    with db.transaction() as conn:
+    with db.system_transaction() as conn:
         return [
             jobs.enqueue(
                 conn, job_type, payload={"n": i}, idempotency_key=f"{job_type}:{i}", **kwargs
@@ -82,7 +82,7 @@ def test_two_workers_process_every_job_exactly_once(app_db: Database) -> None:
         t.join(timeout=60)
     assert set(seen) == {str(i) for i in ids}
     assert all(count == 1 for count in seen.values())
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         statuses = {jobs.get(conn, i).status for i in ids}  # type: ignore[union-attr]
     assert statuses == {"succeeded"}
 
@@ -99,7 +99,7 @@ def test_failures_retry_with_backoff_then_dead_letter(app_db: Database) -> None:
         app_db, {job_type: boom}, clock=clock, job_types=[job_type], rng=random.Random(1)
     )
     assert worker.run_once()
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         job = jobs.get(conn, job_id)
     assert job is not None
     assert job.status == "queued"
@@ -112,7 +112,7 @@ def test_failures_retry_with_backoff_then_dead_letter(app_db: Database) -> None:
     for _ in range(2):
         clock.advance(timedelta(hours=1))
         assert worker.run_once()
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         job = jobs.get(conn, job_id)
     assert job is not None
     assert job.status == "dead"
@@ -120,7 +120,7 @@ def test_failures_retry_with_backoff_then_dead_letter(app_db: Database) -> None:
     assert job.dead_letter_reason is not None
     assert job.dead_letter_reason.startswith("max_attempts_exhausted")
 
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         requeued = jobs.requeue_dead(conn, job_id, actor=None, clock=clock)
     assert requeued is not None
     assert (requeued.status, requeued.attempts) == ("queued", 0)
@@ -130,12 +130,12 @@ def test_expired_lease_is_reclaimed(app_db: Database) -> None:
     clock = ManualClock(datetime(2026, 6, 2, tzinfo=UTC))
     job_type = _type()
     [job_id] = _enqueue(app_db, job_type, 1, clock=clock)
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         claimed = jobs.claim(conn, "crashed", lease_seconds=60, job_types=[job_type], clock=clock)
         assert claimed is not None
         assert jobs.claim(conn, "other", job_types=[job_type], clock=clock) is None
     clock.advance(timedelta(minutes=2))
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         again = jobs.claim(conn, "other", job_types=[job_type], clock=clock)
     assert again is not None
     assert (again.id, again.attempts) == (job_id, 2)
@@ -145,7 +145,7 @@ def test_unknown_job_type_goes_to_dead_letter(app_db: Database) -> None:
     job_type = _type()
     [job_id] = _enqueue(app_db, job_type, 1)
     assert Worker(app_db, {}, job_types=[job_type]).run_once()
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         job = jobs.get(conn, job_id)
     assert job is not None
     assert job.status == "dead"
@@ -159,7 +159,7 @@ def test_outbox_commits_with_the_change_and_relays_once(app_db: Database) -> Non
     aggregate = str(uuid.uuid4())
 
     def publish_then_fail() -> None:
-        with app_db.transaction() as conn:
+        with app_db.system_transaction() as conn:
             publish(
                 conn,
                 "tests.thing_happened.v1",
@@ -171,7 +171,7 @@ def test_outbox_commits_with_the_change_and_relays_once(app_db: Database) -> Non
 
     with pytest.raises(RuntimeError):
         publish_then_fail()
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         publish(
             conn,
             "tests.thing_happened.v1",
@@ -179,9 +179,9 @@ def test_outbox_commits_with_the_change_and_relays_once(app_db: Database) -> Non
             aggregate_id=aggregate,
             payload={"x": 1},
         )
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         assert relay_outbox(conn, subs) >= 1
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         assert relay_outbox(conn, subs) == 0
         rows = (
             conn.execute(text("SELECT payload FROM jobs WHERE job_type = :t"), {"t": job_type})
@@ -226,7 +226,7 @@ def test_pipeline_skips_completed_steps_and_resumes_after_failure(app_db: Databa
     assert all(r.skipped for r in again.values())
     bumped = runner.run(sha, [Step("layout", 1, layout), Step("classify", 2, classify)], {})
     assert not bumped["classify"].skipped
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         attempts = conn.execute(
             text(
                 "SELECT attempts FROM pipeline_steps WHERE file_sha256 = :s"

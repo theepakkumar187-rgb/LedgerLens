@@ -1108,7 +1108,7 @@ def verification_from_state(state: dict[str, Any]) -> Verification:
 register_permission(
     "contracts:summarize",
     "Generate page-cited summaries of contracts in your departments",
-    ["Admin", "Owner", "Finance", "Viewer"],
+    ["Admin", "Owner", "Finance"],
 )
 SUMMARY_PROMPT = ("summarize_contract", "v1")
 SUMMARIZE_JOB_TYPE = "contracts.summarize"

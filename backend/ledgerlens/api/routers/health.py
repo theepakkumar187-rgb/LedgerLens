@@ -52,7 +52,7 @@ def health_ready(request: Request) -> Any:
     db: Database = request.app.state.db
     checks: dict[str, str] = {}
     try:
-        with db.transaction() as conn:
+        with db.system_transaction() as conn:
             versions = {
                 str(v)
                 for v in conn.execute(text("SELECT version_num FROM alembic_version")).scalars()

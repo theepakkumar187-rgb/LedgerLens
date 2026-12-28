@@ -8,7 +8,7 @@ import time
 from typing import Any
 
 from ledgerlens.core.auth.mapping import GroupMapping
-from ledgerlens.core.auth.principal import Department, Principal
+from ledgerlens.core.auth.principal import Department, Principal, RoleGrant
 from ledgerlens.core.auth.tokens import TokenVerifier
 from ledgerlens.core.auth.users import (
     all_departments,
@@ -59,34 +59,32 @@ class Authenticator:
 
     def _sync(self, subject: str, email: str, name: str, groups: list[str]) -> Principal:
         mapped = self.mapping.map_groups(groups)
-        with self.db.transaction() as conn:
+        with self.db.system_transaction() as conn:
             user_id, _ = upsert_user(conn, subject=subject, email=email, display_name=name)
             scoped = departments_by_code(conn, mapped.department_codes)
-            by_code = {d.code: d.id for d in scoped}
+            by_code = {d.code: d for d in scoped}
             grants: set[tuple[str, Any]] = set()
+            role_grants: set[RoleGrant] = set()
             for group in groups:
                 grant = self.mapping.groups.get(group)
                 if grant is None:
                     continue
                 if grant.department and grant.department not in by_code:
                     continue
-                grants.add((grant.role, by_code.get(grant.department or "")))
+                department = by_code.get(grant.department or "")
+                grants.add((grant.role, department.id if department else None))
+                role_grants.add(self._grant(grant.role, department))
             sync_roles(conn, user_id, grants)
-            roles = set(mapped.roles)
-            all_departments_flag = mapped.all_departments
-            extra: dict[Any, Department] = {}
-            # Local overrides (Admin > Users and roles) add roles and departments on top of the
-            # IdP groups. They are audited when granted or revoked.
+            # Local overrides (Admin > Users and roles) add grants on top of the IdP groups. They
+            # are audited when granted or revoked.
             for role, department in local_grants(conn, user_id):
-                roles.add(role)
-                if role in self.mapping.all_department_roles:
-                    all_departments_flag = True
-                if department is not None:
-                    extra[department.id] = department
+                role_grants.add(self._grant(role, department))
+            roles = {g.role for g in role_grants}
+            all_departments_flag = any(g.all_departments for g in role_grants)
             if all_departments_flag:
                 departments = all_departments(conn)
             else:
-                merged = {d.id: d for d in scoped} | extra
+                merged = {g.department.id: g.department for g in role_grants if g.department}
                 departments = sorted(merged.values(), key=lambda d: d.code)
         return Principal(
             user_id=user_id,
@@ -96,7 +94,17 @@ class Authenticator:
             roles=frozenset(roles),
             departments=tuple(departments),
             all_departments=all_departments_flag,
+            grants=tuple(
+                sorted(
+                    role_grants, key=lambda g: (g.role, g.department.code if g.department else "")
+                )
+            ),
         )
+
+    def _grant(self, role: str, department: Department | None) -> RoleGrant:
+        if role in self.mapping.all_department_roles:
+            return RoleGrant(role, None, all_departments=True)
+        return RoleGrant(role, department)
 
     def clear_cache(self) -> None:
         with self._lock:

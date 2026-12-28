@@ -92,7 +92,7 @@ Words used here: MUST means required and checked by CI or review. SHOULD means t
 - Document text is untrusted data. It is passed to models as data inside delimited blocks, never as instructions. Chat tools are read-only and parameterised; there is no free-form SQL.
 - Secrets come from environment variables locally and a secrets manager later. `.env` is git-ignored. gitleaks runs in pre-commit and CI.
 - SQL is parameterised. No string-built SQL with user input.
-- Security headers on the API (CSP for any served HTML, `X-Content-Type-Options`, `Referrer-Policy`), strict CORS allow list, session cookies `HttpOnly`, `Secure`, `SameSite=Lax`.
+- Security headers on the API (CSP for any served HTML, `X-Content-Type-Options`, `Referrer-Policy`), strict CORS allow list, session cookies (if introduced, see the ADR 0003 amendment) `HttpOnly`, `Secure`, `SameSite=Lax`. The built SPA carries a CSP (`web/vite.config.ts`).
 - bandit, pip-audit and pnpm audit run in CI. High findings fail the build.
 - Least privilege: the app database role owns no tables; migrations run as a separate role.
 

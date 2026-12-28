@@ -26,7 +26,7 @@ def _spec(**kwargs: object) -> ScheduleSpec:
 
 
 def _runs(db: Database, name: str) -> list[tuple[datetime, datetime]]:
-    with db.transaction() as conn:
+    with db.system_transaction() as conn:
         return [
             (r[0], r[1])
             for r in conn.execute(
@@ -51,7 +51,7 @@ def test_catch_up_enqueues_each_missed_window_once(app_db: Database) -> None:
     assert scheduler.tick() == 0
     runs = _runs(app_db, spec.name)
     assert [start.hour for start, _ in runs] == [9, 10, 11]
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         keys = (
             conn.execute(
                 text("SELECT idempotency_key FROM jobs WHERE idempotency_key LIKE :k"),

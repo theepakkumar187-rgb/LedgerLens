@@ -32,6 +32,7 @@ import {
   IconPlayerStopFilled,
   IconRobot,
   IconSend,
+  IconShieldSearch,
   IconTrash,
 } from '@tabler/icons-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
@@ -250,7 +251,9 @@ export function ChatPage() {
         question,
         {
           onQuestion: (stored) => setPending((p) => (p ? { ...p, stored } : p)),
-          onStatus: (stage) => setPending((p) => (p ? { ...p, stage } : p)),
+          // 'fallback': the live model failed mid-answer; the offline answer replaces its text.
+          onStatus: (stage) =>
+            setPending((p) => (p ? { ...p, stage, text: stage === 'fallback' ? '' : p.text } : p)),
           onDelta: (delta) => setPending((p) => (p ? { ...p, text: p.text + delta } : p)),
         },
         abort.signal,
@@ -410,10 +413,27 @@ export function ChatPage() {
                         </Text>
                       </Group>
                       {pending.text ? (
-                        <Text size="sm" className={classes.answer} component="div">
-                          {pending.text.replace(/\[(S\d{1,2})\]/g, '')}
-                          <span className={classes.cursor} aria-hidden />
-                        </Text>
+                        <>
+                          <Text
+                            size="sm"
+                            className={classes.answer}
+                            component="div"
+                            c={pending.stage === 'answering' ? 'dimmed' : undefined}
+                          >
+                            {pending.text.replace(/\[(S\d{1,2})\]/g, '')}
+                            <span className={classes.cursor} aria-hidden />
+                          </Text>
+                          {pending.stage === 'answering' ? (
+                            <Group gap={6} mt="xs" wrap="nowrap" data-testid="checking-sources">
+                              <IconShieldSearch size={14} aria-hidden />
+                              <Text size="xs" c="dimmed">
+                                Checking sources. Each quote is checked against its page when the
+                                answer is complete, and statements that cannot be verified are
+                                labelled.
+                              </Text>
+                            </Group>
+                          ) : null}
+                        </>
                       ) : (
                         <Skeleton height={14} width="70%" />
                       )}

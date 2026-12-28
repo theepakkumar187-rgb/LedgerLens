@@ -114,7 +114,7 @@ def test_rerunning_the_pipeline_skips_finished_steps_and_creates_nothing_twice(
 ) -> None:
     upload = _upload(app_db, settings, department, sample_bytes(C01))
     assert process_job(app_db, settings, upload.job_id) == "succeeded"
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         conn.execute(
             text("UPDATE jobs SET status = 'queued' WHERE id = :id"), {"id": upload.job_id}
         )

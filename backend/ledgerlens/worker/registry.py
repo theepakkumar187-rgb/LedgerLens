@@ -46,7 +46,7 @@ class Registry:
 
 
 def cleanup_idempotency_keys(ctx: JobContext) -> dict[str, Any]:
-    with ctx.db.transaction() as conn:
+    with ctx.db.system_transaction() as conn:
         deleted = conn.execute(
             text("DELETE FROM idempotency_keys WHERE expires_at < :now"), {"now": ctx.clock.now()}
         ).rowcount

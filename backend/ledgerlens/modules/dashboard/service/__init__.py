@@ -12,7 +12,7 @@ from typing import Any
 from sqlalchemy import Connection
 
 from ledgerlens.core.auth.principal import Principal
-from ledgerlens.core.authz import principal_has_permission
+from ledgerlens.core.authz import permission_scope, principal_has_permission
 from ledgerlens.core.config import Settings
 from ledgerlens.modules.alerts import service as alerts_service
 from ledgerlens.modules.allocations import service as allocations_service
@@ -116,22 +116,33 @@ def build(conn: Connection, principal: Principal, settings: Settings, today: dat
 
     fiscal_year = None
     burn = None
+    # Each section runs with the RLS context of its own permission, so a role granted in one
+    # department does not widen another section (Owner in IT, Viewer in OPS sees IT burn only).
     if principal_has_permission(principal, "budget:read"):
-        years = budget_service.fiscal_years(conn)
-        current = allocations_service.current_fiscal_year(today, settings.fiscal_year_start_month)
-        fiscal_year = current if current in years or not years else years[0]
-        burn = allocations_service.burn_by_department(conn, fiscal_year)
+        with permission_scope(conn, principal, "budget:read"):
+            years = budget_service.fiscal_years(conn)
+            current = allocations_service.current_fiscal_year(
+                today, settings.fiscal_year_start_month
+            )
+            fiscal_year = current if current in years or not years else years[0]
+            burn = allocations_service.burn_by_department(conn, fiscal_year)
 
     can_exceptions = principal_has_permission(principal, "exceptions:read")
     can_alerts = principal_has_permission(principal, "alerts:read")
+    review_total = open_exceptions = open_alerts = None
+    if principal_has_permission(principal, "review:read"):
+        with permission_scope(conn, principal, "review:read"):
+            review_total = contracts_service.review_total(conn)
+    if can_exceptions:
+        with permission_scope(conn, principal, "exceptions:read"):
+            open_exceptions = allocations_service.status_counts(conn).get("open", 0)
+    if can_alerts:
+        with permission_scope(conn, principal, "alerts:read"):
+            open_alerts = alerts_service.open_alert_count(conn)
     work: dict[str, int | None] = {
-        "reviewQueue": contracts_service.review_total(conn)
-        if principal_has_permission(principal, "review:read")
-        else None,
-        "openExceptions": allocations_service.status_counts(conn).get("open", 0)
-        if can_exceptions
-        else None,
-        "openAlerts": alerts_service.open_alert_count(conn) if can_alerts else None,
+        "reviewQueue": review_total,
+        "openExceptions": open_exceptions,
+        "openAlerts": open_alerts,
         "vendorProposals": vendors_service.pending_proposal_count(conn),
     }
     return Dashboard(

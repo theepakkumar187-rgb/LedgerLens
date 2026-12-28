@@ -413,8 +413,20 @@ describe('contract summary tab', () => {
       route('GET', /\/fields$/, () => json({ items: sampleFields() })),
       route('GET', /\/summary$/, () => problem(404, 'summary.not_found', 'Not found')),
     ]);
-    renderRoutes(routes, { path: `/contracts/${CONTRACT_ID}?tab=summary`, me: makeMe('Viewer') });
+    renderRoutes(routes, { path: `/contracts/${CONTRACT_ID}?tab=summary`, me: makeMe('Owner') });
     expect(await screen.findByText('No summary yet')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Generate summary' })).toBeInTheDocument();
+  });
+
+  it('does not offer Viewers to generate summaries (billed model calls)', async () => {
+    mockApi([
+      route('GET', /^\/api\/v1\/contracts\/[^/]+$/, () => json(makeContract())),
+      route('GET', /\/fields$/, () => json({ items: sampleFields() })),
+      route('GET', /\/summary$/, () => problem(404, 'summary.not_found', 'Not found')),
+    ]);
+    renderRoutes(routes, { path: `/contracts/${CONTRACT_ID}?tab=summary`, me: makeMe('Viewer') });
+    expect(await screen.findByText('No summary yet')).toBeInTheDocument();
+    expect(screen.getByText(/the contract owner, Finance or an administrator/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Generate summary' })).not.toBeInTheDocument();
   });
 });

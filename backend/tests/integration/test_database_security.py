@@ -51,7 +51,7 @@ def _labels(db: Database, ctx: DbContext, table: str) -> list[str]:
 
 
 def test_app_role_is_not_owner_and_cannot_bypass_rls(app_db: Database) -> None:
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         row = conn.execute(
             text("SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user")
         ).one()
@@ -100,25 +100,37 @@ def test_rls_blocks_writes_into_other_departments(
 
 
 def test_audit_log_is_append_only_for_the_app_role(app_db: Database) -> None:
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         audit_id = write_audit(conn, actor_user_id=None, action="test.append", entity_type="test")
-    with pytest.raises(ProgrammingError, match="permission denied"), app_db.transaction() as conn:
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        app_db.system_transaction() as conn,
+    ):
         conn.execute(
             text("UPDATE audit_log SET action = 'tampered' WHERE id = :id"), {"id": audit_id}
         )
-    with pytest.raises(ProgrammingError, match="permission denied"), app_db.transaction() as conn:
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        app_db.system_transaction() as conn,
+    ):
         conn.execute(text("DELETE FROM audit_log WHERE id = :id"), {"id": audit_id})
-    with pytest.raises(ProgrammingError, match="permission denied"), app_db.transaction() as conn:
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        app_db.system_transaction() as conn,
+    ):
         conn.execute(text("UPDATE access_log SET action = 'x'"))
 
 
 def test_audit_log_is_append_only_even_for_the_owner(migrated: Engine, app_db: Database) -> None:
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         audit_id = write_audit(conn, actor_user_id=None, action="test.owner", entity_type="test")
     with pytest.raises(DBAPIError, match="append-only"), migrated.begin() as conn:
         conn.execute(text("DELETE FROM audit_log WHERE id = :id"), {"id": audit_id})
 
 
 def test_app_role_cannot_delete_business_rows(app_db: Database) -> None:
-    with pytest.raises(ProgrammingError, match="permission denied"), app_db.transaction() as conn:
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        app_db.system_transaction() as conn,
+    ):
         conn.execute(text("DELETE FROM users WHERE false"))

@@ -167,7 +167,7 @@ def process_job(app_db: Database, settings: Settings, job_id: uuid.UUID) -> str:
     from ledgerlens.worker.consumer import Worker
     from ledgerlens.worker.registry import build_registry
 
-    with app_db.transaction() as conn:
+    with app_db.system_transaction() as conn:
         row = (
             conn.execute(
                 text(

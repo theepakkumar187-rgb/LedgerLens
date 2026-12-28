@@ -99,6 +99,6 @@ export const STATUS_REASON_LABELS: Record<string, string> = {
   unreadable: 'The file could not be read.',
   too_many_pages: 'The document has too many pages.',
   'ai.recording_missing':
-    'No recorded model response for this document. Set ANTHROPIC_API_KEY to process new documents.',
+    'Recorded mode has no AI model, and only the bundled sample documents have recorded responses. To read your own documents, set MODEL_PROVIDER=auto and ANTHROPIC_API_KEY in .env and restart.',
   'ai.provider_not_configured': 'The AI provider is not configured.',
 };

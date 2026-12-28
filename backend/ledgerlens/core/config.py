@@ -34,7 +34,9 @@ class Settings(BaseSettings):
         env_file=_env_files(), env_file_encoding="utf-8", extra="ignore"
     )
 
-    app_env: Literal["local", "test", "staging", "production"] = "local"
+    # Fails closed: without APP_ENV the process runs as production, where the mock OIDC provider,
+    # seeds and the e2e reset refuse to run. .env.example sets APP_ENV=local for development.
+    app_env: Literal["local", "test", "staging", "production"] = "production"
     log_level: str = "INFO"
     log_format: Literal["json", "console"] = "json"
     api_base_url: str = "http://localhost:8000"
