@@ -16,6 +16,16 @@
     "build": "pass",
     "tests": "pass",
     "test_quality": "pass",
-    "summary": "Architect re-ran at 2871bee: make lint exit 0; web pnpm build exit 0; make test 915 backend passed (30 eval deselected) + 84 vitest passed; make eval 30 passed. Coder's FEAT-007 run of make up && make migrate && make seed && make test && make eval && make e2e passed (26 Playwright). Spot-checked tests: ledger double confirm counts allocation_ledger rows in SQL, search/chat access tests assert restricted chunks never reach SQL results or model input with positive control. Docker still unreachable; no-Docker path used. No live Claude run (no key yet)."
+    "summary": "Architect re-ran at 2871bee: make lint exit 0; web pnpm build exit 0; make test 915 backend passed (30 eval deselected) + 84 vitest passed; make eval 30 passed. Coder's FEAT-007 run of make up && make migrate && make seed && make test && make eval && make e2e passed (26 Playwright). Spot-checked tests: ledger double confirm counts allocation_ledger rows in SQL, search/chat access tests assert restricted chunks never reach SQL results or model input with positive control. Docker still unreachable; no-Docker path used. No live Claude run (no key yet). After review fixes (f5634b1): make test 923 backend + 87 web, make eval 30, make e2e 27 (coder run)."
+  },
+  "review": {
+    "iterations": 2,
+    "v1": "2026-12-28-093104-review.md NEEDS_CHANGES (11 issues, addressed in f5634b1)",
+    "v2": "2026-12-28-095541-review.md APPROVED",
+    "open_minor_issues": [
+      "UI permission checks ignore department scope (ContractDetailPage.tsx:65,:373; AlertsPage.tsx:158): mixed-group users see edit/summarize/acknowledge buttons on other-department records; backend refuses with 404. No seeded user has mixed groups.",
+      "CSP is only applied to vite build/preview, not make dev; serve CSP as HTTP header and add frame-src for Entra before production.",
+      "Live Anthropic path never run (no API key yet); tokens in sessionStorage accepted for now per ADR 0003."
+    ]
   }
 }
