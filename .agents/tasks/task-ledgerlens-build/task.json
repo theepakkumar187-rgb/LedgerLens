@@ -1,7 +1,7 @@
 {
   "task_id": "task-ledgerlens-build",
   "task_description": "Build the LedgerLens single-tenant enterprise contracts and invoices platform locally (FastAPI modular monolith, Postgres, React enterprise UI, Anthropic via ModelClient with recorded mode), following the agreed engineering standards, built and tested end to end. AWS infrastructure is the documented final phase and out of scope here.",
-  "status": "in_progress",
+  "status": "completed",
   "feature_order": [
     "FEAT-001",
     "FEAT-002",
@@ -11,5 +11,11 @@
     "FEAT-006",
     "FEAT-007"
   ],
-  "blocked_reason": null
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "test_quality": "pass",
+    "summary": "Architect re-ran at 2871bee: make lint exit 0; web pnpm build exit 0; make test 915 backend passed (30 eval deselected) + 84 vitest passed; make eval 30 passed. Coder's FEAT-007 run of make up && make migrate && make seed && make test && make eval && make e2e passed (26 Playwright). Spot-checked tests: ledger double confirm counts allocation_ledger rows in SQL, search/chat access tests assert restricted chunks never reach SQL results or model input with positive control. Docker still unreachable; no-Docker path used. No live Claude run (no key yet)."
+  }
 }
