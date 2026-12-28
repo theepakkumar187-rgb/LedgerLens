@@ -1,0 +1,28 @@
+.group {
+  border: 1px solid var(--ll-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--ll-surface);
+  overflow: hidden;
+}
+
+.row {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ll-border);
+  scroll-margin-top: 80px;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &[data-review] {
+    box-shadow: inset 3px 0 0 var(--mantine-color-yellow-6);
+  }
+
+  &[data-selected] {
+    background: #f1f5fc;
+
+    @mixin dark {
+      background: rgba(76, 110, 245, 0.12);
+    }
+  }
+}

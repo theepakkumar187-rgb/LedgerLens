@@ -1,0 +1,8 @@
+{
+  "description": "Minimum extraction scores for make eval (see test_extraction_eval.py). Raise them when a prompt or model change improves the scores; never lower them without review.",
+  "fieldAccuracy": 0.96,
+  "maxShareWithoutValidQuote": 0.0,
+  "maxReviewQueueRate": 0.03,
+  "classificationAccuracy": 1.0,
+  "clauseRecall": 1.0
+}

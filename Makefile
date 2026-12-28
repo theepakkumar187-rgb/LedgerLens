@@ -72,14 +72,19 @@ migrate: ## Apply database migrations
 	else echo "migrate: no migrations yet (added in the Skeleton phase)"; fi
 
 .PHONY: seed
-seed: ## Load synthetic seed data
-	@if [ -f backend/ledgerlens/seed.py ]; then $(BACKEND) $(UV) run python -m ledgerlens.seed; \
+seed: samples ## Load synthetic seed data (users and the 10 sample contracts) and process it
+	@if [ -f backend/ledgerlens/seed.py ]; then \
+		$(BACKEND) $(UV) run python -m ledgerlens.seed && $(UV) run python -m ledgerlens.worker --once; \
 	else echo "seed: no seed data yet (added in the Skeleton phase)"; fi
 
 .PHONY: samples
-samples: ## Generate synthetic sample documents into samples/out
+samples: ## Generate synthetic sample documents into samples/out (deterministic)
 	@if [ -f samples/generate.py ]; then $(BACKEND) $(UV) run python ../samples/generate.py; \
 	else echo "samples: generator not written yet (Phase 2)"; fi
+
+.PHONY: record-samples
+record-samples: samples ## Re-author synthetic recordings for the samples (no key needed)
+	$(BACKEND) $(UV) run python -m ledgerlens.devtools.record_samples
 
 .PHONY: lint
 lint: lint-backend lint-web ## Run all linters and type checks
@@ -106,7 +111,7 @@ format: ## Auto-format backend and web code
 test: test-backend test-web ## Run backend and web tests
 
 .PHONY: test-backend
-test-backend:
+test-backend: samples
 	$(BACKEND) $(UV) run pytest -m "not eval"
 
 .PHONY: test-web
@@ -114,17 +119,17 @@ test-web:
 	$(WEB) $(PNPM) test
 
 .PHONY: eval
-eval: ## Run AI evaluation in recorded-response mode
+eval: samples ## Run AI evaluation in recorded-response mode (writes docs/eval/extraction.md)
 	@if [ -d backend/tests/eval ]; then $(BACKEND) MODEL_PROVIDER=recorded $(UV) run pytest -m eval tests/eval; \
 	else echo "eval: no eval cases yet (Phase 2)"; fi
 
 .PHONY: record
-record: ## Refresh recorded model responses (needs ANTHROPIC_API_KEY)
+record: samples ## Refresh recorded model responses with the live API (needs ANTHROPIC_API_KEY)
 	@test -n "$$ANTHROPIC_API_KEY" || (echo "ANTHROPIC_API_KEY is not set" && exit 1)
 	$(BACKEND) MODEL_PROVIDER=anthropic RECORD_MODE=1 $(UV) run pytest -m eval tests/eval
 
 .PHONY: e2e
-e2e: up ## Run Playwright end-to-end tests (starts its own API on :8013 and web on :5180)
+e2e: up samples ## Run Playwright end-to-end tests (own API + worker on :8013, web on :5180)
 	$(WEB) $(PNPM) e2e
 
 .PHONY: openapi
@@ -140,8 +145,9 @@ worker: ## Run the job queue worker and scheduler
 	$(BACKEND) $(UV) run python -m ledgerlens.worker
 
 .PHONY: dev
-dev: ## Run API (port 8000) and web (port 5173) with reload
+dev: ## Run API (port 8000), worker and web (port 5173) with reload
 	@trap 'kill 0' INT TERM; \
 	( $(BACKEND) $(UV) run uvicorn ledgerlens.api.app:app --reload --port 8000 ) & \
+	( $(BACKEND) $(UV) run python -m ledgerlens.worker ) & \
 	( $(WEB) $(PNPM) dev ) & \
 	wait

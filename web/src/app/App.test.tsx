@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { makeMe } from '../test/fixtures';
+import { json, mockApi, route } from '../test/mockApi';
 import { fakeAuth, renderRoutes } from '../test/render';
 import { routes } from './routes';
 
@@ -41,12 +42,13 @@ describe('application shell', () => {
   });
 
   it('shows breadcrumbs and the page title on a module page', async () => {
+    mockApi([route('GET', /^\/api\/v1\/contracts$/, () => json({ items: [], nextCursor: null }))]);
     renderRoutes(routes, { path: '/contracts', me: makeMe('Owner') });
     expect(await screen.findByRole('heading', { level: 1, name: 'Contracts' })).toBeInTheDocument();
     const crumbs = screen.getByRole('navigation', { name: 'Breadcrumb' });
     expect(within(crumbs).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
     expect(within(crumbs).getByText('Contracts')).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByText('No contracts yet')).toBeInTheDocument();
+    expect(await screen.findByText('No contracts yet')).toBeInTheDocument();
     expect(document.title).toBe('Contracts | LedgerLens');
   });
 

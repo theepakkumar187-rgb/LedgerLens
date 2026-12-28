@@ -4,6 +4,211 @@
  */
 
 export interface paths {
+    "/api/v1/contracts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List contracts (latest version of each family, effective values) */
+        get: operations["list_contracts_api_v1_contracts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get one contract version with its effective values */
+        get: operations["get_contract_api_v1_contracts__contract_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}/clauses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Notable clauses with their source */
+        get: operations["list_clauses_api_v1_contracts__contract_id__clauses_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Extracted fields with page, quote, bounding box, confidence and source */
+        get: operations["list_fields_api_v1_contracts__contract_id__fields_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}/fields/{field_name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Correct a field value (If-Match required; 412 when changed by someone else) */
+        patch: operations["update_field_api_v1_contracts__contract_id__fields__field_name__patch"];
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}/fields/{field_name}/confirmations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm a field value and its source (If-Match required) */
+        post: operations["confirm_field_api_v1_contracts__contract_id__fields__field_name__confirmations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit history of the contract (extraction, edits, confirmations) */
+        get: operations["list_history_api_v1_contracts__contract_id__history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Version timeline of the contract family */
+        get: operations["list_versions_api_v1_contracts__contract_id__versions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List documents */
+        get: operations["list_documents_api_v1_documents_get"];
+        put?: never;
+        /** Upload a document (processing continues in a job) */
+        post: operations["upload_document_api_v1_documents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a document with its processing status */
+        get: operations["get_document_api_v1_documents__document_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{document_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download the document as PDF (access is logged) */
+        get: operations["get_document_file_api_v1_documents__document_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{document_id}/pages/{page_number}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Render one page as PNG (access is logged) */
+        get: operations["get_page_image_api_v1_documents__document_id__pages__page_number__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs/{job_id}": {
         parameters: {
             query?: never;
@@ -72,6 +277,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/review-queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Extracted values waiting for review, lowest confidence first */
+        get: operations["review_queue_api_v1_review_queue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -110,6 +332,191 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Body_upload_document_api_v1_documents_post */
+        Body_upload_document_api_v1_documents_post: {
+            /**
+             * Departmentid
+             * Format: uuid
+             */
+            departmentId: string;
+            /**
+             * File
+             * Format: binary
+             * @description PDF, PNG, JPEG, TIFF, DOCX or XLSX
+             */
+            file: string;
+        };
+        /** BoxOut */
+        BoxOut: {
+            /** Bottom */
+            bottom: number;
+            /** Top */
+            top: number;
+            /** X0 */
+            x0: number;
+            /** X1 */
+            x1: number;
+        };
+        /** ClassificationOut */
+        ClassificationOut: {
+            /** Contracttype */
+            contractType: string | null;
+            /** Documentkind */
+            documentKind: string | null;
+            /** Documenttype */
+            documentType: string;
+            /** Evidencepage */
+            evidencePage: number | null;
+            /** Evidencequote */
+            evidenceQuote: string | null;
+            /** Evidenceverified */
+            evidenceVerified: boolean;
+            /** Inputhash */
+            inputHash: string;
+            /** Language */
+            language: string | null;
+            /** Modelid */
+            modelId: string;
+            /** Promptversion */
+            promptVersion: string;
+            /** Title */
+            title: string | null;
+        };
+        /** ClauseList */
+        ClauseList: {
+            /** Items */
+            items: components["schemas"]["ClauseOut"][];
+        };
+        /** ClauseOut */
+        ClauseOut: {
+            bbox: components["schemas"]["SourceBoxOut"] | null;
+            /** Clausetype */
+            clauseType: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Modelid */
+            modelId: string | null;
+            /** Page */
+            page: number | null;
+            /** Promptversion */
+            promptVersion: string | null;
+            /** Quote */
+            quote: string | null;
+            /** Summary */
+            summary: string;
+            /** Title */
+            title: string;
+            /** Verified */
+            verified: boolean;
+        };
+        /** ContractList */
+        ContractList: {
+            /** Items */
+            items: components["schemas"]["ContractOut"][];
+            /** Nextcursor */
+            nextCursor: string | null;
+        };
+        /** ContractOut */
+        ContractOut: {
+            annualValue: components["schemas"]["MoneyModel"] | null;
+            /** Autorenew */
+            autoRenew: boolean | null;
+            /** Contractnumber */
+            contractNumber: string | null;
+            /** Contracttype */
+            contractType: string | null;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Customername */
+            customerName: string | null;
+            /** Departmentcode */
+            departmentCode: string;
+            /**
+             * Departmentid
+             * Format: uuid
+             */
+            departmentId: string;
+            /** Departmentname */
+            departmentName: string;
+            /**
+             * Documentid
+             * Format: uuid
+             */
+            documentId: string;
+            /** Documentkind */
+            documentKind: string | null;
+            /** Effectivedate */
+            effectiveDate: string | null;
+            /** Enddate */
+            endDate: string | null;
+            /** Extractionschemaversion */
+            extractionSchemaVersion: string;
+            /**
+             * Familyid
+             * Format: uuid
+             */
+            familyId: string;
+            /** Filename */
+            filename: string;
+            /** Governinglaw */
+            governingLaw: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Ishead */
+            isHead: boolean;
+            /** Minconfidence */
+            minConfidence: number | null;
+            /** Modelid */
+            modelId: string | null;
+            /** Noticedeadline */
+            noticeDeadline: string | null;
+            /** Noticeperioddays */
+            noticePeriodDays: number | null;
+            /** Pagecount */
+            pageCount: number | null;
+            /** Paymenttermsdays */
+            paymentTermsDays: number | null;
+            /** Promptversion */
+            promptVersion: string | null;
+            /** Renewaldate */
+            renewalDate: string | null;
+            /** Renewaltermmonths */
+            renewalTermMonths: number | null;
+            /** Reviewcount */
+            reviewCount: number;
+            /**
+             * Status
+             * @description in_review, ready or superseded
+             */
+            status: string;
+            /**
+             * Termstatus
+             * @description active, expiring, expired or unknown (today)
+             */
+            termStatus: string;
+            /** Title */
+            title: string | null;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+            /** Vendorname */
+            vendorName: string | null;
+            /** Versioncount */
+            versionCount: number;
+            /** Versionno */
+            versionNo: number;
+        };
         /** DepartmentOut */
         DepartmentOut: {
             /** Code */
@@ -122,10 +529,283 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** DocumentDetail */
+        DocumentDetail: {
+            classification: components["schemas"]["ClassificationOut"] | null;
+            /** Contractid */
+            contractId: string | null;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Departmentcode */
+            departmentCode: string;
+            /**
+             * Departmentid
+             * Format: uuid
+             */
+            departmentId: string;
+            /** Departmentname */
+            departmentName: string;
+            /** Documenttype */
+            documentType: string | null;
+            /** Filename */
+            filename: string;
+            /** Flags */
+            flags: string[];
+            /** Hastextlayer */
+            hasTextLayer: boolean | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Jobid */
+            jobId: string | null;
+            /** Language */
+            language: string | null;
+            /** Mimetype */
+            mimeType: string;
+            /** Nearduplicateof */
+            nearDuplicateOf: string | null;
+            /** Nearduplicatescore */
+            nearDuplicateScore: number | null;
+            /** Ocrstatus */
+            ocrStatus: string | null;
+            /** Pagecount */
+            pageCount: number | null;
+            pipeline: components["schemas"]["PipelineRunOut"] | null;
+            /** Processedat */
+            processedAt: string | null;
+            /** Scanstatus */
+            scanStatus: string;
+            /** Sections */
+            sections: components["schemas"]["SectionOut"][];
+            /** Sha256 */
+            sha256: string;
+            /** Sizebytes */
+            sizeBytes: number;
+            /** Source */
+            source: string;
+            /** Status */
+            status: string;
+            /** Statusreason */
+            statusReason: string | null;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+            /** Uploadedby */
+            uploadedBy: string | null;
+        };
+        /** DocumentList */
+        DocumentList: {
+            /** Items */
+            items: components["schemas"]["DocumentOut"][];
+            /** Nextcursor */
+            nextCursor: string | null;
+        };
+        /** DocumentOut */
+        DocumentOut: {
+            classification: components["schemas"]["ClassificationOut"] | null;
+            /** Contractid */
+            contractId: string | null;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Departmentcode */
+            departmentCode: string;
+            /**
+             * Departmentid
+             * Format: uuid
+             */
+            departmentId: string;
+            /** Departmentname */
+            departmentName: string;
+            /** Documenttype */
+            documentType: string | null;
+            /** Filename */
+            filename: string;
+            /** Flags */
+            flags: string[];
+            /** Hastextlayer */
+            hasTextLayer: boolean | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Jobid */
+            jobId: string | null;
+            /** Language */
+            language: string | null;
+            /** Mimetype */
+            mimeType: string;
+            /** Nearduplicateof */
+            nearDuplicateOf: string | null;
+            /** Nearduplicatescore */
+            nearDuplicateScore: number | null;
+            /** Ocrstatus */
+            ocrStatus: string | null;
+            /** Pagecount */
+            pageCount: number | null;
+            /** Processedat */
+            processedAt: string | null;
+            /** Scanstatus */
+            scanStatus: string;
+            /** Sha256 */
+            sha256: string;
+            /** Sizebytes */
+            sizeBytes: number;
+            /** Source */
+            source: string;
+            /** Status */
+            status: string;
+            /** Statusreason */
+            statusReason: string | null;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+            /** Uploadedby */
+            uploadedBy: string | null;
+        };
+        /** FieldList */
+        FieldList: {
+            /** Items */
+            items: components["schemas"]["FieldOut"][];
+        };
+        /** FieldOut */
+        FieldOut: {
+            bbox: components["schemas"]["SourceBoxOut"] | null;
+            /** Confidence */
+            confidence: number;
+            /** Confidencefactors */
+            confidenceFactors: {
+                [key: string]: unknown;
+            };
+            /**
+             * Contractid
+             * Format: uuid
+             */
+            contractId: string;
+            /** Etag */
+            etag: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            inherited: components["schemas"]["InheritedOut"] | null;
+            /** Inputhash */
+            inputHash: string | null;
+            /** Key */
+            key: boolean;
+            /** Label */
+            label: string;
+            /** Modelid */
+            modelId: string | null;
+            /** Name */
+            name: string;
+            /** Page */
+            page: number | null;
+            /** Promptversion */
+            promptVersion: string | null;
+            /** Proposedpage */
+            proposedPage: number | null;
+            /** Proposedquote */
+            proposedQuote: string | null;
+            /** Proposedvalue */
+            proposedValue: string | null;
+            /** Quote */
+            quote: string | null;
+            /** Reviewreasons */
+            reviewReasons: string[];
+            /**
+             * Source
+             * @description ai or manual
+             */
+            source: string;
+            /**
+             * Status
+             * @description verified, needs_review, not_found, edited or confirmed
+             */
+            status: string;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+            /** Value */
+            value: boolean | number | string | components["schemas"]["MoneyModel"] | null;
+            /** Valuetype */
+            valueType: string;
+        };
+        /** FieldUpdate */
+        FieldUpdate: {
+            /** Page */
+            page?: number | null;
+            /** Quote */
+            quote?: string | null;
+            /** Reason */
+            reason?: string | null;
+            /**
+             * Value
+             * @description Typed value for the field; null clears it
+             */
+            value: boolean | number | string | components["schemas"]["MoneyModel"] | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HistoryEntryOut */
+        HistoryEntryOut: {
+            /** Action */
+            action: string;
+            /** Actorid */
+            actorId: string | null;
+            /** Actorname */
+            actorName: string | null;
+            /** After */
+            after: unknown;
+            /** Before */
+            before: unknown;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Occurredat
+             * Format: date-time
+             */
+            occurredAt: string;
+            /** Requestid */
+            requestId: string | null;
+        };
+        /** HistoryList */
+        HistoryList: {
+            /** Items */
+            items: components["schemas"]["HistoryEntryOut"][];
+        };
+        /** InheritedOut */
+        InheritedOut: {
+            /**
+             * Contractid
+             * Format: uuid
+             */
+            contractId: string;
+            /** Value */
+            value: boolean | number | string | components["schemas"]["MoneyModel"] | null;
+            /** Versionno */
+            versionNo: number;
         };
         /** JobOut */
         JobOut: {
@@ -216,6 +896,49 @@ export interface components {
             /** Subject */
             subject: string;
         };
+        /** MoneyModel */
+        MoneyModel: {
+            /**
+             * Amount
+             * @example 1234.5000
+             */
+            amount: string;
+            /**
+             * Currency
+             * @example EUR
+             */
+            currency: string;
+        };
+        /** PipelineRunOut */
+        PipelineRunOut: {
+            /** Currentstep */
+            currentStep: string | null;
+            /** Error */
+            error: string | null;
+            /** Finishedat */
+            finishedAt: string | null;
+            /**
+             * Startedat
+             * Format: date-time
+             */
+            startedAt: string;
+            /** Status */
+            status: string;
+            /** Steps */
+            steps: components["schemas"]["PipelineStepOut"][];
+        };
+        /** PipelineStepOut */
+        PipelineStepOut: {
+            /** Name */
+            name: string;
+            /**
+             * Skipped
+             * @default false
+             */
+            skipped: boolean;
+            /** Status */
+            status: string;
+        };
         /** ReadyResponse */
         ReadyResponse: {
             /** Checks */
@@ -224,6 +947,84 @@ export interface components {
             };
             /** Status */
             status: string;
+        };
+        /** ReviewItemOut */
+        ReviewItemOut: {
+            /**
+             * Contractid
+             * Format: uuid
+             */
+            contractId: string;
+            /** Contracttitle */
+            contractTitle: string | null;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /**
+             * Departmentid
+             * Format: uuid
+             */
+            departmentId: string;
+            /** Departmentname */
+            departmentName: string;
+            /**
+             * Documentid
+             * Format: uuid
+             */
+            documentId: string;
+            field: components["schemas"]["FieldOut"];
+            /** Filename */
+            filename: string;
+            /** Vendorname */
+            vendorName: string | null;
+            /** Versionno */
+            versionNo: number;
+        };
+        /** ReviewList */
+        ReviewList: {
+            /** Items */
+            items: components["schemas"]["ReviewItemOut"][];
+            /** Nextcursor */
+            nextCursor: string | null;
+            /** Total */
+            total: number;
+        };
+        /** SectionOut */
+        SectionOut: {
+            /** Kind */
+            kind: string;
+            /** Page */
+            page: number;
+            /** Title */
+            title: string;
+        };
+        /** SourceBoxOut */
+        SourceBoxOut: {
+            /** Bottom */
+            bottom: number;
+            /** Lines */
+            lines?: components["schemas"]["BoxOut"][];
+            /** Pageheight */
+            pageHeight?: number | null;
+            /** Pagewidth */
+            pageWidth?: number | null;
+            /** Top */
+            top: number;
+            /** X0 */
+            x0: number;
+            /** X1 */
+            x1: number;
+        };
+        /** UploadAccepted */
+        UploadAccepted: {
+            document: components["schemas"]["DocumentOut"];
+            /**
+             * Jobid
+             * Format: uuid
+             */
+            jobId: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -238,6 +1039,11 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** VersionList */
+        VersionList: {
+            /** Items */
+            items: components["schemas"]["ContractOut"][];
+        };
     };
     responses: never;
     parameters: never;
@@ -247,6 +1053,483 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_contracts_api_v1_contracts_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                vendor?: string | null;
+                contractType?: ("saas" | "services" | "licence" | "maintenance" | "lease" | "other") | null;
+                departmentId?: string | null;
+                termStatus?: ("active" | "expiring" | "expired" | "unknown") | null;
+                reviewStatus?: ("in_review" | "ready") | null;
+                renewalWithinDays?: number | null;
+                sort?: "title" | "vendor" | "annualValue" | "endDate" | "renewalDate" | "updatedAt";
+                order?: "asc" | "desc";
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_contract_api_v1_contracts__contract_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_clauses_api_v1_contracts__contract_id__clauses_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClauseList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_fields_api_v1_contracts__contract_id__fields_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_field_api_v1_contracts__contract_id__fields__field_name__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                contract_id: string;
+                field_name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FieldUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldOut"];
+                };
+            };
+            /** @description Changed by someone else */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description If-Match missing */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    confirm_field_api_v1_contracts__contract_id__fields__field_name__confirmations_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                contract_id: string;
+                field_name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldOut"];
+                };
+            };
+            /** @description Changed by someone else */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description If-Match missing */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_history_api_v1_contracts__contract_id__history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_versions_api_v1_contracts__contract_id__versions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_documents_api_v1_documents_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                documentType?: string | null;
+                mine?: boolean;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_document_api_v1_documents_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_document_api_v1_documents_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadAccepted"];
+                };
+            };
+            /** @description The same file is already in this department */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The file is too large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The file type is not supported */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The file is empty, encrypted or unreadable */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get_document_api_v1_documents__document_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_document_file_api_v1_documents__document_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The PDF */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_page_image_api_v1_documents__document_id__pages__page_number__image_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+                page_number: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The page image */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_job_api_v1_jobs__job_id__get: {
         parameters: {
             query?: never;
@@ -356,6 +1639,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MeResponse"];
+                };
+            };
+        };
+    };
+    review_queue_api_v1_review_queue_get: {
+        parameters: {
+            query?: {
+                departmentId?: string | null;
+                field?: string | null;
+                q?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

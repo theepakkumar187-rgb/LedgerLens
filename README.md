@@ -68,10 +68,11 @@ Restricted sandboxes (for example an AI coding agent's macOS sandbox) let proces
 
 ```sh
 make migrate
-make seed
-make dev     # API http://localhost:8000, web http://localhost:5173
-make worker  # job queue consumer and scheduler (python -m ledgerlens.worker)
+make seed    # mock users, plus the 10 sample contracts processed by the worker
+make dev     # API http://localhost:8000, worker, and web http://localhost:5173
 ```
+
+`make dev` runs the API, the job worker (`python -m ledgerlens.worker`, also available alone as `make worker`) and the web app together. Without the worker, uploads stay queued.
 
 `make migrate` runs Alembic as the owner role (`DATABASE_URL`) and creates the app role `ledgerlens_app` (`APP_DB_USER`, `APP_DB_PASSWORD`). The API and worker connect as that role, which owns no tables, so row-level security and the append-only grants on `audit_log` and `access_log` apply. Health checks: `/health/live` and `/health/ready` (database reachable, migrations at head). API docs: http://localhost:8000/api/v1/docs.
 
@@ -112,7 +113,16 @@ The menu and route guards come from the `permissions` in `/api/v1/me` (area perm
 | `make openapi` | regenerate `backend/openapi.json` |
 | `make worker` | run the job queue worker and scheduler |
 | `make gen-client` | regenerate the TypeScript client in `web/src/api/generated/` |
-| `make samples` | generate synthetic sample documents into `samples/out/` |
+| `make samples` | generate the synthetic sample documents into `samples/out/` and `samples/answer_key.json` |
+| `make record-samples` | re-author the synthetic recordings for the samples (no API key needed) |
+
+## Documents and contracts
+
+Upload from **Contracts > Upload documents** (Admin, Owner, Finance) or with `POST /api/v1/documents` (multipart `file` and `departmentId`, returns 202 and a job; progress streams from `/api/v1/jobs/{id}/events`). Checks run at upload: real file type from magic bytes, size (`UPLOAD_MAX_BYTES`), page limit, password-protected or unreadable PDFs, and exact duplicates in the department (409 with the existing document). The `documents.process` job then runs scan (ClamAV when installed, otherwise the document is flagged `not_virus_scanned`), normalise (images to PDF with Pillow; DOCX and XLSX need LibreOffice, otherwise they are flagged), layout (text with coordinates, OCR with Tesseract when installed), dedupe (near-duplicates flagged), sections, classify (`classify.v1`), extract (`extract_contract.v1`), verify, link and persist. Each step is stored in `pipeline_steps`, so a retried job resumes where it stopped.
+
+Verification checks every value against an exact quote on its page. A value whose quote cannot be found, or that does not parse, is stored as null and goes to the **Review queue** with the model's proposal for the reviewer. Confidence is computed from the evidence (quote found, value parses, business rules, and a second reading of the value from the quote). Amendments and renewals join their agreement's family; the contract list shows the latest version with the effective terms across the family. Editing a value needs the field's ETag (`If-Match`, 412 when someone else changed it) and is written to the audit history shown on the contract's History tab.
+
+The sample recordings in `backend/tests/fixtures/recordings/` are synthetic (`"recordedWith": "synthetic-answer-key"`, built from `samples/answer_key.json` by `backend/ledgerlens/devtools/synthetic_model.py`, with a few deliberate model mistakes so the review queue and eval have something to catch). Without an API key, only documents with recordings can be processed; any other upload fails with "No recorded model response". `make record` with `ANTHROPIC_API_KEY` set replaces the recordings with live Claude responses for the same inputs, and `make eval` then scores the live model (report in `docs/eval/extraction.md`, thresholds in `backend/tests/eval/baseline.json`).
 
 ## AI configuration
 

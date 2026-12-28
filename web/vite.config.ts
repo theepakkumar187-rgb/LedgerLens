@@ -31,5 +31,7 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     css: false,
+    // Node's Request (used by the generated client in jsdom) needs absolute URLs.
+    env: { VITE_API_BASE_URL: 'http://localhost:3000' },
   },
 });

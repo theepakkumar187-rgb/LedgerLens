@@ -1,0 +1,24 @@
+{
+  "inputHash": "48c6ce2aa180bbf3138b4ef5a91f4b24fdbdd1fce3968861136210357cda0dc6",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "licence",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "SOFTWARE LICENCE AGREEMENT",
+    "language": "en",
+    "title": "Software Licence Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1532,
+    "outputTokens": 53
+  }
+}

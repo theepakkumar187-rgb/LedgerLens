@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import re
 import secrets
 from urllib.parse import parse_qs, urlsplit
 
@@ -44,7 +45,9 @@ def test_me_per_role(
     body = response.json()
     roles, departments, all_departments = EXPECTED[username]
     assert body["roles"] == roles
-    assert sorted(d["code"] for d in body["departments"]) == departments
+    # Per-test departments (tests/conftest.py `department`) may still sit in the principal cache.
+    codes = [d["code"] for d in body["departments"] if not re.fullmatch(r"T[0-9a-f]{8}", d["code"])]
+    assert sorted(codes) == departments
     assert body["allDepartments"] is all_departments
     assert body["email"] == f"{username}@ledgerlens.example"
     assert body["displayName"]

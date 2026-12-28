@@ -61,7 +61,11 @@ export const authMiddleware: Middleware = {
   },
 };
 
-export const api = createClient<paths>({ baseUrl: config.apiBaseUrl });
+// `fetch` is looked up on every call (not captured at import) so tests can stub it.
+export const api = createClient<paths>({
+  baseUrl: config.apiBaseUrl,
+  fetch: (input: Request) => globalThis.fetch(input),
+});
 api.use(authMiddleware);
 
 interface ClientResult<T> {

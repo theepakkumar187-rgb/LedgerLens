@@ -1,0 +1,24 @@
+{
+  "inputHash": "378b8c2d6d72ae1cb63091a4772f13f2d840e12f44ae320470a3aa7f642faa89",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "saas",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "ENDPOINT SECURITY SUBSCRIPTION AGREEMENT",
+    "language": "en",
+    "title": "Endpoint Security Subscription Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1534,
+    "outputTokens": 59
+  }
+}

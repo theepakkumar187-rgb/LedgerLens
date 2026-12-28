@@ -1,0 +1,24 @@
+{
+  "inputHash": "5424749769e996f5bda0159198be35524a086f21f54e9b7d45f37f5fa713a719",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "maintenance",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "HARDWARE MAINTENANCE AGREEMENT",
+    "language": "en",
+    "title": "Hardware Maintenance Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1518,
+    "outputTokens": 56
+  }
+}

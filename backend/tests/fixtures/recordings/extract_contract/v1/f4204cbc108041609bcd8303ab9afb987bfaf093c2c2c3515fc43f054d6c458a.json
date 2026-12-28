@@ -1,0 +1,196 @@
+{
+  "inputHash": "f4204cbc108041609bcd8303ab9afb987bfaf093c2c2c3515fc43f054d6c458a",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [
+      {
+        "clause_type": "sla",
+        "page": 1,
+        "quote": "The Supplier shall make the service available 99.9% of each calendar month.",
+        "summary": "The Supplier shall make the service available 99.9% of each calendar month",
+        "title": "Service Levels"
+      },
+      {
+        "clause_type": "price_adjustment",
+        "page": 1,
+        "quote": "The Supplier may increase the fees once a year by no more than five percent (5%).",
+        "summary": "The Supplier may increase the fees once a year by no more than five percent (5%)",
+        "title": "Price Adjustment"
+      },
+      {
+        "clause_type": "confidentiality",
+        "page": 2,
+        "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement.",
+        "summary": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement",
+        "title": "Confidentiality"
+      },
+      {
+        "clause_type": "data_protection",
+        "page": 2,
+        "quote": "The Supplier shall process Customer Personal Data only on the documented instructions of the Customer.",
+        "summary": "The Supplier shall process Customer Personal Data only on the documented instructions of the Customer",
+        "title": "Data Protection"
+      },
+      {
+        "clause_type": "liability",
+        "page": 2,
+        "quote": "Each party's total aggregate liability under this Agreement is limited to the fees paid in the twelve (12) months before the claim.",
+        "summary": "Each party's total aggregate liability under this Agreement is limited to the fees paid in the twelve (12) months before the claim",
+        "title": "Limitation of Liability"
+      },
+      {
+        "clause_type": "indemnity",
+        "page": 2,
+        "quote": "The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights.",
+        "summary": "The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights",
+        "title": "Indemnities"
+      },
+      {
+        "clause_type": "termination",
+        "page": 2,
+        "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days.",
+        "summary": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days",
+        "title": "Termination"
+      },
+      {
+        "clause_type": "assignment",
+        "page": 2,
+        "quote": "Neither party may assign this Agreement without the prior written consent of the other party.",
+        "summary": "Neither party may assign this Agreement without the prior written consent of the other party",
+        "title": "Assignment"
+      },
+      {
+        "clause_type": "governing_law",
+        "page": 2,
+        "quote": "This Agreement is governed by the laws of England and Wales.",
+        "summary": "This Agreement is governed by the laws of England and Wales",
+        "title": "Governing Law"
+      }
+    ],
+    "fields": [
+      {
+        "currency": null,
+        "name": "title",
+        "page": 1,
+        "quote": "CLOUD CRM SUBSCRIPTION AGREEMENT",
+        "value": "Cloud CRM Subscription Agreement"
+      },
+      {
+        "currency": null,
+        "name": "contract_number",
+        "page": 1,
+        "quote": "Agreement Reference: BW-MSA-2024-001",
+        "value": "BW-MSA-2024-001"
+      },
+      {
+        "currency": null,
+        "name": "parent_reference",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "document_kind",
+        "page": 1,
+        "quote": "Agreement Reference: BW-MSA-2024-001",
+        "value": "agreement"
+      },
+      {
+        "currency": null,
+        "name": "contract_type",
+        "page": 1,
+        "quote": "CLOUD CRM SUBSCRIPTION AGREEMENT",
+        "value": "saas"
+      },
+      {
+        "currency": null,
+        "name": "vendor_name",
+        "page": 1,
+        "quote": "Brightwave Software Ltd (the \"Supplier\")",
+        "value": "Brightwave Software Ltd"
+      },
+      {
+        "currency": null,
+        "name": "customer_name",
+        "page": 1,
+        "quote": "Northwind Holdings Ltd (the \"Customer\")",
+        "value": "Northwind Holdings Ltd"
+      },
+      {
+        "currency": null,
+        "name": "effective_date",
+        "page": 1,
+        "quote": "takes effect on 1 March 2024",
+        "value": "2024-03-01"
+      },
+      {
+        "currency": null,
+        "name": "end_date",
+        "page": 1,
+        "quote": "ends on 28 February 2027",
+        "value": "2027-02-28"
+      },
+      {
+        "currency": null,
+        "name": "initial_term_months",
+        "page": 1,
+        "quote": "The initial term is thirty-six (36) months",
+        "value": "36"
+      },
+      {
+        "currency": null,
+        "name": "auto_renew",
+        "page": 1,
+        "quote": "renews automatically for successive periods of twelve (12) months",
+        "value": "true"
+      },
+      {
+        "currency": null,
+        "name": "renewal_term_months",
+        "page": 1,
+        "quote": "renews automatically for successive periods of twelve (12) months",
+        "value": "12"
+      },
+      {
+        "currency": null,
+        "name": "notice_period_days",
+        "page": 1,
+        "quote": "at least ninety (90) days before the end of the then-current term",
+        "value": "90"
+      },
+      {
+        "currency": "EUR",
+        "name": "annual_value",
+        "page": 1,
+        "quote": "The annual fee is EUR 48,000.00",
+        "value": "48000.00"
+      },
+      {
+        "currency": null,
+        "name": "payment_terms_days",
+        "page": 1,
+        "quote": "Invoices are payable within thirty (30) days of the invoice date",
+        "value": "30"
+      },
+      {
+        "currency": null,
+        "name": "governing_law",
+        "page": 2,
+        "quote": "This Agreement is governed by the laws of England and Wales",
+        "value": "England and Wales"
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 2006,
+    "outputTokens": 1235
+  }
+}

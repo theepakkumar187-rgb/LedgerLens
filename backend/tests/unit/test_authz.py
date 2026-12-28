@@ -108,6 +108,33 @@ def test_area_permissions_per_role(role: str, expected: set[str]) -> None:
     assert granted == expected
 
 
+@pytest.mark.parametrize(
+    ("permission", "roles"),
+    [
+        ("documents:upload", {"Admin", "Owner", "Finance"}),
+        ("documents:read", {"Admin", "Owner", "Finance", "Viewer"}),
+        ("contracts:edit", {"Admin", "Owner", "Finance"}),
+    ],
+)
+def test_document_and_contract_write_permissions(permission: str, roles: set[str]) -> None:
+    create_app(make_settings())  # importing the modules registers their permissions
+    granted = {
+        r for r in ("Admin", "Owner", "Finance", "Viewer") if role_has_permission(r, permission)
+    }
+    assert granted == roles
+
+
+def test_document_and_contract_routes_declare_their_permissions() -> None:
+    perms = route_permissions(create_app(make_settings()))
+    assert perms[("POST", "/api/v1/documents")] == "documents:upload"
+    assert perms[("GET", "/api/v1/documents/{document_id}/file")] == "documents:read"
+    assert perms[("GET", "/api/v1/contracts")] == "contracts:read"
+    assert perms[("PATCH", "/api/v1/contracts/{contract_id}/fields/{field_name}")] == (
+        "contracts:edit"
+    )
+    assert perms[("GET", "/api/v1/review-queue")] == "review:read"
+
+
 def test_default_group_mapping() -> None:
     mapping = GroupMapping.from_settings(make_settings())
     owner = mapping.map_groups(["LL-Owners-IT", "Unknown-Group"])

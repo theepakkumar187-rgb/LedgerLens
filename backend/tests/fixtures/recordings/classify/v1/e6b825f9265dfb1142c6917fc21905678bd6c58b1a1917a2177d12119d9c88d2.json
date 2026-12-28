@@ -1,0 +1,24 @@
+{
+  "inputHash": "e6b825f9265dfb1142c6917fc21905678bd6c58b1a1917a2177d12119d9c88d2",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "saas",
+    "document_kind": "amendment",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "AMENDMENT NO. 2 TO THE CLOUD CRM SUBSCRIPTION AGREEMENT",
+    "language": "en",
+    "title": "Amendment No. 2 to the Cloud CRM Subscription Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 825,
+    "outputTokens": 66
+  }
+}

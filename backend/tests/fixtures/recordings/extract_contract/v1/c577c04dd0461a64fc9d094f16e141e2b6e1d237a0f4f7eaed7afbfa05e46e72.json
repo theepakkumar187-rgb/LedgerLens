@@ -1,0 +1,189 @@
+{
+  "inputHash": "c577c04dd0461a64fc9d094f16e141e2b6e1d237a0f4f7eaed7afbfa05e46e72",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [
+      {
+        "clause_type": "warranty",
+        "page": 1,
+        "quote": "The Licensor warrants that the software performs materially in accordance with its documentation for ninety (90) days from delivery.",
+        "summary": "The Licensor warrants that the software performs materially in accordance with its documentation for ninety (90) days from delivery",
+        "title": "Warranty"
+      },
+      {
+        "clause_type": "confidentiality",
+        "page": 1,
+        "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement.",
+        "summary": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement",
+        "title": "Confidentiality"
+      },
+      {
+        "clause_type": "data_protection",
+        "page": 2,
+        "quote": "The Licensor shall process Customer Personal Data only on the documented instructions of the Customer.",
+        "summary": "The Licensor shall process Customer Personal Data only on the documented instructions of the Customer",
+        "title": "Data Protection"
+      },
+      {
+        "clause_type": "liability",
+        "page": 2,
+        "quote": "Each party's total aggregate liability under this Agreement is limited to EUR 150,000.00.",
+        "summary": "Each party's total aggregate liability under this Agreement is limited to EUR 150,000.00",
+        "title": "Limitation of Liability"
+      },
+      {
+        "clause_type": "indemnity",
+        "page": 2,
+        "quote": "The Licensor shall indemnify the Customer against third-party claims that the services infringe intellectual property rights.",
+        "summary": "The Licensor shall indemnify the Customer against third-party claims that the services infringe intellectual property rights",
+        "title": "Indemnities"
+      },
+      {
+        "clause_type": "termination",
+        "page": 2,
+        "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days.",
+        "summary": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days",
+        "title": "Termination"
+      },
+      {
+        "clause_type": "assignment",
+        "page": 2,
+        "quote": "Neither party may assign this Agreement without the prior written consent of the other party.",
+        "summary": "Neither party may assign this Agreement without the prior written consent of the other party",
+        "title": "Assignment"
+      },
+      {
+        "clause_type": "governing_law",
+        "page": 2,
+        "quote": "This Agreement is governed by the laws of Germany.",
+        "summary": "This Agreement is governed by the laws of Germany",
+        "title": "Governing Law"
+      }
+    ],
+    "fields": [
+      {
+        "currency": null,
+        "name": "title",
+        "page": 1,
+        "quote": "SOFTWARE LICENCE AGREEMENT",
+        "value": "Software Licence Agreement"
+      },
+      {
+        "currency": null,
+        "name": "contract_number",
+        "page": 1,
+        "quote": "Agreement Reference: QX-LIC-2023-044",
+        "value": "QX-LIC-2023-044"
+      },
+      {
+        "currency": null,
+        "name": "parent_reference",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "document_kind",
+        "page": 1,
+        "quote": "Agreement Reference: QX-LIC-2023-044",
+        "value": "agreement"
+      },
+      {
+        "currency": null,
+        "name": "contract_type",
+        "page": 1,
+        "quote": "SOFTWARE LICENCE AGREEMENT",
+        "value": "licence"
+      },
+      {
+        "currency": null,
+        "name": "vendor_name",
+        "page": 1,
+        "quote": "Quantix Analytics GmbH (the \"Licensor\")",
+        "value": "Quantix Analytics GmbH"
+      },
+      {
+        "currency": null,
+        "name": "customer_name",
+        "page": 1,
+        "quote": "Northwind Holdings Ltd (the \"Customer\")",
+        "value": "Northwind Holdings Ltd"
+      },
+      {
+        "currency": null,
+        "name": "effective_date",
+        "page": 1,
+        "quote": "takes effect on 1 July 2023",
+        "value": "2023-07-01"
+      },
+      {
+        "currency": null,
+        "name": "end_date",
+        "page": 1,
+        "quote": "ends on 30 June 2028",
+        "value": "2028-06-30"
+      },
+      {
+        "currency": null,
+        "name": "initial_term_months",
+        "page": 1,
+        "quote": "The initial term is sixty (60) months",
+        "value": "60"
+      },
+      {
+        "currency": null,
+        "name": "auto_renew",
+        "page": 1,
+        "quote": "This Agreement does not renew automatically",
+        "value": "false"
+      },
+      {
+        "currency": null,
+        "name": "renewal_term_months",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "notice_period_days",
+        "page": 1,
+        "quote": "not less than ninety (90) days' written notice before the end of the term",
+        "value": "90"
+      },
+      {
+        "currency": "EUR",
+        "name": "annual_value",
+        "page": 1,
+        "quote": "The annual fee is EUR 75,000.00",
+        "value": "75000.00"
+      },
+      {
+        "currency": null,
+        "name": "payment_terms_days",
+        "page": 1,
+        "quote": "Invoices are payable within thirty (30) days of the invoice date",
+        "value": "30"
+      },
+      {
+        "currency": null,
+        "name": "governing_law",
+        "page": 2,
+        "quote": "This Agreement is governed by German law",
+        "value": "Germany"
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1959,
+    "outputTokens": 1138
+  }
+}

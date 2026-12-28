@@ -6,6 +6,7 @@ import {
   createTheme,
   Menu,
   Modal,
+  Notification,
   Paper,
   Table,
   Tooltip,
@@ -71,6 +72,10 @@ export const theme = createTheme({
     Badge: Badge.extend({ defaultProps: { variant: 'light', radius: 'sm' } }),
     Card: Card.extend({ defaultProps: { withBorder: true, radius: 'md', padding: 'lg' } }),
     Paper: Paper.extend({ defaultProps: { radius: 'md' } }),
+    // Mantine's notification close button has no accessible name by default.
+    Notification: Notification.extend({
+      defaultProps: { closeButtonProps: { 'aria-label': 'Close notification' } },
+    }),
     Menu: Menu.extend({ defaultProps: { shadow: 'md', radius: 'md' } }),
     Modal: Modal.extend({ defaultProps: { radius: 'md', centered: true } }),
     Tooltip: Tooltip.extend({ defaultProps: { withArrow: true, openDelay: 300 } }),

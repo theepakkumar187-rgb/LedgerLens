@@ -7,6 +7,9 @@ const E2E_API_PORT = Number(process.env.E2E_API_PORT ?? 8013);
 const localBaseURL = `http://127.0.0.1:${E2E_PORT}`;
 const apiURL = `http://127.0.0.1:${E2E_API_PORT}`;
 const singleProcess = process.env.PW_CHROMIUM_SINGLE_PROCESS === '1';
+const E2E_DATABASE_URL =
+  process.env.E2E_DATABASE_URL ??
+  'postgresql+psycopg://ledgerlens:ledgerlens@127.0.0.1:5432/ledgerlens_test';
 
 export default defineConfig({
   testDir: './e2e',
@@ -35,17 +38,28 @@ export default defineConfig({
     ? undefined
     : [
         {
-          // API with the mock OIDC provider. Its issuer must be the URL the browser uses.
-          command: `cd ../backend && uv run alembic upgrade head && uv run uvicorn ledgerlens.api.app:app --host 127.0.0.1 --port ${E2E_API_PORT}`,
+          // API with the mock OIDC provider and a worker, against the test database (archived
+          // before each run by e2e_reset, so samples can be uploaded again). The issuer must be
+          // the URL the browser uses. Model calls replay recordings, so no API key is needed.
+          command:
+            `cd ../backend && uv run alembic upgrade head` +
+            ` && uv run python -m ledgerlens.devtools.e2e_reset` +
+            ` && (uv run python -m ledgerlens.worker & uv run uvicorn ledgerlens.api.app:app --host 127.0.0.1 --port ${E2E_API_PORT})`,
           url: `${apiURL}/health/ready`,
           reuseExistingServer: false,
           timeout: 120_000,
           env: {
             APP_ENV: 'local',
+            DATABASE_URL: E2E_DATABASE_URL,
             OIDC_PROVIDER: 'mock',
             OIDC_ISSUER: `${apiURL}/mock-oidc`,
             LOG_LEVEL: 'WARNING',
             API_RATE_LIMIT_PER_MIN: '5000',
+            MODEL_PROVIDER: 'recorded',
+            RECORD_MODE: '0',
+            OBJECT_STORE_BACKEND: 'local',
+            OBJECT_STORE_LOCAL_PATH: '.local/tmp/e2e-objects',
+            WORKER_POLL_INTERVAL_SECONDS: '0.3',
           },
         },
         {

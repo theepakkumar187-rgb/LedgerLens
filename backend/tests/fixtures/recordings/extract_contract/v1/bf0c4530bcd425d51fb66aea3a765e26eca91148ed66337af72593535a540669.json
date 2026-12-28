@@ -1,0 +1,132 @@
+{
+  "inputHash": "bf0c4530bcd425d51fb66aea3a765e26eca91148ed66337af72593535a540669",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [],
+    "fields": [
+      {
+        "currency": null,
+        "name": "title",
+        "page": 1,
+        "quote": "RENEWAL OF THE MANAGED NETWORK SERVICES AGREEMENT",
+        "value": "Renewal of the Managed Network Services Agreement"
+      },
+      {
+        "currency": null,
+        "name": "contract_number",
+        "page": 1,
+        "quote": "Renewal Reference: CL-SVC-2022-117-R1",
+        "value": "CL-SVC-2022-117-R1"
+      },
+      {
+        "currency": null,
+        "name": "parent_reference",
+        "page": 1,
+        "quote": "relates to the agreement with reference CL-SVC-2022-117",
+        "value": "CL-SVC-2022-117"
+      },
+      {
+        "currency": null,
+        "name": "document_kind",
+        "page": 1,
+        "quote": "Renewal Reference: CL-SVC-2022-117-R1",
+        "value": "renewal"
+      },
+      {
+        "currency": null,
+        "name": "contract_type",
+        "page": 1,
+        "quote": "RENEWAL OF THE MANAGED NETWORK SERVICES AGREEMENT",
+        "value": "services"
+      },
+      {
+        "currency": null,
+        "name": "vendor_name",
+        "page": 1,
+        "quote": "Corelink Networks Inc. (the \"Provider\")",
+        "value": "Corelink Networks Inc."
+      },
+      {
+        "currency": null,
+        "name": "customer_name",
+        "page": 1,
+        "quote": "Northwind Holdings Ltd (the \"Customer\")",
+        "value": "Northwind Holdings Ltd"
+      },
+      {
+        "currency": null,
+        "name": "effective_date",
+        "page": 1,
+        "quote": "takes effect on 1 February 2025",
+        "value": "2025-02-01"
+      },
+      {
+        "currency": null,
+        "name": "end_date",
+        "page": 1,
+        "quote": "ends on 31 January 2027",
+        "value": "2027-01-31"
+      },
+      {
+        "currency": null,
+        "name": "initial_term_months",
+        "page": 1,
+        "quote": "The renewal term is twenty-four (24) months",
+        "value": "24"
+      },
+      {
+        "currency": null,
+        "name": "auto_renew",
+        "page": 1,
+        "quote": "This Agreement does not renew automatically",
+        "value": "false"
+      },
+      {
+        "currency": null,
+        "name": "renewal_term_months",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "notice_period_days",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": "USD",
+        "name": "annual_value",
+        "page": 1,
+        "quote": "the annual fee is USD 138,600.00",
+        "value": "138600.00"
+      },
+      {
+        "currency": null,
+        "name": "payment_terms_days",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "governing_law",
+        "page": null,
+        "quote": null,
+        "value": null
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1147,
+    "outputTokens": 508
+  }
+}

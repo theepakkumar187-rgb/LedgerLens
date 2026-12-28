@@ -24,7 +24,10 @@ from ledgerlens.core.config import Settings, get_settings
 from ledgerlens.core.db import Database
 from ledgerlens.core.logging import configure_logging
 from ledgerlens.core.ratelimit import RateLimiter
+from ledgerlens.core.storage import ObjectStore, build_object_store
 from ledgerlens.core.telemetry import configure_tracing
+from ledgerlens.modules.contracts import api as contracts_api
+from ledgerlens.modules.documents import api as documents_api
 
 
 def _build_verifier(settings: Settings, mock_jwks: dict[str, object] | None) -> TokenVerifier:
@@ -43,6 +46,7 @@ def create_app(
     settings: Settings | None = None,
     *,
     db: Database | None = None,
+    object_store: ObjectStore | None = None,
     extra_routers: Sequence[APIRouter] = (),
 ) -> FastAPI:
     settings = settings or get_settings()
@@ -68,6 +72,7 @@ def create_app(
         settings.effective_app_database_url, pool_size=settings.db_pool_size
     )
     app.state.rate_limiter = RateLimiter()
+    app.state.object_store = object_store or build_object_store(settings)
 
     mock_jwks = None
     if settings.oidc_provider == "mock":
@@ -87,6 +92,8 @@ def create_app(
     app.include_router(health.router)
     app.include_router(me.router)
     app.include_router(jobs.router)
+    app.include_router(documents_api.router)
+    app.include_router(contracts_api.router)
     for router in extra_routers:
         app.include_router(router)
 

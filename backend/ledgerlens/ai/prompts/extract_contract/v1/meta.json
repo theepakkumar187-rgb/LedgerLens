@@ -1,0 +1,7 @@
+{
+  "description": "Extract the key terms and clauses of one contract document, each with its page and an exact source quote.",
+  "tier": "strong",
+  "maxTokens": 4096,
+  "toolName": "submit_contract_extraction",
+  "toolDescription": "Submit every schema field (value or null) and the notable clauses, each with page and verbatim quote."
+}

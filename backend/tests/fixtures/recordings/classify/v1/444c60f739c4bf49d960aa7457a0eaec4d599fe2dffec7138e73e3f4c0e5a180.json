@@ -1,0 +1,24 @@
+{
+  "inputHash": "444c60f739c4bf49d960aa7457a0eaec4d599fe2dffec7138e73e3f4c0e5a180",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": null,
+    "document_kind": null,
+    "document_type": "invoice",
+    "evidence_page": 1,
+    "evidence_quote": "Invoice number: INV-20260007",
+    "language": "en",
+    "title": "Invoice"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 517,
+    "outputTokens": 45
+  }
+}

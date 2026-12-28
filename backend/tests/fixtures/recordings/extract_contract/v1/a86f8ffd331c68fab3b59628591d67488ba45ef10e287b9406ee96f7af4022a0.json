@@ -1,0 +1,132 @@
+{
+  "inputHash": "a86f8ffd331c68fab3b59628591d67488ba45ef10e287b9406ee96f7af4022a0",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [],
+    "fields": [
+      {
+        "currency": null,
+        "name": "title",
+        "page": 1,
+        "quote": "AMENDMENT NO. 1 TO THE CLOUD CRM SUBSCRIPTION AGREEMENT",
+        "value": "Amendment No. 1 to the Cloud CRM Subscription Agreement"
+      },
+      {
+        "currency": null,
+        "name": "contract_number",
+        "page": 1,
+        "quote": "Amendment Reference: BW-MSA-2024-001-A1",
+        "value": "BW-MSA-2024-001-A1"
+      },
+      {
+        "currency": null,
+        "name": "parent_reference",
+        "page": 1,
+        "quote": "relates to the agreement with reference BW-MSA-2024-001",
+        "value": "BW-MSA-2024-001"
+      },
+      {
+        "currency": null,
+        "name": "document_kind",
+        "page": 1,
+        "quote": "Amendment Reference: BW-MSA-2024-001-A1",
+        "value": "amendment"
+      },
+      {
+        "currency": null,
+        "name": "contract_type",
+        "page": 1,
+        "quote": "AMENDMENT NO. 1 TO THE CLOUD CRM SUBSCRIPTION AGREEMENT",
+        "value": "saas"
+      },
+      {
+        "currency": null,
+        "name": "vendor_name",
+        "page": 1,
+        "quote": "Brightwave Software Ltd (the \"Supplier\")",
+        "value": "Brightwave Software Ltd"
+      },
+      {
+        "currency": null,
+        "name": "customer_name",
+        "page": 1,
+        "quote": "Northwind Holdings Ltd (the \"Customer\")",
+        "value": "Northwind Holdings Ltd"
+      },
+      {
+        "currency": null,
+        "name": "effective_date",
+        "page": 1,
+        "quote": "takes effect on 15 January 2025",
+        "value": "2025-01-15"
+      },
+      {
+        "currency": null,
+        "name": "end_date",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "initial_term_months",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "auto_renew",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "renewal_term_months",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "notice_period_days",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": "EUR",
+        "name": "annual_value",
+        "page": 2,
+        "quote": "the annual fee is EUR 54,600.00",
+        "value": "54600.00"
+      },
+      {
+        "currency": null,
+        "name": "payment_terms_days",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "governing_law",
+        "page": null,
+        "quote": null,
+        "value": null
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1109,
+    "outputTokens": 487
+  }
+}

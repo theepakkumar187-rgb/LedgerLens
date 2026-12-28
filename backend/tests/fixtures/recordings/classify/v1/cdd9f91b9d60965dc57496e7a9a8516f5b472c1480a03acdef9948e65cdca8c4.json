@@ -1,0 +1,24 @@
+{
+  "inputHash": "cdd9f91b9d60965dc57496e7a9a8516f5b472c1480a03acdef9948e65cdca8c4",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "amendment",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "AMENDMENT NO. 1 TO THE RENEWAL OF THE MANAGED NETWORK SERVICES AGREEMENT",
+    "language": "en",
+    "title": "Amendment No. 1 to the Renewal of the Managed Network Services Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 796,
+    "outputTokens": 76
+  }
+}

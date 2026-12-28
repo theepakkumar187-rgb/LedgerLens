@@ -1,0 +1,24 @@
+{
+  "inputHash": "7e291714200d3f02e31537328b67f46048262b0e98ba2cad5214920d471b2817",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "saas",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "CLOUD CRM SUBSCRIPTION AGREEMENT",
+    "language": "en",
+    "title": "Cloud CRM Subscription Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1580,
+    "outputTokens": 55
+  }
+}

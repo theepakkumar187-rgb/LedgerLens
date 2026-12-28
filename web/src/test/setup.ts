@@ -21,3 +21,10 @@ class ResizeObserverStub {
   disconnect() {}
 }
 window.ResizeObserver = ResizeObserverStub;
+
+// jsdom has no layout: scrolling to the selected field or highlight is a no-op in tests.
+Element.prototype.scrollIntoView = function scrollIntoView() {};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});

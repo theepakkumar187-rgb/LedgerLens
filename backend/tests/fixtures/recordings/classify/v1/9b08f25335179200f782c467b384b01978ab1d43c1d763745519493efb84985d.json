@@ -1,0 +1,24 @@
+{
+  "inputHash": "9b08f25335179200f782c467b384b01978ab1d43c1d763745519493efb84985d",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "MANAGED NETWORK SERVICES AGREEMENT",
+    "language": "en",
+    "title": "Managed Network Services Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1536,
+    "outputTokens": 57
+  }
+}

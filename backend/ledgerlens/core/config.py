@@ -87,6 +87,25 @@ class Settings(BaseSettings):
     voyage_rerank_model: str = "rerank-2"
     rerank_provider: Literal["none", "voyage", "local"] = "none"
 
+    # Documents: object store, upload limits and optional local tools
+    # local = filesystem under object_store_local_path; s3 = S3 or MinIO (docker-compose).
+    object_store_backend: Literal["local", "s3"] = "local"
+    object_store_local_path: str = ".local/objects"
+    object_store_endpoint: str | None = None
+    object_store_bucket: str = "ledgerlens-documents"
+    object_store_access_key: SecretStr | None = None
+    object_store_secret_key: SecretStr | None = None
+    object_store_region: str = "us-east-1"
+    upload_max_bytes: int = 50 * 1024 * 1024
+    upload_max_pages: int = 500
+    # auto = ClamAV (clamdscan/clamscan) when installed, otherwise documents are flagged unscanned.
+    virus_scanner: Literal["auto", "clamav", "none"] = "auto"
+    # LibreOffice (soffice) converts DOCX/XLSX to PDF when installed; otherwise they are flagged.
+    libreoffice_binary: str | None = None
+    # Characters of document text sent to the extraction prompt (longer documents are cut and
+    # flagged; long-document handling arrives with search and chat).
+    extraction_max_chars: int = 150_000
+
     # Worker
     worker_poll_interval_seconds: float = 1.0
     worker_lease_seconds: int = 300

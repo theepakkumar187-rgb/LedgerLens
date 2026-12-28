@@ -1,0 +1,40 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ll-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--ll-app-bg);
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.toolbar {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ll-border);
+  background: var(--ll-surface);
+}
+
+.frame {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  max-height: calc(100vh - 220px);
+}
+
+.page {
+  position: relative;
+  margin: 0 auto;
+  width: fit-content;
+  background: white;
+}
+
+.highlight {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 2px;
+  background: rgba(250, 204, 21, 0.32);
+  outline: 2px solid #b45309;
+  mix-blend-mode: multiply;
+  z-index: 3;
+}

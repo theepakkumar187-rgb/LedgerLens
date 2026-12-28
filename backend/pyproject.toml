@@ -35,6 +35,7 @@ dependencies = [
   "opentelemetry-instrumentation-sqlalchemy>=0.49b0",
   "prometheus-client>=0.21",
   "jsonschema>=4.23",
+  "boto3>=1.45.8",
 ]
 
 [dependency-groups]
@@ -86,7 +87,7 @@ plugins = ["pydantic.mypy"]
 packages = ["ledgerlens", "tests"]
 
 [[tool.mypy.overrides]]
-module = ["pypdfium2", "pypdfium2.*", "pdfminer.*"]
+module = ["pypdfium2", "pypdfium2.*", "pdfminer.*", "boto3", "boto3.*", "botocore.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest
@@ -151,3 +152,21 @@ name = "The AI layer does not depend on the web framework"
 type = "forbidden"
 source_modules = ["ledgerlens.ai"]
 forbidden_modules = ["fastapi", "starlette"]
+
+# Contracts depend on documents (pages, quotes); documents below the API never depend on
+# contracts, so the two services cannot form an import cycle.
+[[tool.importlinter.contracts]]
+name = "Documents service, repository and domain do not depend on contracts"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.documents.service",
+  "ledgerlens.modules.documents.repository",
+  "ledgerlens.modules.documents.domain",
+]
+forbidden_modules = ["ledgerlens.modules.contracts"]
+
+[[tool.importlinter.contracts]]
+name = "Pipeline steps and modules never import the worker or the API"
+type = "forbidden"
+source_modules = ["ledgerlens.modules"]
+forbidden_modules = ["ledgerlens.worker", "ledgerlens.api"]

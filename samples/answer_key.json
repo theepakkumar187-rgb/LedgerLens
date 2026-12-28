@@ -1,0 +1,1968 @@
+{
+  "description": "Answer key for the synthetic LedgerLens samples (samples/generate.py).",
+  "anchorDate": "2026-12-28",
+  "customer": "Northwind Holdings Ltd",
+  "extractionSchemaVersion": "contract.v1",
+  "contracts": [
+    {
+      "sampleId": "C01",
+      "file": "contracts/C01-brightwave-crm-subscription.pdf",
+      "marker": "BW-MSA-2024-001",
+      "department": "IT",
+      "family": "A",
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Cloud CRM Subscription Agreement",
+          "quote": "CLOUD CRM SUBSCRIPTION AGREEMENT"
+        },
+        "contract_number": {
+          "value": "BW-MSA-2024-001",
+          "quote": "Agreement Reference: BW-MSA-2024-001"
+        },
+        "parent_reference": {
+          "value": null,
+          "quote": null
+        },
+        "document_kind": {
+          "value": "agreement",
+          "quote": "Agreement Reference: BW-MSA-2024-001"
+        },
+        "contract_type": {
+          "value": "saas",
+          "quote": "CLOUD CRM SUBSCRIPTION AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Brightwave Software Ltd",
+          "quote": "Brightwave Software Ltd (the \"Supplier\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2024-03-01",
+          "quote": "takes effect on 1 March 2024"
+        },
+        "end_date": {
+          "value": "2027-02-28",
+          "quote": "ends on 28 February 2027"
+        },
+        "initial_term_months": {
+          "value": 36,
+          "quote": "The initial term is thirty-six (36) months"
+        },
+        "auto_renew": {
+          "value": true,
+          "quote": "renews automatically for successive periods of twelve (12) months"
+        },
+        "renewal_term_months": {
+          "value": 12,
+          "quote": "renews automatically for successive periods of twelve (12) months"
+        },
+        "notice_period_days": {
+          "value": 90,
+          "quote": "at least ninety (90) days before the end of the then-current term"
+        },
+        "annual_value": {
+          "value": {
+            "amount": "48000.0000",
+            "currency": "EUR"
+          },
+          "quote": "The annual fee is EUR 48,000.00"
+        },
+        "payment_terms_days": {
+          "value": 30,
+          "quote": "Invoices are payable within thirty (30) days of the invoice date"
+        },
+        "governing_law": {
+          "value": "England and Wales",
+          "quote": "This Agreement is governed by the laws of England and Wales"
+        }
+      },
+      "clauses": [
+        {
+          "clauseType": "sla",
+          "title": "Service Levels",
+          "quote": "The Supplier shall make the service available 99.9% of each calendar month."
+        },
+        {
+          "clauseType": "price_adjustment",
+          "title": "Price Adjustment",
+          "quote": "The Supplier may increase the fees once a year by no more than five percent (5%)."
+        },
+        {
+          "clauseType": "confidentiality",
+          "title": "Confidentiality",
+          "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+        },
+        {
+          "clauseType": "data_protection",
+          "title": "Data Protection",
+          "quote": "The Supplier shall process Customer Personal Data only on the documented instructions of the Customer."
+        },
+        {
+          "clauseType": "liability",
+          "title": "Limitation of Liability",
+          "quote": "Each party's total aggregate liability under this Agreement is limited to the fees paid in the twelve (12) months before the claim."
+        },
+        {
+          "clauseType": "indemnity",
+          "title": "Indemnities",
+          "quote": "The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+        },
+        {
+          "clauseType": "termination",
+          "title": "Termination",
+          "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+        },
+        {
+          "clauseType": "assignment",
+          "title": "Assignment",
+          "quote": "Neither party may assign this Agreement without the prior written consent of the other party."
+        },
+        {
+          "clauseType": "governing_law",
+          "title": "Governing Law",
+          "quote": "This Agreement is governed by the laws of England and Wales."
+        }
+      ]
+    },
+    {
+      "sampleId": "C02",
+      "file": "contracts/C02-brightwave-crm-amendment-1.pdf",
+      "marker": "BW-MSA-2024-001-A1",
+      "department": "IT",
+      "family": "A",
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Amendment No. 1 to the Cloud CRM Subscription Agreement",
+          "quote": "AMENDMENT NO. 1 TO THE CLOUD CRM SUBSCRIPTION AGREEMENT"
+        },
+        "contract_number": {
+          "value": "BW-MSA-2024-001-A1",
+          "quote": "Amendment Reference: BW-MSA-2024-001-A1"
+        },
+        "parent_reference": {
+          "value": "BW-MSA-2024-001",
+          "quote": "relates to the agreement with reference BW-MSA-2024-001"
+        },
+        "document_kind": {
+          "value": "amendment",
+          "quote": "Amendment Reference: BW-MSA-2024-001-A1"
+        },
+        "contract_type": {
+          "value": "saas",
+          "quote": "AMENDMENT NO. 1 TO THE CLOUD CRM SUBSCRIPTION AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Brightwave Software Ltd",
+          "quote": "Brightwave Software Ltd (the \"Supplier\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2025-01-15",
+          "quote": "takes effect on 15 January 2025"
+        },
+        "end_date": {
+          "value": null,
+          "quote": null
+        },
+        "initial_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "auto_renew": {
+          "value": null,
+          "quote": null
+        },
+        "renewal_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "notice_period_days": {
+          "value": null,
+          "quote": null
+        },
+        "annual_value": {
+          "value": {
+            "amount": "54600.0000",
+            "currency": "EUR"
+          },
+          "quote": "the annual fee is EUR 54,600.00"
+        },
+        "payment_terms_days": {
+          "value": null,
+          "quote": null
+        },
+        "governing_law": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "clauses": []
+    },
+    {
+      "sampleId": "C03",
+      "file": "contracts/C03-brightwave-crm-amendment-2.pdf",
+      "marker": "BW-MSA-2024-001-A2",
+      "department": "IT",
+      "family": "A",
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Amendment No. 2 to the Cloud CRM Subscription Agreement",
+          "quote": "AMENDMENT NO. 2 TO THE CLOUD CRM SUBSCRIPTION AGREEMENT"
+        },
+        "contract_number": {
+          "value": "BW-MSA-2024-001-A2",
+          "quote": "Amendment Reference: BW-MSA-2024-001-A2"
+        },
+        "parent_reference": {
+          "value": "BW-MSA-2024-001",
+          "quote": "relates to the agreement with reference BW-MSA-2024-001"
+        },
+        "document_kind": {
+          "value": "amendment",
+          "quote": "Amendment Reference: BW-MSA-2024-001-A2"
+        },
+        "contract_type": {
+          "value": "saas",
+          "quote": "AMENDMENT NO. 2 TO THE CLOUD CRM SUBSCRIPTION AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Brightwave Software Ltd",
+          "quote": "Brightwave Software Ltd (the \"Supplier\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2026-06-01",
+          "quote": "takes effect on 1 June 2026"
+        },
+        "end_date": {
+          "value": "2028-02-29",
+          "quote": "The term of the Agreement is extended and now ends on 29 February 2028"
+        },
+        "initial_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "auto_renew": {
+          "value": null,
+          "quote": null
+        },
+        "renewal_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "notice_period_days": {
+          "value": 60,
+          "quote": "The notice period for non-renewal is reduced to sixty (60) days"
+        },
+        "annual_value": {
+          "value": {
+            "amount": "57330.0000",
+            "currency": "EUR"
+          },
+          "quote": "the annual fee is EUR 57,330.00"
+        },
+        "payment_terms_days": {
+          "value": null,
+          "quote": null
+        },
+        "governing_law": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "clauses": []
+    },
+    {
+      "sampleId": "C04",
+      "file": "contracts/C04-corelink-managed-network.pdf",
+      "marker": "CL-SVC-2022-117",
+      "department": "OPS",
+      "family": "B",
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Managed Network Services Agreement",
+          "quote": "MANAGED NETWORK SERVICES AGREEMENT"
+        },
+        "contract_number": {
+          "value": "CL-SVC-2022-117",
+          "quote": "Agreement Reference: CL-SVC-2022-117"
+        },
+        "parent_reference": {
+          "value": null,
+          "quote": null
+        },
+        "document_kind": {
+          "value": "agreement",
+          "quote": "Agreement Reference: CL-SVC-2022-117"
+        },
+        "contract_type": {
+          "value": "services",
+          "quote": "MANAGED NETWORK SERVICES AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Corelink Networks Inc.",
+          "quote": "Corelink Networks Inc. (the \"Provider\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2022-02-01",
+          "quote": "takes effect on 1 February 2022"
+        },
+        "end_date": {
+          "value": "2025-01-31",
+          "quote": "ends on 31 January 2025"
+        },
+        "initial_term_months": {
+          "value": 36,
+          "quote": "The initial term is thirty-six (36) months"
+        },
+        "auto_renew": {
+          "value": false,
+          "quote": "This Agreement does not renew automatically"
+        },
+        "renewal_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "notice_period_days": {
+          "value": 60,
+          "quote": "not less than sixty (60) days' written notice before the end of the term"
+        },
+        "annual_value": {
+          "value": {
+            "amount": "132000.0000",
+            "currency": "USD"
+          },
+          "quote": "The annual fee is USD 132,000.00"
+        },
+        "payment_terms_days": {
+          "value": 45,
+          "quote": "Invoices are payable within forty-five (45) days of the invoice date"
+        },
+        "governing_law": {
+          "value": "the State of New York",
+          "quote": "This Agreement is governed by the laws of the State of New York"
+        }
+      },
+      "clauses": [
+        {
+          "clauseType": "sla",
+          "title": "Service Levels",
+          "quote": "The Provider shall restore Priority 1 incidents within four (4) hours."
+        },
+        {
+          "clauseType": "confidentiality",
+          "title": "Confidentiality",
+          "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+        },
+        {
+          "clauseType": "data_protection",
+          "title": "Data Protection",
+          "quote": "The Provider shall process Customer Personal Data only on the documented instructions of the Customer."
+        },
+        {
+          "clauseType": "liability",
+          "title": "Limitation of Liability",
+          "quote": "Each party's total aggregate liability under this Agreement is limited to USD 250,000.00."
+        },
+        {
+          "clauseType": "indemnity",
+          "title": "Indemnities",
+          "quote": "The Provider shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+        },
+        {
+          "clauseType": "termination",
+          "title": "Termination",
+          "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+        },
+        {
+          "clauseType": "assignment",
+          "title": "Assignment",
+          "quote": "Neither party may assign this Agreement without the prior written consent of the other party."
+        },
+        {
+          "clauseType": "governing_law",
+          "title": "Governing Law",
+          "quote": "This Agreement is governed by the laws of the State of New York."
+        }
+      ]
+    },
+    {
+      "sampleId": "C05",
+      "file": "contracts/C05-corelink-renewal-2025.pdf",
+      "marker": "CL-SVC-2022-117-R1",
+      "department": "OPS",
+      "family": "B",
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Renewal of the Managed Network Services Agreement",
+          "quote": "RENEWAL OF THE MANAGED NETWORK SERVICES AGREEMENT"
+        },
+        "contract_number": {
+          "value": "CL-SVC-2022-117-R1",
+          "quote": "Renewal Reference: CL-SVC-2022-117-R1"
+        },
+        "parent_reference": {
+          "value": "CL-SVC-2022-117",
+          "quote": "relates to the agreement with reference CL-SVC-2022-117"
+        },
+        "document_kind": {
+          "value": "renewal",
+          "quote": "Renewal Reference: CL-SVC-2022-117-R1"
+        },
+        "contract_type": {
+          "value": "services",
+          "quote": "RENEWAL OF THE MANAGED NETWORK SERVICES AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Corelink Networks Inc.",
+          "quote": "Corelink Networks Inc. (the \"Provider\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2025-02-01",
+          "quote": "takes effect on 1 February 2025"
+        },
+        "end_date": {
+          "value": "2027-01-31",
+          "quote": "ends on 31 January 2027"
+        },
+        "initial_term_months": {
+          "value": 24,
+          "quote": "The renewal term is twenty-four (24) months"
+        },
+        "auto_renew": {
+          "value": false,
+          "quote": "This Agreement does not renew automatically"
+        },
+        "renewal_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "notice_period_days": {
+          "value": null,
+          "quote": null
+        },
+        "annual_value": {
+          "value": {
+            "amount": "138600.0000",
+            "currency": "USD"
+          },
+          "quote": "the annual fee is USD 138,600.00"
+        },
+        "payment_terms_days": {
+          "value": null,
+          "quote": null
+        },
+        "governing_law": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "clauses": []
+    },
+    {
+      "sampleId": "C06",
+      "file": "contracts/C06-corelink-renewal-amendment-1.pdf",
+      "marker": "CL-SVC-2022-117-R1-A1",
+      "department": "OPS",
+      "family": "B",
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Amendment No. 1 to the Renewal of the Managed Network Services Agreement",
+          "quote": "AMENDMENT NO. 1 TO THE RENEWAL OF THE MANAGED NETWORK SERVICES AGREEMENT"
+        },
+        "contract_number": {
+          "value": "CL-SVC-2022-117-R1-A1",
+          "quote": "Amendment Reference: CL-SVC-2022-117-R1-A1"
+        },
+        "parent_reference": {
+          "value": "CL-SVC-2022-117",
+          "quote": "relates to the agreement with reference CL-SVC-2022-117"
+        },
+        "document_kind": {
+          "value": "amendment",
+          "quote": "Amendment Reference: CL-SVC-2022-117-R1-A1"
+        },
+        "contract_type": {
+          "value": "services",
+          "quote": "AMENDMENT NO. 1 TO THE RENEWAL OF THE MANAGED NETWORK SERVICES AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Corelink Networks Inc.",
+          "quote": "Corelink Networks Inc. (the \"Provider\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2026-03-01",
+          "quote": "takes effect on 1 March 2026"
+        },
+        "end_date": {
+          "value": null,
+          "quote": null
+        },
+        "initial_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "auto_renew": {
+          "value": null,
+          "quote": null
+        },
+        "renewal_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "notice_period_days": {
+          "value": null,
+          "quote": null
+        },
+        "annual_value": {
+          "value": null,
+          "quote": null
+        },
+        "payment_terms_days": {
+          "value": 30,
+          "quote": "Invoices are payable within thirty (30) days of the invoice date"
+        },
+        "governing_law": {
+          "value": null,
+          "quote": null
+        }
+      },
+      "clauses": []
+    },
+    {
+      "sampleId": "C07",
+      "file": "contracts/C07-quantix-analytics-licence.pdf",
+      "marker": "QX-LIC-2023-044",
+      "department": "IT",
+      "family": null,
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Software Licence Agreement",
+          "quote": "SOFTWARE LICENCE AGREEMENT"
+        },
+        "contract_number": {
+          "value": "QX-LIC-2023-044",
+          "quote": "Agreement Reference: QX-LIC-2023-044"
+        },
+        "parent_reference": {
+          "value": null,
+          "quote": null
+        },
+        "document_kind": {
+          "value": "agreement",
+          "quote": "Agreement Reference: QX-LIC-2023-044"
+        },
+        "contract_type": {
+          "value": "licence",
+          "quote": "SOFTWARE LICENCE AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Quantix Analytics GmbH",
+          "quote": "Quantix Analytics GmbH (the \"Licensor\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2023-07-01",
+          "quote": "takes effect on 1 July 2023"
+        },
+        "end_date": {
+          "value": "2028-06-30",
+          "quote": "ends on 30 June 2028"
+        },
+        "initial_term_months": {
+          "value": 60,
+          "quote": "The initial term is sixty (60) months"
+        },
+        "auto_renew": {
+          "value": false,
+          "quote": "This Agreement does not renew automatically"
+        },
+        "renewal_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "notice_period_days": {
+          "value": 90,
+          "quote": "not less than ninety (90) days' written notice before the end of the term"
+        },
+        "annual_value": {
+          "value": {
+            "amount": "75000.0000",
+            "currency": "EUR"
+          },
+          "quote": "The annual fee is EUR 75,000.00"
+        },
+        "payment_terms_days": {
+          "value": 30,
+          "quote": "Invoices are payable within thirty (30) days of the invoice date"
+        },
+        "governing_law": {
+          "value": "Germany",
+          "quote": "This Agreement is governed by the laws of Germany"
+        }
+      },
+      "clauses": [
+        {
+          "clauseType": "warranty",
+          "title": "Warranty",
+          "quote": "The Licensor warrants that the software performs materially in accordance with its documentation for ninety (90) days from delivery."
+        },
+        {
+          "clauseType": "confidentiality",
+          "title": "Confidentiality",
+          "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+        },
+        {
+          "clauseType": "data_protection",
+          "title": "Data Protection",
+          "quote": "The Licensor shall process Customer Personal Data only on the documented instructions of the Customer."
+        },
+        {
+          "clauseType": "liability",
+          "title": "Limitation of Liability",
+          "quote": "Each party's total aggregate liability under this Agreement is limited to EUR 150,000.00."
+        },
+        {
+          "clauseType": "indemnity",
+          "title": "Indemnities",
+          "quote": "The Licensor shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+        },
+        {
+          "clauseType": "termination",
+          "title": "Termination",
+          "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+        },
+        {
+          "clauseType": "assignment",
+          "title": "Assignment",
+          "quote": "Neither party may assign this Agreement without the prior written consent of the other party."
+        },
+        {
+          "clauseType": "governing_law",
+          "title": "Governing Law",
+          "quote": "This Agreement is governed by the laws of Germany."
+        }
+      ]
+    },
+    {
+      "sampleId": "C08",
+      "file": "contracts/C08-atlas-hardware-maintenance.pdf",
+      "marker": "AD-MNT-2024-210",
+      "department": "IT",
+      "family": null,
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Hardware Maintenance Agreement",
+          "quote": "HARDWARE MAINTENANCE AGREEMENT"
+        },
+        "contract_number": {
+          "value": "AD-MNT-2024-210",
+          "quote": "Agreement Reference: AD-MNT-2024-210"
+        },
+        "parent_reference": {
+          "value": null,
+          "quote": null
+        },
+        "document_kind": {
+          "value": "agreement",
+          "quote": "Agreement Reference: AD-MNT-2024-210"
+        },
+        "contract_type": {
+          "value": "maintenance",
+          "quote": "HARDWARE MAINTENANCE AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Atlas Data Systems Ltd",
+          "quote": "Atlas Data Systems Ltd (the \"Contractor\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2024-02-15",
+          "quote": "takes effect on 15 February 2024"
+        },
+        "end_date": {
+          "value": "2027-02-14",
+          "quote": "ends on 14 February 2027"
+        },
+        "initial_term_months": {
+          "value": 36,
+          "quote": "The initial term is thirty-six (36) months"
+        },
+        "auto_renew": {
+          "value": true,
+          "quote": "renews automatically for successive periods of twelve (12) months"
+        },
+        "renewal_term_months": {
+          "value": 12,
+          "quote": "renews automatically for successive periods of twelve (12) months"
+        },
+        "notice_period_days": {
+          "value": 30,
+          "quote": "at least thirty (30) days before the end of the then-current term"
+        },
+        "annual_value": {
+          "value": {
+            "amount": "21600.0000",
+            "currency": "GBP"
+          },
+          "quote": "The annual fee is GBP 21,600.00"
+        },
+        "payment_terms_days": {
+          "value": 30,
+          "quote": "Invoices are payable within thirty (30) days of the invoice date"
+        },
+        "governing_law": {
+          "value": "England and Wales",
+          "quote": "This Agreement is governed by the laws of England and Wales"
+        }
+      },
+      "clauses": [
+        {
+          "clauseType": "sla",
+          "title": "Service Levels",
+          "quote": "The Contractor shall replace failed parts by the next business day."
+        },
+        {
+          "clauseType": "confidentiality",
+          "title": "Confidentiality",
+          "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+        },
+        {
+          "clauseType": "data_protection",
+          "title": "Data Protection",
+          "quote": "The Contractor shall process Customer Personal Data only on the documented instructions of the Customer."
+        },
+        {
+          "clauseType": "liability",
+          "title": "Limitation of Liability",
+          "quote": "Each party's total aggregate liability under this Agreement is limited to GBP 50,000.00."
+        },
+        {
+          "clauseType": "indemnity",
+          "title": "Indemnities",
+          "quote": "The Contractor shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+        },
+        {
+          "clauseType": "termination",
+          "title": "Termination",
+          "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+        },
+        {
+          "clauseType": "assignment",
+          "title": "Assignment",
+          "quote": "Neither party may assign this Agreement without the prior written consent of the other party."
+        },
+        {
+          "clauseType": "governing_law",
+          "title": "Governing Law",
+          "quote": "This Agreement is governed by the laws of England and Wales."
+        }
+      ]
+    },
+    {
+      "sampleId": "C09",
+      "file": "contracts/C09-harbourside-office-lease.pdf",
+      "marker": "HP-LSE-2021-009",
+      "department": "OPS",
+      "family": null,
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Office Lease",
+          "quote": "OFFICE LEASE"
+        },
+        "contract_number": {
+          "value": "HP-LSE-2021-009",
+          "quote": "Agreement Reference: HP-LSE-2021-009"
+        },
+        "parent_reference": {
+          "value": null,
+          "quote": null
+        },
+        "document_kind": {
+          "value": "agreement",
+          "quote": "Agreement Reference: HP-LSE-2021-009"
+        },
+        "contract_type": {
+          "value": "lease",
+          "quote": "OFFICE LEASE"
+        },
+        "vendor_name": {
+          "value": "Harbourside Properties LLP",
+          "quote": "Harbourside Properties LLP (the \"Landlord\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2021-10-01",
+          "quote": "takes effect on 1 October 2021"
+        },
+        "end_date": {
+          "value": "2031-09-30",
+          "quote": "ends on 30 September 2031"
+        },
+        "initial_term_months": {
+          "value": 120,
+          "quote": "The initial term is one hundred and twenty (120) months"
+        },
+        "auto_renew": {
+          "value": false,
+          "quote": "This Agreement does not renew automatically"
+        },
+        "renewal_term_months": {
+          "value": null,
+          "quote": null
+        },
+        "notice_period_days": {
+          "value": 180,
+          "quote": "not less than one hundred and eighty (180) days' written notice before the end of the term"
+        },
+        "annual_value": {
+          "value": {
+            "amount": "186000.0000",
+            "currency": "GBP"
+          },
+          "quote": "The annual rent is GBP 186,000.00"
+        },
+        "payment_terms_days": {
+          "value": 14,
+          "quote": "Invoices are payable within fourteen (14) days of the invoice date"
+        },
+        "governing_law": {
+          "value": "England and Wales",
+          "quote": "This Agreement is governed by the laws of England and Wales"
+        }
+      },
+      "clauses": [
+        {
+          "clauseType": "price_adjustment",
+          "title": "Rent Review",
+          "quote": "The rent is reviewed on the fifth anniversary of the Effective Date in line with the Consumer Prices Index."
+        },
+        {
+          "clauseType": "confidentiality",
+          "title": "Confidentiality",
+          "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+        },
+        {
+          "clauseType": "data_protection",
+          "title": "Data Protection",
+          "quote": "The Landlord shall process Customer Personal Data only on the documented instructions of the Customer."
+        },
+        {
+          "clauseType": "liability",
+          "title": "Limitation of Liability",
+          "quote": "Each party's total aggregate liability under this Agreement is limited to the annual rent."
+        },
+        {
+          "clauseType": "indemnity",
+          "title": "Indemnities",
+          "quote": "The Landlord shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+        },
+        {
+          "clauseType": "termination",
+          "title": "Termination",
+          "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+        },
+        {
+          "clauseType": "assignment",
+          "title": "Assignment",
+          "quote": "Neither party may assign this Agreement without the prior written consent of the other party."
+        },
+        {
+          "clauseType": "governing_law",
+          "title": "Governing Law",
+          "quote": "This Agreement is governed by the laws of England and Wales."
+        }
+      ]
+    },
+    {
+      "sampleId": "C10",
+      "file": "contracts/C10-sentinel-endpoint-security.pdf",
+      "marker": "SS-SAAS-2025-332",
+      "department": "IT",
+      "family": null,
+      "documentType": "contract",
+      "language": "en",
+      "fields": {
+        "title": {
+          "value": "Endpoint Security Subscription Agreement",
+          "quote": "ENDPOINT SECURITY SUBSCRIPTION AGREEMENT"
+        },
+        "contract_number": {
+          "value": "SS-SAAS-2025-332",
+          "quote": "Agreement Reference: SS-SAAS-2025-332"
+        },
+        "parent_reference": {
+          "value": null,
+          "quote": null
+        },
+        "document_kind": {
+          "value": "agreement",
+          "quote": "Agreement Reference: SS-SAAS-2025-332"
+        },
+        "contract_type": {
+          "value": "saas",
+          "quote": "ENDPOINT SECURITY SUBSCRIPTION AGREEMENT"
+        },
+        "vendor_name": {
+          "value": "Sentinel Shield Corp.",
+          "quote": "Sentinel Shield Corp. (the \"Supplier\")"
+        },
+        "customer_name": {
+          "value": "Northwind Holdings Ltd",
+          "quote": "Northwind Holdings Ltd (the \"Customer\")"
+        },
+        "effective_date": {
+          "value": "2025-09-01",
+          "quote": "takes effect on 1 September 2025"
+        },
+        "end_date": {
+          "value": "2026-08-31",
+          "quote": "ends on 31 August 2026"
+        },
+        "initial_term_months": {
+          "value": 12,
+          "quote": "The initial term is twelve (12) months"
+        },
+        "auto_renew": {
+          "value": true,
+          "quote": "renews automatically for successive periods of twelve (12) months"
+        },
+        "renewal_term_months": {
+          "value": 12,
+          "quote": "renews automatically for successive periods of twelve (12) months"
+        },
+        "notice_period_days": {
+          "value": 30,
+          "quote": "at least thirty (30) days before the end of the then-current term"
+        },
+        "annual_value": {
+          "value": {
+            "amount": "18900.0000",
+            "currency": "USD"
+          },
+          "quote": "The annual fee is USD 18,900.00"
+        },
+        "payment_terms_days": {
+          "value": 30,
+          "quote": "Invoices are payable within thirty (30) days of the invoice date"
+        },
+        "governing_law": {
+          "value": "the State of Delaware",
+          "quote": "This Agreement is governed by the laws of the State of Delaware"
+        }
+      },
+      "clauses": [
+        {
+          "clauseType": "sla",
+          "title": "Service Levels",
+          "quote": "The Supplier shall respond to critical security alerts within fifteen (15) minutes."
+        },
+        {
+          "clauseType": "confidentiality",
+          "title": "Confidentiality",
+          "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+        },
+        {
+          "clauseType": "data_protection",
+          "title": "Data Protection",
+          "quote": "The Supplier shall process Customer Personal Data only on the documented instructions of the Customer."
+        },
+        {
+          "clauseType": "liability",
+          "title": "Limitation of Liability",
+          "quote": "Each party's total aggregate liability under this Agreement is limited to the fees paid in the previous twelve (12) months."
+        },
+        {
+          "clauseType": "indemnity",
+          "title": "Indemnities",
+          "quote": "The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+        },
+        {
+          "clauseType": "termination",
+          "title": "Termination",
+          "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+        },
+        {
+          "clauseType": "assignment",
+          "title": "Assignment",
+          "quote": "Neither party may assign this Agreement without the prior written consent of the other party."
+        },
+        {
+          "clauseType": "governing_law",
+          "title": "Governing Law",
+          "quote": "This Agreement is governed by the laws of the State of Delaware."
+        }
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "sampleId": "I01",
+      "file": "invoices/I01-brightwave-clean.pdf",
+      "marker": "INV-20260001",
+      "scenario": "clean",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Brightwave Software Ltd",
+        "printedVendor": "Brightwave Software Ltd",
+        "invoiceNumber": "INV-20260001",
+        "invoiceDate": "2026-01-06",
+        "dueDate": "2026-02-05",
+        "projectCode": "PRJ-CRM-01",
+        "contractReference": "BW-MSA-2024-001",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "CRM Enterprise subscription, Q1",
+            "quantity": 1,
+            "unitPrice": "13650.0000"
+          }
+        ],
+        "subtotal": "13650.0000",
+        "tax": "2593.5000",
+        "total": "16243.5000"
+      }
+    },
+    {
+      "sampleId": "I02",
+      "file": "invoices/I02-brightwave-clean.pdf",
+      "marker": "INV-20260002",
+      "scenario": "clean",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Brightwave Software Ltd",
+        "printedVendor": "Brightwave Software Ltd",
+        "invoiceNumber": "INV-20260002",
+        "invoiceDate": "2026-02-07",
+        "dueDate": "2026-03-09",
+        "projectCode": "PRJ-CRM-01",
+        "contractReference": "BW-MSA-2024-001",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "CRM Enterprise subscription, Q2",
+            "quantity": 1,
+            "unitPrice": "13650.0000"
+          }
+        ],
+        "subtotal": "13650.0000",
+        "tax": "2593.5000",
+        "total": "16243.5000"
+      }
+    },
+    {
+      "sampleId": "I03",
+      "file": "invoices/I03-corelink-clean.pdf",
+      "marker": "INV-20260003",
+      "scenario": "clean",
+      "department": "OPS",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Corelink Networks Inc.",
+        "printedVendor": "Corelink Networks Inc.",
+        "invoiceNumber": "INV-20260003",
+        "invoiceDate": "2026-03-08",
+        "dueDate": "2026-04-07",
+        "projectCode": "PRJ-WAN-07",
+        "contractReference": "CL-SVC-2022-117",
+        "currency": "USD",
+        "lines": [
+          {
+            "description": "Managed WAN, monthly",
+            "quantity": 1,
+            "unitPrice": "9600.0000"
+          },
+          {
+            "description": "NOC monitoring, monthly",
+            "quantity": 1,
+            "unitPrice": "1950.0000"
+          }
+        ],
+        "subtotal": "11550.0000",
+        "tax": "0.0000",
+        "total": "11550.0000"
+      }
+    },
+    {
+      "sampleId": "I04",
+      "file": "invoices/I04-corelink-clean.pdf",
+      "marker": "INV-20260004",
+      "scenario": "clean",
+      "department": "OPS",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Corelink Networks Inc.",
+        "printedVendor": "Corelink Networks Inc.",
+        "invoiceNumber": "INV-20260004",
+        "invoiceDate": "2026-04-09",
+        "dueDate": "2026-05-09",
+        "projectCode": "PRJ-WAN-07",
+        "contractReference": "CL-SVC-2022-117",
+        "currency": "USD",
+        "lines": [
+          {
+            "description": "Managed WAN, monthly",
+            "quantity": 1,
+            "unitPrice": "9600.0000"
+          },
+          {
+            "description": "NOC monitoring, monthly",
+            "quantity": 1,
+            "unitPrice": "1950.0000"
+          }
+        ],
+        "subtotal": "11550.0000",
+        "tax": "0.0000",
+        "total": "11550.0000"
+      }
+    },
+    {
+      "sampleId": "I05",
+      "file": "invoices/I05-quantix-clean.pdf",
+      "marker": "INV-20260005",
+      "scenario": "clean",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Quantix Analytics GmbH",
+        "printedVendor": "Quantix Analytics GmbH",
+        "invoiceNumber": "INV-20260005",
+        "invoiceDate": "2026-05-10",
+        "dueDate": "2026-06-09",
+        "projectCode": "PRJ-BI-03",
+        "contractReference": "QX-LIC-2023-044",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "Quantix Analytics Server licence, annual",
+            "quantity": 1,
+            "unitPrice": "75000.0000"
+          }
+        ],
+        "subtotal": "75000.0000",
+        "tax": "14250.0000",
+        "total": "89250.0000"
+      }
+    },
+    {
+      "sampleId": "I06",
+      "file": "invoices/I06-atlas-clean.pdf",
+      "marker": "INV-20260006",
+      "scenario": "clean",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Atlas Data Systems Ltd",
+        "printedVendor": "Atlas Data Systems Ltd",
+        "invoiceNumber": "INV-20260006",
+        "invoiceDate": "2026-06-11",
+        "dueDate": "2026-07-11",
+        "projectCode": "PRJ-DC-02",
+        "contractReference": "AD-MNT-2024-210",
+        "currency": "GBP",
+        "lines": [
+          {
+            "description": "Storage maintenance, quarterly",
+            "quantity": 1,
+            "unitPrice": "5400.0000"
+          }
+        ],
+        "subtotal": "5400.0000",
+        "tax": "1080.0000",
+        "total": "6480.0000"
+      }
+    },
+    {
+      "sampleId": "I07",
+      "file": "invoices/I07-harbourside-clean.pdf",
+      "marker": "INV-20260007",
+      "scenario": "clean",
+      "department": "OPS",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Harbourside Properties LLP",
+        "printedVendor": "Harbourside Properties LLP",
+        "invoiceNumber": "INV-20260007",
+        "invoiceDate": "2026-07-12",
+        "dueDate": "2026-08-11",
+        "projectCode": "PRJ-FAC-01",
+        "contractReference": "HP-LSE-2021-009",
+        "currency": "GBP",
+        "lines": [
+          {
+            "description": "Rent, third floor, January",
+            "quantity": 1,
+            "unitPrice": "15500.0000"
+          }
+        ],
+        "subtotal": "15500.0000",
+        "tax": "3100.0000",
+        "total": "18600.0000"
+      }
+    },
+    {
+      "sampleId": "I08",
+      "file": "invoices/I08-harbourside-clean.pdf",
+      "marker": "INV-20260008",
+      "scenario": "clean",
+      "department": "OPS",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Harbourside Properties LLP",
+        "printedVendor": "Harbourside Properties LLP",
+        "invoiceNumber": "INV-20260008",
+        "invoiceDate": "2026-08-13",
+        "dueDate": "2026-09-12",
+        "projectCode": "PRJ-FAC-01",
+        "contractReference": "HP-LSE-2021-009",
+        "currency": "GBP",
+        "lines": [
+          {
+            "description": "Rent, third floor, February",
+            "quantity": 1,
+            "unitPrice": "15500.0000"
+          }
+        ],
+        "subtotal": "15500.0000",
+        "tax": "3100.0000",
+        "total": "18600.0000"
+      }
+    },
+    {
+      "sampleId": "I09",
+      "file": "invoices/I09-sentinel-clean.pdf",
+      "marker": "INV-20260009",
+      "scenario": "clean",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Sentinel Shield Corp.",
+        "printedVendor": "Sentinel Shield Corp.",
+        "invoiceNumber": "INV-20260009",
+        "invoiceDate": "2026-09-14",
+        "dueDate": "2026-10-14",
+        "projectCode": "PRJ-SEC-04",
+        "contractReference": "SS-SAAS-2025-332",
+        "currency": "USD",
+        "lines": [
+          {
+            "description": "Endpoint protection, 900 devices",
+            "quantity": 900,
+            "unitPrice": "21.0000"
+          }
+        ],
+        "subtotal": "18900.0000",
+        "tax": "0.0000",
+        "total": "18900.0000"
+      }
+    },
+    {
+      "sampleId": "I10",
+      "file": "invoices/I10-atlas-clean.pdf",
+      "marker": "INV-20260010",
+      "scenario": "clean",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Atlas Data Systems Ltd",
+        "printedVendor": "Atlas Data Systems Ltd",
+        "invoiceNumber": "INV-20260010",
+        "invoiceDate": "2026-10-15",
+        "dueDate": "2026-11-14",
+        "projectCode": "PRJ-DC-02",
+        "contractReference": "AD-MNT-2024-210",
+        "currency": "GBP",
+        "lines": [
+          {
+            "description": "Storage maintenance, quarterly",
+            "quantity": 1,
+            "unitPrice": "5400.0000"
+          },
+          {
+            "description": "Emergency call-out",
+            "quantity": 2,
+            "unitPrice": "450.0000"
+          }
+        ],
+        "subtotal": "6300.0000",
+        "tax": "1260.0000",
+        "total": "7560.0000"
+      }
+    },
+    {
+      "sampleId": "I11",
+      "file": "invoices/I11-brightwave-alias-vendor.pdf",
+      "marker": "INV-20260011",
+      "scenario": "alias_vendor",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Brightwave Software Ltd",
+        "printedVendor": "BrightWave Software Limited",
+        "invoiceNumber": "INV-20260011",
+        "invoiceDate": "2026-11-16",
+        "dueDate": "2026-12-16",
+        "projectCode": "PRJ-CRM-01",
+        "contractReference": "BW-MSA-2024-001",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "CRM Enterprise subscription, Q3",
+            "quantity": 1,
+            "unitPrice": "13650.0000"
+          }
+        ],
+        "subtotal": "13650.0000",
+        "tax": "2593.5000",
+        "total": "16243.5000"
+      }
+    },
+    {
+      "sampleId": "I12",
+      "file": "invoices/I12-corelink-alias-vendor.pdf",
+      "marker": "INV-20260012",
+      "scenario": "alias_vendor",
+      "department": "OPS",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Corelink Networks Inc.",
+        "printedVendor": "CoreLink Networks",
+        "invoiceNumber": "INV-20260012",
+        "invoiceDate": "2026-01-17",
+        "dueDate": "2026-02-16",
+        "projectCode": "PRJ-WAN-07",
+        "contractReference": "CL-SVC-2022-117",
+        "currency": "USD",
+        "lines": [
+          {
+            "description": "Managed WAN, monthly",
+            "quantity": 1,
+            "unitPrice": "9600.0000"
+          }
+        ],
+        "subtotal": "9600.0000",
+        "tax": "0.0000",
+        "total": "9600.0000"
+      }
+    },
+    {
+      "sampleId": "I13",
+      "file": "invoices/I13-atlas-alias-vendor.pdf",
+      "marker": "INV-20260013",
+      "scenario": "alias_vendor",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Atlas Data Systems Ltd",
+        "printedVendor": "Atlas Data Sys. Ltd",
+        "invoiceNumber": "INV-20260013",
+        "invoiceDate": "2026-02-18",
+        "dueDate": "2026-03-20",
+        "projectCode": "PRJ-DC-02",
+        "contractReference": "AD-MNT-2024-210",
+        "currency": "GBP",
+        "lines": [
+          {
+            "description": "Blade server parts",
+            "quantity": 3,
+            "unitPrice": "820.0000"
+          }
+        ],
+        "subtotal": "2460.0000",
+        "tax": "492.0000",
+        "total": "2952.0000"
+      }
+    },
+    {
+      "sampleId": "I14",
+      "file": "invoices/I14-quantix-alias-vendor.pdf",
+      "marker": "INV-20260014",
+      "scenario": "alias_vendor",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Quantix Analytics GmbH",
+        "printedVendor": "Quantix GmbH",
+        "invoiceNumber": "INV-20260014",
+        "invoiceDate": "2026-03-19",
+        "dueDate": "2026-04-18",
+        "projectCode": "PRJ-BI-03",
+        "contractReference": "QX-LIC-2023-044",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "Quantix consulting days",
+            "quantity": 4,
+            "unitPrice": "1400.0000"
+          }
+        ],
+        "subtotal": "5600.0000",
+        "tax": "1064.0000",
+        "total": "6664.0000"
+      }
+    },
+    {
+      "sampleId": "I15",
+      "file": "invoices/I15-sentinel-missing-project-code.pdf",
+      "marker": "INV-20260015",
+      "scenario": "missing_project_code",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Sentinel Shield Corp.",
+        "printedVendor": "Sentinel Shield Corp.",
+        "invoiceNumber": "INV-20260015",
+        "invoiceDate": "2026-04-20",
+        "dueDate": "2026-05-20",
+        "projectCode": null,
+        "contractReference": "SS-SAAS-2025-332",
+        "currency": "USD",
+        "lines": [
+          {
+            "description": "Threat hunting add-on",
+            "quantity": 1,
+            "unitPrice": "2400.0000"
+          }
+        ],
+        "subtotal": "2400.0000",
+        "tax": "0.0000",
+        "total": "2400.0000"
+      }
+    },
+    {
+      "sampleId": "I16",
+      "file": "invoices/I16-corelink-missing-project-code.pdf",
+      "marker": "INV-20260016",
+      "scenario": "missing_project_code",
+      "department": "OPS",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Corelink Networks Inc.",
+        "printedVendor": "Corelink Networks Inc.",
+        "invoiceNumber": "INV-20260016",
+        "invoiceDate": "2026-05-21",
+        "dueDate": "2026-06-20",
+        "projectCode": null,
+        "contractReference": "CL-SVC-2022-117",
+        "currency": "USD",
+        "lines": [
+          {
+            "description": "Site survey, new branch",
+            "quantity": 2,
+            "unitPrice": "1250.0000"
+          }
+        ],
+        "subtotal": "2500.0000",
+        "tax": "0.0000",
+        "total": "2500.0000"
+      }
+    },
+    {
+      "sampleId": "I17",
+      "file": "invoices/I17-brightwave-missing-project-code.pdf",
+      "marker": "INV-20260017",
+      "scenario": "missing_project_code",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Brightwave Software Ltd",
+        "printedVendor": "Brightwave Software Ltd",
+        "invoiceNumber": "INV-20260017",
+        "invoiceDate": "2026-06-22",
+        "dueDate": "2026-07-22",
+        "projectCode": null,
+        "contractReference": "BW-MSA-2024-001",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "CRM training workshop",
+            "quantity": 1,
+            "unitPrice": "3200.0000"
+          }
+        ],
+        "subtotal": "3200.0000",
+        "tax": "608.0000",
+        "total": "3808.0000"
+      }
+    },
+    {
+      "sampleId": "I18",
+      "file": "invoices/I18-quantix-over-budget.pdf",
+      "marker": "INV-20260018",
+      "scenario": "over_budget",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Quantix Analytics GmbH",
+        "printedVendor": "Quantix Analytics GmbH",
+        "invoiceNumber": "INV-20260018",
+        "invoiceDate": "2026-07-23",
+        "dueDate": "2026-08-22",
+        "projectCode": "PRJ-BI-03",
+        "contractReference": "QX-LIC-2023-044",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "Additional 16-core licence",
+            "quantity": 1,
+            "unitPrice": "75000.0000"
+          }
+        ],
+        "subtotal": "75000.0000",
+        "tax": "14250.0000",
+        "total": "89250.0000"
+      }
+    },
+    {
+      "sampleId": "I19",
+      "file": "invoices/I19-atlas-over-budget.pdf",
+      "marker": "INV-20260019",
+      "scenario": "over_budget",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "invoice": {
+        "vendor": "Atlas Data Systems Ltd",
+        "printedVendor": "Atlas Data Systems Ltd",
+        "invoiceNumber": "INV-20260019",
+        "invoiceDate": "2026-08-24",
+        "dueDate": "2026-09-23",
+        "projectCode": "PRJ-DC-02",
+        "contractReference": "AD-MNT-2024-210",
+        "currency": "GBP",
+        "lines": [
+          {
+            "description": "Storage array replacement",
+            "quantity": 1,
+            "unitPrice": "48000.0000"
+          }
+        ],
+        "subtotal": "48000.0000",
+        "tax": "9600.0000",
+        "total": "57600.0000"
+      }
+    },
+    {
+      "sampleId": "I20",
+      "file": "invoices/I20-harbourside-scanned.pdf",
+      "marker": "INV-20260020",
+      "scenario": "scanned",
+      "department": "OPS",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": false,
+      "invoice": {
+        "vendor": "Harbourside Properties LLP",
+        "printedVendor": "Harbourside Properties LLP",
+        "invoiceNumber": "INV-20260020",
+        "invoiceDate": "2026-09-05",
+        "dueDate": "2026-10-05",
+        "projectCode": "PRJ-FAC-01",
+        "contractReference": "HP-LSE-2021-009",
+        "currency": "GBP",
+        "lines": [
+          {
+            "description": "Service charge, quarter 1",
+            "quantity": 1,
+            "unitPrice": "7800.0000"
+          }
+        ],
+        "subtotal": "7800.0000",
+        "tax": "1560.0000",
+        "total": "9360.0000"
+      }
+    }
+  ],
+  "budget": {
+    "file": "budget/budget-fy2027.xlsx",
+    "lines": [
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-CRM-01",
+        "vendor": "Brightwave Software Ltd",
+        "description": "Software subscriptions",
+        "fiscalYear": "FY2027",
+        "amount": "60000.0000",
+        "currency": "EUR"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-BI-03",
+        "vendor": "Quantix Analytics GmbH",
+        "description": "Software licences",
+        "fiscalYear": "FY2027",
+        "amount": "80000.0000",
+        "currency": "EUR"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-110",
+        "projectCode": "PRJ-DC-02",
+        "vendor": "Atlas Data Systems Ltd",
+        "description": "Hardware maintenance",
+        "fiscalYear": "FY2027",
+        "amount": "30000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-120",
+        "projectCode": "PRJ-SEC-04",
+        "vendor": "Sentinel Shield Corp.",
+        "description": "Security services",
+        "fiscalYear": "FY2027",
+        "amount": "25000.0000",
+        "currency": "USD"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-200",
+        "projectCode": "PRJ-WAN-07",
+        "vendor": "Corelink Networks Inc.",
+        "description": "Network services",
+        "fiscalYear": "FY2027",
+        "amount": "150000.0000",
+        "currency": "USD"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-210",
+        "projectCode": "PRJ-FAC-01",
+        "vendor": "Harbourside Properties LLP",
+        "description": "Rent and service charge",
+        "fiscalYear": "FY2027",
+        "amount": "220000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-ERP-05",
+        "vendor": null,
+        "description": "ERP upgrade",
+        "fiscalYear": "FY2027",
+        "amount": "120000.0000",
+        "currency": "EUR"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-M365-06",
+        "vendor": null,
+        "description": "Collaboration licences",
+        "fiscalYear": "FY2027",
+        "amount": "45000.0000",
+        "currency": "EUR"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-110",
+        "projectCode": "PRJ-DC-02",
+        "vendor": null,
+        "description": "Data centre power",
+        "fiscalYear": "FY2027",
+        "amount": "18000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-110",
+        "projectCode": "PRJ-DC-08",
+        "vendor": null,
+        "description": "Backup storage",
+        "fiscalYear": "FY2027",
+        "amount": "22000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-120",
+        "projectCode": "PRJ-SEC-09",
+        "vendor": null,
+        "description": "Penetration testing",
+        "fiscalYear": "FY2027",
+        "amount": "15000.0000",
+        "currency": "USD"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-120",
+        "projectCode": "PRJ-SEC-10",
+        "vendor": null,
+        "description": "Security awareness training",
+        "fiscalYear": "FY2027",
+        "amount": "8000.0000",
+        "currency": "USD"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-130",
+        "projectCode": "PRJ-DEV-11",
+        "vendor": null,
+        "description": "Developer tooling",
+        "fiscalYear": "FY2027",
+        "amount": "12000.0000",
+        "currency": "USD"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-130",
+        "projectCode": "PRJ-DEV-12",
+        "vendor": null,
+        "description": "Cloud hosting",
+        "fiscalYear": "FY2027",
+        "amount": "96000.0000",
+        "currency": "USD"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-140",
+        "projectCode": "PRJ-SUP-13",
+        "vendor": null,
+        "description": "Service desk outsourcing",
+        "fiscalYear": "FY2027",
+        "amount": "64000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-140",
+        "projectCode": "PRJ-SUP-14",
+        "vendor": null,
+        "description": "Laptop refresh",
+        "fiscalYear": "FY2027",
+        "amount": "140000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-150",
+        "projectCode": "PRJ-DAT-15",
+        "vendor": null,
+        "description": "Data platform",
+        "fiscalYear": "FY2027",
+        "amount": "70000.0000",
+        "currency": "EUR"
+      },
+      {
+        "department": "IT",
+        "costCentre": "CC-IT-150",
+        "projectCode": "PRJ-DAT-16",
+        "vendor": null,
+        "description": "Data quality tools",
+        "fiscalYear": "FY2027",
+        "amount": "16000.0000",
+        "currency": "EUR"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-200",
+        "projectCode": "PRJ-WAN-17",
+        "vendor": null,
+        "description": "Branch connectivity",
+        "fiscalYear": "FY2027",
+        "amount": "36000.0000",
+        "currency": "USD"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-200",
+        "projectCode": "PRJ-TEL-18",
+        "vendor": null,
+        "description": "Telephony",
+        "fiscalYear": "FY2027",
+        "amount": "28000.0000",
+        "currency": "USD"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-210",
+        "projectCode": "PRJ-FAC-19",
+        "vendor": null,
+        "description": "Cleaning services",
+        "fiscalYear": "FY2027",
+        "amount": "42000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-210",
+        "projectCode": "PRJ-FAC-20",
+        "vendor": null,
+        "description": "Security guarding",
+        "fiscalYear": "FY2027",
+        "amount": "58000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-220",
+        "projectCode": "PRJ-LOG-21",
+        "vendor": null,
+        "description": "Courier services",
+        "fiscalYear": "FY2027",
+        "amount": "19000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-220",
+        "projectCode": "PRJ-LOG-22",
+        "vendor": null,
+        "description": "Fleet leasing",
+        "fiscalYear": "FY2027",
+        "amount": "84000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-230",
+        "projectCode": "PRJ-HSE-23",
+        "vendor": null,
+        "description": "Health and safety audits",
+        "fiscalYear": "FY2027",
+        "amount": "11000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-230",
+        "projectCode": "PRJ-HSE-24",
+        "vendor": null,
+        "description": "Protective equipment",
+        "fiscalYear": "FY2027",
+        "amount": "9500.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-240",
+        "projectCode": "PRJ-PRC-25",
+        "vendor": null,
+        "description": "Procurement platform",
+        "fiscalYear": "FY2027",
+        "amount": "26000.0000",
+        "currency": "EUR"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-240",
+        "projectCode": "PRJ-PRC-26",
+        "vendor": null,
+        "description": "Supplier audits",
+        "fiscalYear": "FY2027",
+        "amount": "14000.0000",
+        "currency": "EUR"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-250",
+        "projectCode": "PRJ-MNT-27",
+        "vendor": null,
+        "description": "Building maintenance",
+        "fiscalYear": "FY2027",
+        "amount": "47000.0000",
+        "currency": "GBP"
+      },
+      {
+        "department": "OPS",
+        "costCentre": "CC-OPS-250",
+        "projectCode": "PRJ-MNT-28",
+        "vendor": null,
+        "description": "Lift maintenance",
+        "fiscalYear": "FY2027",
+        "amount": "12500.0000",
+        "currency": "GBP"
+      }
+    ]
+  }
+}

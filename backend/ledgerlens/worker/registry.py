@@ -11,8 +11,11 @@ from typing import Any
 
 from sqlalchemy import text
 
+from ledgerlens.core.config import Settings, get_settings
 from ledgerlens.core.events import Subscriptions
+from ledgerlens.modules.documents.service import PROCESS_JOB_TYPE
 from ledgerlens.worker.consumer import Handler, JobContext
+from ledgerlens.worker.document_pipeline import build_document_handler
 from ledgerlens.worker.scheduler import ScheduleSpec
 
 
@@ -31,9 +34,11 @@ def cleanup_idempotency_keys(ctx: JobContext) -> dict[str, Any]:
     return {"deleted": deleted}
 
 
-def build_registry() -> Registry:
+def build_registry(settings: Settings | None = None) -> Registry:
+    settings = settings or get_settings()
     registry = Registry()
     registry.handlers["system.idempotency_cleanup"] = cleanup_idempotency_keys
+    registry.handlers[PROCESS_JOB_TYPE] = build_document_handler(settings)
     registry.schedules.append(
         ScheduleSpec(
             name="idempotency-cleanup",

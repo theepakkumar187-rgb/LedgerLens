@@ -8,6 +8,9 @@ as the app role, like the API does, so grants and RLS are exercised.
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
+import uuid
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -22,6 +25,9 @@ os.environ["EMBEDDINGS_PROVIDER"] = "hash"
 os.environ["RERANK_PROVIDER"] = "none"
 os.environ["LOG_LEVEL"] = "WARNING"
 os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = ""
+os.environ["OBJECT_STORE_BACKEND"] = "local"
+os.environ["OBJECT_STORE_LOCAL_PATH"] = ".local/tmp/test-objects"
+os.environ["VIRUS_SCANNER"] = "none"
 TEST_DATABASE_URL = os.environ.get(
     "DATABASE_URL_TEST", "postgresql+psycopg://ledgerlens:ledgerlens@127.0.0.1:5432/ledgerlens_test"
 )
@@ -34,8 +40,9 @@ from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import Engine, create_engine, text  # noqa: E402
 
 from ledgerlens.api.app import create_app  # noqa: E402
-from ledgerlens.core.config import BACKEND_ROOT, Settings  # noqa: E402
+from ledgerlens.core.config import BACKEND_ROOT, REPO_ROOT, Settings  # noqa: E402
 from ledgerlens.core.db import Database  # noqa: E402
+from ledgerlens.core.ids import new_id  # noqa: E402
 from ledgerlens.devtools.mock_oidc import MockOidcProvider  # noqa: E402
 
 # Tables that hold only test state and can be emptied between sessions. audit_log and
@@ -75,6 +82,13 @@ def migrated(owner_engine: Engine) -> Engine:
     command.upgrade(config, "head")
     with owner_engine.begin() as conn:
         conn.execute(text(f"TRUNCATE {', '.join(_RESETTABLE)}"))
+        # Departments left by an interrupted earlier run (see the `department` fixture).
+        conn.execute(
+            text(
+                "UPDATE departments SET archived_at = now()"
+                " WHERE code ~ '^T[0-9a-f]{8}$' AND archived_at IS NULL"
+            )
+        )
     return owner_engine
 
 
@@ -111,3 +125,58 @@ def auth_headers(oidc: MockOidcProvider) -> dict[str, dict[str, str]]:
         u.username: {"Authorization": f"Bearer {oidc.mint_access_token(u.username)}"}
         for u in MOCK_USERS
     }
+
+
+# --------------------------------------------------------------------------- documents
+
+SAMPLES = REPO_ROOT / "samples"
+
+
+def sample_bytes(relative: str) -> bytes:
+    """A file from samples/out (`make samples`; generated here if missing)."""
+    path = SAMPLES / "out" / relative
+    if not path.is_file():
+        subprocess.run(  # noqa: S603 - fixed argv
+            [sys.executable, str(SAMPLES / "generate.py")], check=True, capture_output=True
+        )
+    return path.read_bytes()
+
+
+@pytest.fixture
+def department(migrated: Engine) -> Iterator[uuid.UUID]:
+    """A fresh department per test, so uploads of the same sample never collide. It is archived
+    afterwards so it does not show up in users' department lists."""
+    department_id = new_id()
+    with migrated.begin() as conn:
+        conn.execute(
+            text("INSERT INTO departments (id, code, name) VALUES (:id, :code, :name)"),
+            {"id": department_id, "code": f"T{department_id.hex[-8:]}", "name": "Test department"},
+        )
+    yield department_id
+    with migrated.begin() as conn:
+        conn.execute(
+            text("UPDATE departments SET archived_at = now() WHERE id = :id"), {"id": department_id}
+        )
+
+
+def process_job(app_db: Database, settings: Settings, job_id: uuid.UUID) -> str:
+    """Claim one specific job and run it through the real worker handlers."""
+    from ledgerlens.core.jobs import Job
+    from ledgerlens.worker.consumer import Worker
+    from ledgerlens.worker.registry import build_registry
+
+    with app_db.transaction() as conn:
+        row = (
+            conn.execute(
+                text(
+                    "UPDATE jobs SET status = 'running', attempts = attempts + 1,"
+                    " locked_by = 'test', lease_expires_at = now() + interval '5 minutes'"
+                    " WHERE id = :id RETURNING *"
+                ),
+                {"id": job_id},
+            )
+            .mappings()
+            .one()
+        )
+    worker = Worker(app_db, build_registry(settings).handlers, worker_id="test")
+    return worker.execute(Job.from_row(row))

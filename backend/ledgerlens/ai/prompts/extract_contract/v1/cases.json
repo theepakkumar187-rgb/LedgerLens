@@ -1,0 +1,35 @@
+[
+  {
+    "name": "saas_subscription_agreement",
+    "sample": { "file": "contracts/C01-brightwave-crm-subscription.pdf", "inputs": "extract" },
+    "variables": { "contract_type_hint": "saas" },
+    "expect": {},
+    "expectFields": {
+      "vendor_name": "Brightwave Software Ltd",
+      "effective_date": "2024-03-01",
+      "end_date": "2027-02-28",
+      "auto_renew": "true",
+      "notice_period_days": "90",
+      "annual_value": "48000.00"
+    }
+  },
+  {
+    "name": "amendment_states_only_changes",
+    "sample": { "file": "contracts/C02-brightwave-crm-amendment-1.pdf", "inputs": "extract" },
+    "variables": { "contract_type_hint": "saas" },
+    "expect": {},
+    "expectFields": {
+      "parent_reference": "BW-MSA-2024-001",
+      "annual_value": "54600.00",
+      "end_date": null,
+      "notice_period_days": null
+    }
+  },
+  {
+    "name": "lease_rent",
+    "sample": { "file": "contracts/C09-harbourside-office-lease.pdf", "inputs": "extract" },
+    "variables": { "contract_type_hint": "lease" },
+    "expect": {},
+    "expectFields": { "vendor_name": "Harbourside Properties LLP", "notice_period_days": "180" }
+  }
+]

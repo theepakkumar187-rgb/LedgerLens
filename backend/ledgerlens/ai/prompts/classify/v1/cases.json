@@ -1,0 +1,26 @@
+[
+  {
+    "name": "saas_subscription_agreement",
+    "sample": { "file": "contracts/C01-brightwave-crm-subscription.pdf", "inputs": "classify" },
+    "variables": {},
+    "expect": { "document_type": "contract", "contract_type": "saas", "document_kind": "agreement" }
+  },
+  {
+    "name": "amendment",
+    "sample": { "file": "contracts/C02-brightwave-crm-amendment-1.pdf", "inputs": "classify" },
+    "variables": {},
+    "expect": { "document_type": "contract", "document_kind": "amendment" }
+  },
+  {
+    "name": "office_lease",
+    "sample": { "file": "contracts/C09-harbourside-office-lease.pdf", "inputs": "classify" },
+    "variables": {},
+    "expect": { "document_type": "contract", "contract_type": "lease" }
+  },
+  {
+    "name": "invoice",
+    "sample": { "file": "invoices/I01-brightwave-clean.pdf", "inputs": "classify" },
+    "variables": {},
+    "expect": { "document_type": "invoice", "contract_type": null }
+  }
+]

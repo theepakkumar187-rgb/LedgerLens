@@ -1,0 +1,10 @@
+.figure {
+  margin: 6px 0 0;
+  padding: 4px 0 4px 10px;
+  border-inline-start: 3px solid var(--mantine-color-brand-6, var(--mantine-primary-color-filled));
+}
+
+.quote {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

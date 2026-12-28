@@ -1,0 +1,7 @@
+{
+  "description": "Classify an uploaded business document (contract, invoice, purchase order or other) and, for contracts, their type and kind.",
+  "tier": "fast",
+  "maxTokens": 512,
+  "toolName": "submit_classification",
+  "toolDescription": "Submit the document classification with one exact supporting quote."
+}

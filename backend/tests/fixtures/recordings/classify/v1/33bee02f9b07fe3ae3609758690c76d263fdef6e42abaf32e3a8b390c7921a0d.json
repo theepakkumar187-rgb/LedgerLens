@@ -1,0 +1,24 @@
+{
+  "inputHash": "33bee02f9b07fe3ae3609758690c76d263fdef6e42abaf32e3a8b390c7921a0d",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "renewal",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "RENEWAL OF THE MANAGED NETWORK SERVICES AGREEMENT",
+    "language": "en",
+    "title": "Renewal of the Managed Network Services Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 828,
+    "outputTokens": 64
+  }
+}

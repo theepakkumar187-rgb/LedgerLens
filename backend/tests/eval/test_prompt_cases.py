@@ -1,7 +1,9 @@
 """Prompt eval cases (`make eval`, recorded mode; `make record` refreshes with a live key).
 
 Every versioned prompt runs its `cases.json` through ModelClient and must match each case's
-expected fields. Feature prompts add richer scoring (field accuracy, citation checks) later.
+expected output keys (`expect`) and, for extraction prompts, expected field values
+(`expectFields`). Cases may point at a sample document; its prompt input is then built exactly
+as the pipeline builds it. Scored extraction quality lives in test_extraction_eval.py.
 """
 
 from __future__ import annotations
@@ -12,8 +14,9 @@ from typing import Any
 import pytest
 
 from ledgerlens.ai.model_client import build_model_client
-from ledgerlens.ai.prompts import DocumentBlock, list_prompts, load_prompt
+from ledgerlens.ai.prompts import list_prompts, load_prompt
 from tests.conftest import make_settings
+from tests.eval.inputs import case_inputs
 
 pytestmark = pytest.mark.eval
 
@@ -33,7 +36,10 @@ def test_prompt_case(name: str, version: str, case: dict[str, Any]) -> None:
         record_mode=os.environ.get("RECORD_MODE", "0") == "1",
     )
     client = build_model_client(settings)
-    documents = [DocumentBlock(**d) for d in case.get("documents", [])]
-    result = client.complete(load_prompt(name, version), case["variables"], documents)
+    variables, documents = case_inputs(case, settings)
+    result = client.complete(load_prompt(name, version), variables, documents)
     for key, expected in case["expect"].items():
         assert result.data[key] == expected, f"{name}.{version} {case['name']}: {key}"
+    fields = {f["name"]: f["value"] for f in result.data.get("fields", [])}
+    for key, expected in case.get("expectFields", {}).items():
+        assert fields.get(key) == expected, f"{name}.{version} {case['name']}: field {key}"

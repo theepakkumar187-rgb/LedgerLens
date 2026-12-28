@@ -1,10 +1,13 @@
 import type { Me } from '../app/auth/sessionContext';
 
+const WRITE = ['documents:upload', 'contracts:edit'];
+
 const BASE = [
   'me:read',
   'jobs:read',
   'dashboard:read',
   'contracts:read',
+  'documents:read',
   'vendors:read',
   'search:use',
   'chat:use',
@@ -14,6 +17,7 @@ const BASE = [
 export const ROLE_PERMISSIONS: Record<string, string[]> = {
   Admin: [
     ...BASE,
+    ...WRITE,
     'jobs:manage',
     'audit:read',
     'review:read',
@@ -23,9 +27,10 @@ export const ROLE_PERMISSIONS: Record<string, string[]> = {
     'alerts:read',
     'admin:access',
   ],
-  Owner: [...BASE, 'review:read', 'invoices:read', 'budget:read', 'alerts:read'],
+  Owner: [...BASE, ...WRITE, 'review:read', 'invoices:read', 'budget:read', 'alerts:read'],
   Finance: [
     ...BASE,
+    ...WRITE,
     'review:read',
     'invoices:read',
     'exceptions:read',

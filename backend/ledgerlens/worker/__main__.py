@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
     configure_logging(settings.log_level, settings.log_format)
     worker_id = args.worker_id or f"{socket.gethostname()}-{uuid.uuid4().hex[:6]}"
     db = Database(settings.effective_app_database_url, pool_size=4)
-    registry = build_registry()
+    registry = build_registry(settings)
     worker = Worker(
         db,
         registry.handlers,

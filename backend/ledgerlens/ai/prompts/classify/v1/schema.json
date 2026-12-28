@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "document_type": {
+      "type": "string",
+      "enum": ["contract", "invoice", "purchase_order", "other"]
+    },
+    "contract_type": {
+      "anyOf": [
+        { "type": "string", "enum": ["saas", "services", "licence", "maintenance", "lease", "other"] },
+        { "type": "null" }
+      ]
+    },
+    "document_kind": {
+      "anyOf": [
+        { "type": "string", "enum": ["agreement", "amendment", "renewal", "other"] },
+        { "type": "null" }
+      ]
+    },
+    "language": { "type": "string" },
+    "title": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "evidence_page": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+    "evidence_quote": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+  },
+  "required": [
+    "document_type",
+    "contract_type",
+    "document_kind",
+    "language",
+    "title",
+    "evidence_page",
+    "evidence_quote"
+  ],
+  "additionalProperties": false
+}
