@@ -1,0 +1,25 @@
+{
+  "inputHash": "4b1bf2cd16e9045def6b8557d606bb7b773e6756d78fe37c3f4e5af31ae9d7f2",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "Which law governs it? (follow-up to: Tell me about the Quantix software licence agreement.)",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 500,
+    "outputTokens": 66
+  }
+}

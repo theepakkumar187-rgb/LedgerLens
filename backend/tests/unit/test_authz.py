@@ -119,6 +119,9 @@ def test_area_permissions_per_role(role: str, expected: set[str]) -> None:
         ("allocations:confirm", {"Admin", "Finance"}),
         ("alerts:manage", {"Admin", "Finance"}),
         ("alerts:acknowledge", {"Admin", "Owner", "Finance"}),
+        ("documents:approve", {"Admin"}),
+        ("search:manage", {"Admin"}),
+        ("contracts:summarize", {"Admin", "Owner", "Finance", "Viewer"}),
     ],
 )
 def test_document_and_contract_write_permissions(permission: str, roles: set[str]) -> None:
@@ -148,6 +151,15 @@ def test_document_and_contract_routes_declare_their_permissions() -> None:
         "allocations:confirm"
     )
     assert perms[("POST", "/api/v1/budget-imports/{import_id}/commits")] == "budget:import"
+    assert perms[("GET", "/api/v1/search")] == "search:use"
+    assert perms[("POST", "/api/v1/search-index/rebuilds")] == "search:manage"
+    assert perms[("POST", "/api/v1/chat/conversations/{conversation_id}/messages")] == "chat:use"
+    assert perms[("GET", "/api/v1/chat/conversations")] == "chat:use"
+    assert perms[("POST", "/api/v1/documents/{document_id}/cost-approvals")] == (
+        "documents:approve"
+    )
+    assert perms[("GET", "/api/v1/contracts/{contract_id}/summary")] == "contracts:read"
+    assert perms[("POST", "/api/v1/contracts/{contract_id}/summaries")] == "contracts:summarize"
 
 
 def test_default_group_mapping() -> None:

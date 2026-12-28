@@ -8,6 +8,7 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, File, Form, Path, Query, Request, UploadFile
 from fastapi.responses import Response
+from pydantic import Field
 
 from ledgerlens.core.authz import require_permission
 from ledgerlens.core.errors import BadRequest
@@ -61,6 +62,17 @@ class PipelineRunOut(ApiModel):
     finished_at: datetime | None
 
 
+class CostEstimateOut(ApiModel):
+    pages: int
+    characters: int
+    parts: int
+    model_id: str
+    input_tokens: int
+    output_tokens: int
+    cost_usd: str = Field(description="Estimated model cost in USD (decimal string)")
+    approval_page_limit: int
+
+
 class DocumentOut(ApiModel):
     id: uuid.UUID
     department_id: uuid.UUID
@@ -87,6 +99,10 @@ class DocumentOut(ApiModel):
     job_id: uuid.UUID | None
     uploaded_by: uuid.UUID | None
     processed_at: datetime | None
+    cost_estimate: CostEstimateOut | None = None
+    cost_approved_at: datetime | None = None
+    parent_document_id: uuid.UUID | None = None
+    parent_first_page: int | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -94,6 +110,9 @@ class DocumentOut(ApiModel):
 class DocumentDetail(DocumentOut):
     sections: list[SectionOut]
     pipeline: PipelineRunOut | None
+    children: list[DocumentOut] = Field(
+        default_factory=list, description="Agreements split out of this bundle"
+    )
 
 
 class DocumentList(ApiModel):
@@ -104,6 +123,15 @@ class DocumentList(ApiModel):
 class UploadAccepted(ApiModel):
     document: DocumentOut
     job_id: uuid.UUID
+
+
+class CostApprovalAccepted(ApiModel):
+    document: DocumentOut
+    job_id: uuid.UUID
+
+
+def _estimate(data: dict[str, Any] | None) -> CostEstimateOut | None:
+    return CostEstimateOut.model_validate(data) if data else None
 
 
 def _classification(data: dict[str, Any] | None) -> ClassificationOut | None:
@@ -151,6 +179,10 @@ def to_out(document: documents.Document, contract_id: uuid.UUID | None) -> Docum
         job_id=document.job_id,
         uploaded_by=document.uploaded_by,
         processed_at=document.processed_at,
+        cost_estimate=_estimate(document.cost_estimate),
+        cost_approved_at=document.cost_approved_at,
+        parent_document_id=document.parent_document_id,
+        parent_first_page=document.parent_first_page,
         created_at=document.created_at,
         updated_at=document.updated_at,
     )
@@ -258,6 +290,10 @@ def get_document(document_id: uuid.UUID, uow: UoW, response: Response) -> Docume
     return DocumentDetail(
         **base.model_dump(),
         sections=[SectionOut.model_validate(s) for s in document.sections],
+        children=[
+            to_out(c, contracts.contract_for_document(uow.conn, c.id))
+            for c in documents.children_of(uow.conn, document_id)
+        ],
         pipeline=(
             PipelineRunOut(
                 status=run["status"],
@@ -271,6 +307,20 @@ def get_document(document_id: uuid.UUID, uow: UoW, response: Response) -> Docume
             else None
         ),
     )
+
+
+@router.post(
+    "/{document_id}/cost-approvals",
+    status_code=202,
+    dependencies=[require_permission("documents:approve")],
+    summary="Approve the estimated model cost of a very long document (processing resumes)",
+    responses={409: {"description": "The document is not waiting for an approval"}},
+)
+def approve_cost(document_id: uuid.UUID, uow: UoW, response: Response) -> CostApprovalAccepted:
+    job_id = documents.approve_cost(uow, document_id)
+    document = documents.get_document(uow.conn, document_id)
+    response.headers["Location"] = f"/api/v1/jobs/{job_id}"
+    return CostApprovalAccepted(document=to_out(document, None), job_id=job_id)
 
 
 @router.get(

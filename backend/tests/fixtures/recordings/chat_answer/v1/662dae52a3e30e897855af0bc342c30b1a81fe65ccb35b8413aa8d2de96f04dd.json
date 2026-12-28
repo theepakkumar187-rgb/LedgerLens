@@ -1,0 +1,27 @@
+{
+  "inputHash": "662dae52a3e30e897855af0bc342c30b1a81fe65ccb35b8413aa8d2de96f04dd",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "This Agreement renews automatically for successive periods of twelve (12) months unless either party gives notice of non-renewal at least ninety (90) days before the end of the then-current term. [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "This Agreement renews automatically for successive periods of twelve (12) months unless either party gives notice of non-renewal at least ninety (90) days before the end of the then-current term.",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 580,
+    "outputTokens": 130
+  }
+}

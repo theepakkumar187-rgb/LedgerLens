@@ -1,0 +1,24 @@
+[
+  {
+    "name": "amendment_part_states_the_new_fee",
+    "sample": {
+      "file": "contracts/L03-quantum-data-platform-with-amendment.pdf",
+      "inputs": "extract_part",
+      "part": "amendment"
+    },
+    "variables": { "contract_type_hint": "services" },
+    "expect": {},
+    "expectFields": { "annual_value": "104500.00", "notice_period_days": "60" }
+  },
+  {
+    "name": "first_part_reads_definitions_from_the_exhibit",
+    "sample": {
+      "file": "contracts/L04-northline-logistics-definitions.pdf",
+      "inputs": "extract_part",
+      "part": "first"
+    },
+    "variables": { "contract_type_hint": "services" },
+    "expect": {},
+    "expectFields": { "annual_value": "310000.00", "vendor_name": "Northline Freight Ltd" }
+  }
+]

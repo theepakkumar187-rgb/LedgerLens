@@ -1,0 +1,27 @@
+{
+  "inputHash": "c8aa06e898d81781db6220c7683fa861f1e8c472841a50a93962adc34f342fd1",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The Provider shall restore Priority 1 incidents within four (4) hours. [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The Provider shall restore Priority 1 incidents within four (4) hours.",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 4084,
+    "outputTokens": 72
+  }
+}

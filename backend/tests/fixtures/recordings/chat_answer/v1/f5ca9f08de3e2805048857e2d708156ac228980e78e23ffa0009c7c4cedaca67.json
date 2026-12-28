@@ -1,0 +1,27 @@
+{
+  "inputHash": "f5ca9f08de3e2805048857e2d708156ac228980e78e23ffa0009c7c4cedaca67",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The Provider rents multifunction printers and scanners to the Customer and services them on site. [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The Provider rents multifunction printers and scanners to the Customer and services them on site.",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 6279,
+    "outputTokens": 86
+  }
+}

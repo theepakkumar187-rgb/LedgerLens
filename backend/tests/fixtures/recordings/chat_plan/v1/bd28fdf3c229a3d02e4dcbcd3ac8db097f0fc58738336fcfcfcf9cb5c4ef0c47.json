@@ -1,0 +1,25 @@
+{
+  "inputHash": "bd28fdf3c229a3d02e4dcbcd3ac8db097f0fc58738336fcfcfcf9cb5c4ef0c47",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "How long is the warranty on the Quantix software?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 453,
+    "outputTokens": 55
+  }
+}

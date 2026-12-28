@@ -463,6 +463,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/chat/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your conversations, most recent first */
+        get: operations["list_conversations_api_v1_chat_conversations_get"];
+        put?: never;
+        /** Start a conversation */
+        post: operations["create_conversation_api_v1_chat_conversations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A conversation with its messages */
+        get: operations["get_conversation_api_v1_chat_conversations__conversation_id__get"];
+        put?: never;
+        post?: never;
+        /** Archive a conversation (it no longer appears in your list) */
+        delete: operations["archive_conversation_api_v1_chat_conversations__conversation_id__delete"];
+        options?: never;
+        head?: never;
+        /** Rename a conversation (If-Match required) */
+        patch: operations["rename_conversation_api_v1_chat_conversations__conversation_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/chat/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask a question; the answer streams as Server-Sent Events */
+        post: operations["post_message_api_v1_chat_conversations__conversation_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/contracts": {
         parameters: {
             query?: never;
@@ -582,6 +636,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/contracts/{contract_id}/summaries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate a new summary (runs in a job) */
+        post: operations["request_summary_api_v1_contracts__contract_id__summaries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The latest page-cited summary of the contract */
+        get: operations["get_summary_api_v1_contracts__contract_id__summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/contracts/{contract_id}/versions": {
         parameters: {
             query?: never;
@@ -645,6 +733,23 @@ export interface paths {
         get: operations["get_document_api_v1_documents__document_id__get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{document_id}/cost-approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve the estimated model cost of a very long document (processing resumes) */
+        post: operations["approve_cost_api_v1_documents__document_id__cost_approvals_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -851,6 +956,57 @@ export interface paths {
         get: operations["review_queue_api_v1_review_queue_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search the text of every document you can see (up to 10 filters) */
+        get: operations["search_documents_api_v1_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search-index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search index status (documents, chunks per embedding model) */
+        get: operations["get_index_status_api_v1_search_index_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search-index/rebuilds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Re-embed or rebuild the search index (runs in a job) */
+        post: operations["rebuild_index_api_v1_search_index_rebuilds_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1579,6 +1735,53 @@ export interface components {
             /** Ok */
             ok: boolean;
         };
+        /** CitationBoxOut */
+        CitationBoxOut: {
+            /** Bottom */
+            bottom: number;
+            /** Lines */
+            lines?: components["schemas"]["BoxOut"][];
+            /** Pageheight */
+            pageHeight?: number | null;
+            /** Pagewidth */
+            pageWidth?: number | null;
+            /** Top */
+            top: number;
+            /** X0 */
+            x0: number;
+            /** X1 */
+            x1: number;
+        };
+        /** CitationOut */
+        CitationOut: {
+            bbox: components["schemas"]["CitationBoxOut"] | null;
+            /** Contractid */
+            contractId: string | null;
+            /**
+             * Documentid
+             * Format: uuid
+             */
+            documentId: string;
+            /** Documenttype */
+            documentType: string;
+            /** Filename */
+            filename: string;
+            /** Invoiceid */
+            invoiceId: string | null;
+            /** Page */
+            page: number;
+            /** Quote */
+            quote: string;
+            /**
+             * Ref
+             * @description The source marker used in the answer text, for example S1
+             */
+            ref: string;
+            /** Sectiontitle */
+            sectionTitle: string | null;
+            /** Title */
+            title: string | null;
+        };
         /** ClassificationOut */
         ClassificationOut: {
             /** Contracttype */
@@ -1781,6 +1984,108 @@ export interface components {
             /** Versionno */
             versionNo: number;
         };
+        /** ConversationCreate */
+        ConversationCreate: {
+            /** Title */
+            title?: string | null;
+        };
+        /** ConversationDetail */
+        ConversationDetail: {
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Etag */
+            etag: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lastmessageat */
+            lastMessageAt: string | null;
+            /** Messagecount */
+            messageCount: number;
+            /** Messages */
+            messages: components["schemas"]["MessageOut"][];
+            /** Title */
+            title: string;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
+        /** ConversationList */
+        ConversationList: {
+            /** Items */
+            items: components["schemas"]["ConversationOut"][];
+            /** Nextcursor */
+            nextCursor: string | null;
+        };
+        /** ConversationOut */
+        ConversationOut: {
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Etag */
+            etag: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lastmessageat */
+            lastMessageAt: string | null;
+            /** Messagecount */
+            messageCount: number;
+            /** Title */
+            title: string;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
+        /** ConversationUpdate */
+        ConversationUpdate: {
+            /** Title */
+            title: string;
+        };
+        /** CostApprovalAccepted */
+        CostApprovalAccepted: {
+            document: components["schemas"]["DocumentOut"];
+            /**
+             * Jobid
+             * Format: uuid
+             */
+            jobId: string;
+        };
+        /** CostEstimateOut */
+        CostEstimateOut: {
+            /** Approvalpagelimit */
+            approvalPageLimit: number;
+            /** Characters */
+            characters: number;
+            /**
+             * Costusd
+             * @description Estimated model cost in USD (decimal string)
+             */
+            costUsd: string;
+            /** Inputtokens */
+            inputTokens: number;
+            /** Modelid */
+            modelId: string;
+            /** Outputtokens */
+            outputTokens: number;
+            /** Pages */
+            pages: number;
+            /** Parts */
+            parts: number;
+        };
         /** DashboardOut */
         DashboardOut: {
             /**
@@ -1816,6 +2121,18 @@ export interface components {
             status: string;
         } & {
             [key: string]: unknown;
+        };
+        /** DepartmentFacet */
+        DepartmentFacet: {
+            /** Count */
+            count: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** DepartmentOut */
         DepartmentOut: {
@@ -1866,9 +2183,17 @@ export interface components {
         };
         /** DocumentDetail */
         DocumentDetail: {
+            /**
+             * Children
+             * @description Agreements split out of this bundle
+             */
+            children?: components["schemas"]["DocumentOut"][];
             classification: components["schemas"]["ClassificationOut"] | null;
             /** Contractid */
             contractId: string | null;
+            /** Costapprovedat */
+            costApprovedAt?: string | null;
+            costEstimate?: components["schemas"]["CostEstimateOut"] | null;
             /**
              * Createdat
              * Format: date-time
@@ -1910,6 +2235,10 @@ export interface components {
             ocrStatus: string | null;
             /** Pagecount */
             pageCount: number | null;
+            /** Parentdocumentid */
+            parentDocumentId?: string | null;
+            /** Parentfirstpage */
+            parentFirstPage?: number | null;
             pipeline: components["schemas"]["PipelineRunOut"] | null;
             /** Processedat */
             processedAt: string | null;
@@ -1947,6 +2276,9 @@ export interface components {
             classification: components["schemas"]["ClassificationOut"] | null;
             /** Contractid */
             contractId: string | null;
+            /** Costapprovedat */
+            costApprovedAt?: string | null;
+            costEstimate?: components["schemas"]["CostEstimateOut"] | null;
             /**
              * Createdat
              * Format: date-time
@@ -1988,6 +2320,10 @@ export interface components {
             ocrStatus: string | null;
             /** Pagecount */
             pageCount: number | null;
+            /** Parentdocumentid */
+            parentDocumentId?: string | null;
+            /** Parentfirstpage */
+            parentFirstPage?: number | null;
             /** Processedat */
             processedAt: string | null;
             /** Scanstatus */
@@ -2100,6 +2436,23 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** HighlightBox */
+        HighlightBox: {
+            /** Bottom */
+            bottom: number;
+            /** Page */
+            page: number;
+            /** Pageheight */
+            pageHeight?: number | null;
+            /** Pagewidth */
+            pageWidth?: number | null;
+            /** Top */
+            top: number;
+            /** X0 */
+            x0: number;
+            /** X1 */
+            x1: number;
+        };
         /** HistoryEntryOut */
         HistoryEntryOut: {
             /** Action */
@@ -2141,6 +2494,21 @@ export interface components {
              * @default false
              */
             includeHiddenRows: boolean;
+        };
+        /** IndexStatusOut */
+        IndexStatusOut: {
+            /** Chunkerversion */
+            chunkerVersion: number;
+            /** Chunksbymodel */
+            chunksByModel: {
+                [key: string]: number;
+            };
+            /** Currentmodel */
+            currentModel: string;
+            /** Documents */
+            documents: number;
+            /** Stalechunks */
+            staleChunks: number;
         };
         /** InheritedOut */
         InheritedOut: {
@@ -2220,7 +2588,7 @@ export interface components {
             promptVersion: string | null;
             /** Sources */
             sources: {
-                [key: string]: components["schemas"]["SourceOut"];
+                [key: string]: components["schemas"]["ledgerlens__modules__invoices__api__SourceOut"];
             };
             /**
              * Status
@@ -2557,6 +2925,68 @@ export interface components {
              */
             sourceVendorId: string;
         };
+        /** MessageCreate */
+        MessageCreate: {
+            /** Content */
+            content: string;
+        };
+        /** MessageOut */
+        MessageOut: {
+            /**
+             * Answertype
+             * @description answered, not_found, clarify, tool, not_allowed, unverified or error
+             */
+            answerType: string | null;
+            /** Citations */
+            citations: components["schemas"]["CitationOut"][];
+            /** Content */
+            content: string;
+            /**
+             * Conversationid
+             * Format: uuid
+             */
+            conversationId: string;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Errorcode */
+            errorCode: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Latencyms */
+            latencyMs: number | null;
+            /** Modelid */
+            modelId: string | null;
+            /**
+             * Offline
+             * @description Answered without a model (extractive offline answer)
+             */
+            offline: boolean;
+            /** Promptversion */
+            promptVersion: string | null;
+            /**
+             * Role
+             * @description user or assistant
+             */
+            role: string;
+            /** Route */
+            route: string | null;
+            /** Sources */
+            sources: components["schemas"]["ledgerlens__modules__chat__api__SourceOut"][];
+            /** Standalonequestion */
+            standaloneQuestion: string | null;
+            /**
+             * Status
+             * @description complete or failed
+             */
+            status: string;
+            tool: components["schemas"]["ToolResultOut"] | null;
+        };
         /** MoneyModel */
         MoneyModel: {
             /**
@@ -2849,6 +3279,23 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** RebuildAccepted */
+        RebuildAccepted: {
+            /**
+             * Jobid
+             * Format: uuid
+             */
+            jobId: string;
+        };
+        /** RebuildRequest */
+        RebuildRequest: {
+            /**
+             * Mode
+             * @description reembed: new vectors for chunks of another embedding model; rebuild: chunk and embed every processed document again
+             * @enum {string}
+             */
+            mode: "reembed" | "rebuild";
+        };
         /** RenewalWindow */
         RenewalWindow: {
             /** Annualvalue */
@@ -3021,6 +3468,89 @@ export interface components {
             /** Rundate */
             runDate?: string | null;
         };
+        /** SearchFacets */
+        SearchFacets: {
+            /** Departments */
+            departments: components["schemas"]["DepartmentFacet"][];
+            /** Documenttypes */
+            documentTypes: {
+                [key: string]: number;
+            };
+            /** Total */
+            total: number;
+            /**
+             * Totalcapped
+             * @default false
+             */
+            totalCapped: boolean;
+        };
+        /** SearchHitOut */
+        SearchHitOut: {
+            /**
+             * Chunkid
+             * Format: uuid
+             */
+            chunkId: string;
+            /** Contractid */
+            contractId: string | null;
+            /** Contracttype */
+            contractType: string | null;
+            /**
+             * Departmentid
+             * Format: uuid
+             */
+            departmentId: string;
+            /** Departmentname */
+            departmentName: string;
+            /** Documentdate */
+            documentDate: string | null;
+            /**
+             * Documentid
+             * Format: uuid
+             */
+            documentId: string;
+            /** Documenttype */
+            documentType: string;
+            /** Filename */
+            filename: string;
+            highlight: components["schemas"]["HighlightBox"] | null;
+            /** Invoiceid */
+            invoiceId: string | null;
+            /**
+             * Kind
+             * @description text or table
+             */
+            kind: string;
+            /**
+             * Page
+             * @description The page to open (where the first match is)
+             */
+            page: number;
+            /** Pageend */
+            pageEnd: number;
+            /** Score */
+            score: number;
+            /** Sectionkind */
+            sectionKind: string | null;
+            /** Sectiontitle */
+            sectionTitle: string | null;
+            /** Snippet */
+            snippet: components["schemas"]["SnippetSegment"][];
+            /** Title */
+            title: string | null;
+            /** Vendorname */
+            vendorName: string | null;
+        };
+        /** SearchResultsOut */
+        SearchResultsOut: {
+            facets: components["schemas"]["SearchFacets"];
+            /** Filtersapplied */
+            filtersApplied: number;
+            /** Items */
+            items: components["schemas"]["SearchHitOut"][];
+            /** Nextcursor */
+            nextCursor: string | null;
+        };
         /** SectionOut */
         SectionOut: {
             /** Kind */
@@ -3051,6 +3581,13 @@ export interface components {
             /** Samplerows */
             sampleRows: (string | null)[][];
         };
+        /** SnippetSegment */
+        SnippetSegment: {
+            /** Match */
+            match: boolean;
+            /** Text */
+            text: string;
+        };
         /** SourceBoxOut */
         SourceBoxOut: {
             /** Bottom */
@@ -3068,16 +3605,6 @@ export interface components {
             /** X1 */
             x1: number;
         };
-        /** SourceOut */
-        SourceOut: {
-            bbox?: components["schemas"]["QuoteBoxOut"] | null;
-            /** Page */
-            page: number | null;
-            /** Quote */
-            quote: string;
-            /** Verified */
-            verified: boolean;
-        };
         /** SplitIn */
         SplitIn: {
             /** Parts */
@@ -3094,6 +3621,80 @@ export interface components {
              * Format: uuid
              */
             budgetLineId: string;
+        };
+        /** SummaryLineOut */
+        SummaryLineOut: {
+            bbox: components["schemas"]["SourceBoxOut"] | null;
+            /** Page */
+            page: number | null;
+            /** Quote */
+            quote: string | null;
+            /** Text */
+            text: string;
+            /**
+             * Verified
+             * @description The quote was found on the page (faithfulness check)
+             */
+            verified: boolean;
+        };
+        /** SummaryOut */
+        SummaryOut: {
+            /**
+             * Contractid
+             * Format: uuid
+             */
+            contractId: string;
+            /** Faithfulness */
+            faithfulness: number | null;
+            /**
+             * Generatedat
+             * Format: date-time
+             */
+            generatedAt: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Modelid */
+            modelId: string | null;
+            /** Promptversion */
+            promptVersion: string | null;
+            /** Sections */
+            sections: components["schemas"]["SummarySectionOut"][];
+            /**
+             * Source
+             * @description model, or offline (built from verified values)
+             */
+            source: string;
+            /**
+             * Status
+             * @description ready, or needs_review when too few quotes were verified
+             */
+            status: string;
+            /** Totallines */
+            totalLines: number;
+            /** Truncated */
+            truncated: boolean;
+            /** Verifiedlines */
+            verifiedLines: number;
+        };
+        /** SummaryRequested */
+        SummaryRequested: {
+            /**
+             * Jobid
+             * Format: uuid
+             */
+            jobId: string;
+        };
+        /** SummarySectionOut */
+        SummarySectionOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Lines */
+            lines: components["schemas"]["SummaryLineOut"][];
         };
         /** TemplateList */
         TemplateList: {
@@ -3119,6 +3720,23 @@ export interface components {
              * Format: date-time
              */
             updatedAt: string;
+        };
+        /** ToolResultOut */
+        ToolResultOut: {
+            /** Args */
+            args: {
+                [key: string]: unknown;
+            };
+            /** Columns */
+            columns: string[];
+            /** Label */
+            label: string;
+            /** Name */
+            name: string;
+            /** Rows */
+            rows: {
+                [key: string]: unknown;
+            }[];
         };
         /** UpcomingEvent */
         UpcomingEvent: {
@@ -3318,6 +3936,47 @@ export interface components {
             reviewQueue: number | null;
             /** Vendorproposals */
             vendorProposals: number;
+        };
+        /** SourceOut */
+        ledgerlens__modules__chat__api__SourceOut: {
+            /**
+             * Chunkid
+             * Format: uuid
+             */
+            chunkId: string;
+            /** Contractid */
+            contractId: string | null;
+            /**
+             * Documentid
+             * Format: uuid
+             */
+            documentId: string;
+            /** Documenttype */
+            documentType: string;
+            /** Filename */
+            filename: string;
+            /** Invoiceid */
+            invoiceId: string | null;
+            /** Pageend */
+            pageEnd: number;
+            /** Pagestart */
+            pageStart: number;
+            /** Ref */
+            ref: string;
+            /** Sectiontitle */
+            sectionTitle: string | null;
+            /** Title */
+            title: string | null;
+        };
+        /** SourceOut */
+        ledgerlens__modules__invoices__api__SourceOut: {
+            bbox?: components["schemas"]["QuoteBoxOut"] | null;
+            /** Page */
+            page: number | null;
+            /** Quote */
+            quote: string;
+            /** Verified */
+            verified: boolean;
         };
     };
     responses: never;
@@ -4389,6 +5048,231 @@ export interface operations {
             };
         };
     };
+    list_conversations_api_v1_chat_conversations_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_conversation_api_v1_chat_conversations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_conversation_api_v1_chat_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_conversation_api_v1_chat_conversations__conversation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_conversation_api_v1_chat_conversations__conversation_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationOut"];
+                };
+            };
+            /** @description Changed elsewhere */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description If-Match missing */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    post_message_api_v1_chat_conversations__conversation_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageCreate"];
+            };
+        };
+        responses: {
+            /** @description SSE stream: message, status, delta, done (or error) events */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Conversation not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Per-user chat rate limit or daily AI spend cap (Retry-After) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_contracts_api_v1_contracts_get: {
         parameters: {
             query?: {
@@ -4654,6 +5538,75 @@ export interface operations {
             };
         };
     };
+    request_summary_api_v1_contracts__contract_id__summaries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SummaryRequested"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_summary_api_v1_contracts__contract_id__summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SummaryOut"];
+                };
+            };
+            /** @description No summary yet */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_versions_api_v1_contracts__contract_id__versions_get: {
         parameters: {
             query?: never;
@@ -4811,6 +5764,44 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DocumentDetail"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_cost_api_v1_documents__document_id__cost_approvals_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CostApprovalAccepted"];
+                };
+            };
+            /** @description The document is not waiting for an approval */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -5259,6 +6250,104 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReviewList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_documents_api_v1_search_get: {
+        parameters: {
+            query: {
+                /** @description Words, "quoted phrases", OR and -excluded words */
+                q: string;
+                mode?: "keyword" | "hybrid";
+                departmentId?: string | null;
+                documentType?: ("contract" | "invoice" | "purchase_order" | "other") | null;
+                contractType?: ("saas" | "services" | "licence" | "maintenance" | "lease" | "other") | null;
+                vendor?: string | null;
+                dateFrom?: string | null;
+                dateTo?: string | null;
+                uploadedFrom?: string | null;
+                uploadedTo?: string | null;
+                sectionKind?: ("cover" | "body" | "definitions" | "schedule" | "amendment" | "signature") | null;
+                chunkKind?: ("text" | "table") | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResultsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_index_status_api_v1_search_index_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndexStatusOut"];
+                };
+            };
+        };
+    };
+    rebuild_index_api_v1_search_index_rebuilds_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RebuildRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RebuildAccepted"];
                 };
             };
             /** @description Validation Error */

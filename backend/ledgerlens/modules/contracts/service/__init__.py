@@ -7,25 +7,36 @@ verified are stored as null with the model's proposal kept for the reviewer.
 
 from __future__ import annotations
 
+import hashlib
 import uuid
-from collections.abc import Callable
-from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from decimal import Decimal
 from typing import Any, ClassVar
 
 from sqlalchemy import Connection, RowMapping
 
-from ledgerlens.ai.extraction import ExtractedDocument, find_quote
-from ledgerlens.ai.extraction.blocks import extract_contract_inputs
+from ledgerlens.ai.extraction import ExtractedDocument, PageText, find_quote
+from ledgerlens.ai.extraction.blocks import (
+    DOCUMENT_ID,
+    PageLike,
+    PromptInputs,
+    extract_contract_inputs,
+    summary_inputs,
+)
 from ledgerlens.ai.model_client import ModelClient
-from ledgerlens.ai.prompts import load_prompt
+from ledgerlens.ai.prompts import DocumentBlock, load_prompt
+from ledgerlens.ai.types import ProviderNotConfigured, RecordingNotFound
+from ledgerlens.ai.usage import price_for
+from ledgerlens.core import jobs
 from ledgerlens.core.audit import write_audit
 from ledgerlens.core.authz import register_permission
 from ledgerlens.core.config import Settings
 from ledgerlens.core.db import Database, DbContext
 from ledgerlens.core.errors import NotFound, ValidationProblem
 from ledgerlens.core.ids import new_id
+from ledgerlens.core.storage import ObjectStore
 from ledgerlens.core.time import Clock, system_clock
 from ledgerlens.core.web import UnitOfWork, check_if_match, make_etag
 from ledgerlens.modules.contracts import repository as repo
@@ -39,6 +50,14 @@ from ledgerlens.modules.contracts.domain.fields import (
     second_reading_agrees,
     validate_json_value,
 )
+from ledgerlens.modules.contracts.domain.long_document import (
+    LongDocumentPlan,
+    Part,
+    detect_agreements,
+    estimate_cost,
+    merge_parts,
+    plan_long_document,
+)
 from ledgerlens.modules.contracts.domain.precedence import (
     EffectiveValue,
     VersionValues,
@@ -47,6 +66,13 @@ from ledgerlens.modules.contracts.domain.precedence import (
     version_order_key,
 )
 from ledgerlens.modules.contracts.domain.renewal import notice_deadline, term_status
+from ledgerlens.modules.contracts.domain.summary import (
+    SECTION_KEYS,
+    SUMMARY_SECTIONS,
+    faithfulness,
+    offline_sections,
+    summary_status,
+)
 from ledgerlens.modules.contracts.domain.verification import (
     Located,
     Verification,
@@ -87,6 +113,93 @@ def locator_for(document: ExtractedDocument) -> Callable[[str, int | None], Loca
         return Located(match.page_number, bbox, match.method)
 
     return locate
+
+
+# --------------------------------------------------------------------------- long documents
+
+LONG_PART_PROMPT = ("extract_contract_part", "v1")
+
+
+def long_document_plan(pages: Sequence[PageLike], settings: Settings) -> LongDocumentPlan:
+    """The part plan of a long contract (shared by the pipeline, `make eval` and recorders)."""
+    return plan_long_document(
+        [(p.page_number, p.text) for p in pages], FIELD_NAMES, settings.long_document_part_chars
+    )
+
+
+def long_part_inputs(
+    plan: LongDocumentPlan, part: Part, *, contract_type_hint: str | None
+) -> PromptInputs:
+    """Inputs of `extract_contract_part.v1`: the part's pages plus the definitions found
+    elsewhere in the document, as untrusted blocks."""
+    own = set(part.sections)
+    definitions: dict[int, list[str]] = {}
+    for section in plan.definitions:
+        if section in own:
+            continue
+        for page, text in section.lines:
+            definitions.setdefault(page, []).append(text)
+    blocks = [
+        DocumentBlock("definitions", "\n".join(lines), page=page)
+        for page, lines in sorted(definitions.items())
+    ]
+    blocks += [DocumentBlock(DOCUMENT_ID, text, page=page) for page, text in part.pages()]
+    kind = "an amendment" if part.kind == "amendment" else "agreement text"
+    label = (
+        f"part {part.index + 1} of {len(plan.parts)} ({kind}, pages {part.first_page} to"
+        f" {part.last_page})"
+    )
+    return PromptInputs(
+        {
+            "part_label": label,
+            "contract_type_hint": contract_type_hint or "unknown",
+            "field_names": ", ".join(plan.routes.get(part.index, ())),
+        },
+        blocks,
+    )
+
+
+def apply_conflicts(
+    fields: list[VerifiedField], conflicts: list[dict[str, Any]], document: ExtractedDocument
+) -> list[VerifiedField]:
+    """Fields with different values in different parts go to review; every candidate quote is
+    kept (with its highlight box when the quote is on the document)."""
+    by_name = {c["field"]: c for c in conflicts}
+    locate = locator_for(document)
+    out = []
+    for item in fields:
+        conflict = by_name.get(item.name)
+        if conflict is None:
+            out.append(item)
+            continue
+        candidates = []
+        for candidate in conflict["candidates"]:
+            located = (
+                locate(candidate["quote"], candidate.get("page"))
+                if candidate.get("quote")
+                else None
+            )
+            candidates.append(
+                {
+                    **candidate,
+                    "page": located.page if located else candidate.get("page"),
+                    "bbox": located.bbox if located else None,
+                    "verified": located is not None,
+                }
+            )
+        out.append(
+            replace(
+                item,
+                status="needs_review",
+                reasons=(*item.reasons, "conflicting_values"),
+                factors={
+                    **item.factors,
+                    "conflicts": candidates,
+                    "conflictResolution": conflict["resolution"],
+                },
+            )
+        )
+    return out
 
 
 # --------------------------------------------------------------------------- views
@@ -674,9 +787,22 @@ StepFn = Callable[[dict[str, Any]], dict[str, Any]]
 
 
 class ContractSteps:
-    """Contract pipeline steps after classification: extract, verify, link, persist."""
+    """Contract pipeline steps after classification: split, extract, verify, link, persist.
 
-    VERSIONS: ClassVar[dict[str, int]] = {"extract": 1, "verify": 1, "link": 1, "persist": 1}
+    `split` hands each agreement of a bundle to its own child document. `extract` reads short
+    contracts in one call and long ones (path C) part by part, with an Admin cost approval for
+    very long files.
+    """
+
+    VERSIONS: ClassVar[dict[str, int]] = {
+        "split": 1,
+        # v2: long documents are read part by part instead of being cut at the size limit.
+        "extract": 2,
+        # v2: conflicting values found across parts go to review with every quote.
+        "verify": 2,
+        "link": 1,
+        "persist": 1,
+    }
 
     def __init__(
         self,
@@ -684,15 +810,20 @@ class ContractSteps:
         settings: Settings,
         model_client: ModelClient,
         *,
+        store: ObjectStore | None = None,
+        progress: Callable[[str], None] | None = None,
         clock: Clock = system_clock,
     ) -> None:
         self.db = db
         self.settings = settings
         self.model_client = model_client
+        self.store = store
+        self.progress = progress or (lambda _message: None)
         self.clock = clock
 
     def steps(self) -> list[tuple[str, int, StepFn]]:
         return [
+            ("split", self.VERSIONS["split"], self.split),
             ("extract", self.VERSIONS["extract"], self.extract),
             ("verify", self.VERSIONS["verify"], self.verify),
             ("link", self.VERSIONS["link"], self.link),
@@ -703,17 +834,62 @@ class ContractSteps:
     def _document_id(state: dict[str, Any]) -> uuid.UUID:
         return uuid.UUID(state["input"]["documentId"])
 
+    def split(self, state: dict[str, Any]) -> dict[str, Any]:
+        document_id = self._document_id(state)
+        with self.db.transaction(DbContext.system()) as conn:
+            document = documents_service.get_document(conn, document_id)
+            pages = [
+                (p.page_number, p.text) for p in documents_service.load_pages(conn, document_id)
+            ]
+        if document.parent_document_id is not None:
+            return {"agreements": 1, "child": True}
+        ranges = detect_agreements(pages)
+        if len(ranges) < 2:
+            return {"agreements": 1}
+        if self.store is None:
+            raise RuntimeError("splitting a bundle needs the object store")
+        children = documents_service.split_document(
+            self.db,
+            self.store,
+            self.settings,
+            document_id,
+            [documents_service.PageRange(first, last) for first, last, _ in ranges],
+            clock=self.clock,
+        )
+        with self.db.transaction(DbContext.system()) as conn:
+            flags = sorted({*document.flags, "bundle_split"})
+            documents_service.mark_document(
+                conn,
+                document_id,
+                status="processed",
+                reason="split_into_agreements",
+                clock=self.clock,
+                flags=flags,
+            )
+        return {
+            "stop": True,
+            "status": "processed",
+            "reason": "split_into_agreements",
+            "agreements": len(ranges),
+            "children": [str(c) for c in children],
+            "ranges": [[first, last] for first, last, _ in ranges],
+        }
+
     def extract(self, state: dict[str, Any]) -> dict[str, Any]:
         document_id = self._document_id(state)
         with self.db.transaction(DbContext.system()) as conn:
             pages = documents_service.load_pages(conn, document_id)
+            document = documents_service.get_document(conn, document_id)
         classify = state.get("classify", {})
+        hint = classify.get("contractType")
+        job_id = state["input"].get("jobId")
+        if sum(len(p.text.strip()) for p in pages) > self.settings.long_document_chars:
+            return self._extract_long(document, pages, hint, job_id)
         inputs = extract_contract_inputs(
             pages,
-            contract_type_hint=classify.get("contractType"),
+            contract_type_hint=hint,
             max_chars=self.settings.extraction_max_chars,
         )
-        job_id = state["input"].get("jobId")
         result = self.model_client.complete(
             load_prompt(*EXTRACT_PROMPT),
             inputs.variables,
@@ -729,6 +905,68 @@ class ContractSteps:
             "truncated": inputs.truncated,
         }
 
+    def _extract_long(
+        self,
+        document: documents_service.Document,
+        pages: list[PageText],
+        hint: str | None,
+        job_id: str | None,
+    ) -> dict[str, Any]:
+        plan = long_document_plan(pages, self.settings)
+        prompt = load_prompt(*LONG_PART_PROMPT)
+        page_count = document.page_count or len(pages)
+        if (
+            page_count > self.settings.long_document_approval_pages
+            and document.cost_approved_at is None
+        ):
+            model_id = self.model_client.model_for(prompt)
+            price = price_for(model_id)
+            estimate = estimate_cost(
+                plan,
+                page_count=page_count,
+                model_id=model_id,
+                input_price_per_mtok=price.input,
+                output_price_per_mtok=price.output,
+                approval_page_limit=self.settings.long_document_approval_pages,
+            )
+            documents_service.request_cost_approval(self.db, document.id, estimate, self.clock)
+            raise documents_service.AwaitingApproval(estimate)
+        answers: list[tuple[Part, dict[str, Any]]] = []
+        hashes: list[str] = []
+        model_id = ""
+        routed = [p for p in plan.parts if plan.routes.get(p.index)]
+        for number, part in enumerate(routed, start=1):
+            self.progress(
+                f"Reading part {number} of {len(routed)} (pages {part.first_page}-{part.last_page})"
+            )
+            inputs = long_part_inputs(plan, part, contract_type_hint=hint)
+            result = self.model_client.complete(
+                prompt,
+                inputs.variables,
+                inputs.documents,
+                job_id=uuid.UUID(job_id) if job_id else None,
+            )
+            requested = set(plan.routes[part.index])
+            data = {
+                "fields": [f for f in result.data["fields"] if f["name"] in requested],
+                "clauses": result.data["clauses"],
+            }
+            answers.append((part, data))
+            hashes.append(result.input_hash)
+            model_id = result.model_id
+        merged = merge_parts(answers, FIELD_NAMES)
+        return {
+            "data": {"fields": merged.fields, "clauses": merged.clauses},
+            "conflicts": merged.conflicts,
+            "parts": plan.to_json(),
+            "longDocument": True,
+            "modelId": model_id or self.model_client.model_for(prompt),
+            "promptName": prompt.name,
+            "promptVersion": prompt.version,
+            "inputHash": hashlib.sha256("".join(hashes).encode()).hexdigest(),
+            "truncated": False,
+        }
+
     def verify(self, state: dict[str, Any]) -> dict[str, Any]:
         document_id = self._document_id(state)
         with self.db.transaction(DbContext.system()) as conn:
@@ -738,11 +976,15 @@ class ContractSteps:
             locator_for(extracted),
             document_kind_hint=state.get("classify", {}).get("documentKind"),
         )
+        verified = apply_conflicts(
+            list(verification.fields), state["extract"].get("conflicts") or [], extracted
+        )
         return {
-            "fields": [f.to_json() for f in verification.fields],
+            "fields": [f.to_json() for f in verified],
             "clauses": [c.to_json() for c in verification.clauses],
-            "reviewCount": verification.review_count,
+            "reviewCount": sum(1 for f in verified if f.status == "needs_review"),
             "verifiedClauses": sum(1 for c in verification.clauses if c.verified),
+            "conflicts": len(state["extract"].get("conflicts") or []),
         }
 
     def link(self, state: dict[str, Any]) -> dict[str, Any]:
@@ -861,6 +1103,206 @@ def verification_from_state(state: dict[str, Any]) -> Verification:
     )
 
 
+# --------------------------------------------------------------------------- summaries
+
+register_permission(
+    "contracts:summarize",
+    "Generate page-cited summaries of contracts in your departments",
+    ["Admin", "Owner", "Finance", "Viewer"],
+)
+SUMMARY_PROMPT = ("summarize_contract", "v1")
+SUMMARIZE_JOB_TYPE = "contracts.summarize"
+_SECTION_LABELS = dict(SUMMARY_SECTIONS)
+
+
+@dataclass(frozen=True)
+class SummaryView:
+    id: uuid.UUID
+    contract_id: uuid.UUID
+    status: str
+    source: str
+    sections: list[dict[str, Any]]
+    faithfulness: Decimal | None
+    verified_lines: int
+    total_lines: int
+    truncated: bool
+    model_id: str | None
+    prompt_version: str | None
+    error_code: str | None
+    generated_at: datetime
+
+    @classmethod
+    def from_row(cls, row: RowMapping) -> SummaryView:
+        return cls(
+            id=row["id"],
+            contract_id=row["contract_id"],
+            status=row["status"],
+            source=row["source"],
+            sections=list(row["sections"] or []),
+            faithfulness=row["faithfulness"],
+            verified_lines=row["verified_lines"],
+            total_lines=row["total_lines"],
+            truncated=row["truncated"],
+            model_id=row["model_id"],
+            prompt_version=row["prompt_version"],
+            error_code=row["error_code"],
+            generated_at=row["generated_at"],
+        )
+
+
+def latest_summary(conn: Connection, contract_id: uuid.UUID, today: date) -> SummaryView:
+    get_contract(conn, contract_id, today)
+    row = repo.latest_summary(conn, contract_id)
+    if row is None:
+        raise NotFound("no summary yet", code="summary.not_found")
+    return SummaryView.from_row(row)
+
+
+def request_summary(
+    uow: UnitOfWork, contract_id: uuid.UUID, clock: Clock = system_clock
+) -> uuid.UUID:
+    """Queue a summary of this contract version (202 + job)."""
+    contract = get_contract(uow.conn, contract_id, clock.now().date())
+    now = clock.now()
+    job_id = jobs.enqueue(
+        uow.conn,
+        SUMMARIZE_JOB_TYPE,
+        payload={"contractId": str(contract_id)},
+        idempotency_key=f"{SUMMARIZE_JOB_TYPE}:{contract_id}:{now.isoformat()}",
+        requested_by=uow.actor_id,
+        department_id=contract.department_id,
+        max_attempts=3,
+        clock=clock,
+    )
+    uow.audit(
+        "contract.summary_requested",
+        "contract",
+        contract_id,
+        department_id=contract.department_id,
+        after={"jobId": str(job_id)},
+    )
+    return job_id
+
+
+def check_summary(
+    sections: list[dict[str, Any]], document: ExtractedDocument
+) -> tuple[list[dict[str, Any]], list[bool]]:
+    """The faithfulness check: every line's quote must be found on the document. Lines keep
+    their text; the page is corrected to where the quote is, with its highlight box."""
+    locate = locator_for(document)
+    merged: dict[str, list[dict[str, Any]]] = {key: [] for key in SECTION_KEYS}
+    verified: list[bool] = []
+    for section in sections:
+        key = str(section.get("key"))
+        if key not in merged:
+            continue
+        for line in section.get("lines", []):
+            text_value = str(line.get("text") or "").strip()
+            if not text_value:
+                continue
+            quote = line.get("quote")
+            located = locate(quote, line.get("page")) if quote else None
+            verified.append(located is not None)
+            merged[key].append(
+                {
+                    "text": text_value,
+                    "page": located.page if located else line.get("page"),
+                    "quote": quote,
+                    "verified": located is not None,
+                    "bbox": located.bbox if located else None,
+                }
+            )
+    return (
+        [{"key": key, "label": _SECTION_LABELS[key], "lines": merged[key]} for key in SECTION_KEYS],
+        verified,
+    )
+
+
+def generate_summary(
+    db: Database,
+    settings: Settings,
+    model_client: ModelClient,
+    contract_id: uuid.UUID,
+    *,
+    actor: uuid.UUID | None = None,
+    job_id: uuid.UUID | None = None,
+    clock: Clock = system_clock,
+) -> uuid.UUID:
+    """Summarise one contract version with `summarize_contract.v1`. Without a model (recorded
+    mode and no recording, or no provider configured) the summary is built from the contract's
+    verified values and clauses instead and marked as an offline summary."""
+    today = clock.now().date()
+    with db.transaction(DbContext.system()) as conn:
+        contract = get_contract(conn, contract_id, today)
+        document = documents_service.get_document(conn, contract.document_id)
+        pages = documents_service.load_pages(conn, contract.document_id)
+        own_fields = [dict(r) for r in repo.fields_for(conn, [contract_id])]
+        own_clauses = [dict(r) for r in repo.clauses_for(conn, contract_id)]
+    inputs = summary_inputs(pages, title=document.filename, max_chars=settings.extraction_max_chars)
+    values: dict[str, Any] = {
+        "source": "model",
+        "model_id": None,
+        "prompt_version": None,
+        "input_hash": None,
+        "error_code": None,
+    }
+    try:
+        result = model_client.complete(
+            load_prompt(*SUMMARY_PROMPT),
+            inputs.variables,
+            inputs.documents,
+            user_id=actor,
+            job_id=job_id,
+        )
+        sections = list(result.data["sections"])
+        values |= {
+            "model_id": result.model_id,
+            "prompt_version": f"{result.prompt_name}.{result.prompt_version}",
+            "input_hash": result.input_hash,
+        }
+    except (RecordingNotFound, ProviderNotConfigured) as exc:
+        sections = offline_sections(own_fields, own_clauses)
+        values |= {"source": "offline", "error_code": exc.code}
+    checked, verified = check_summary(sections, ExtractedDocument(tuple(pages)))
+    score = faithfulness(verified)
+    now = clock.now()
+    with db.transaction(DbContext.system()) as conn:
+        summary_id = repo.insert_summary(
+            conn,
+            {
+                **values,
+                "contract_id": contract_id,
+                "document_id": contract.document_id,
+                "department_id": contract.department_id,
+                "status": summary_status(score),
+                "sections": checked,
+                "faithfulness": score,
+                "verified_lines": sum(verified),
+                "total_lines": len(verified),
+                "truncated": inputs.truncated,
+                "generated_by": actor,
+            },
+            now,
+        )
+        write_audit(
+            conn,
+            actor_user_id=actor,
+            action="contract.summary_generated",
+            entity_type="contract",
+            entity_id=contract_id,
+            department_id=contract.department_id,
+            after={
+                "summaryId": str(summary_id),
+                "source": values["source"],
+                "faithfulness": str(score) if score is not None else None,
+                "lines": len(verified),
+                "modelId": values["model_id"],
+                "promptVersion": values["prompt_version"],
+            },
+        )
+    return summary_id
+
+
 # --------------------------------------------------------------------------- other modules
 
 
@@ -929,6 +1371,9 @@ def contract_titles(conn: Connection, ids: list[uuid.UUID]) -> dict[uuid.UUID, d
 
 __all__ = [
     "FIELD_SPECS",
+    "LONG_PART_PROMPT",
+    "SUMMARIZE_JOB_TYPE",
+    "SUMMARY_PROMPT",
     "ContractField",
     "ContractFilters",
     "ContractSteps",
@@ -936,18 +1381,26 @@ __all__ = [
     "ContractTermsView",
     "HistoryEntry",
     "ReviewItem",
+    "SummaryView",
+    "apply_conflicts",
+    "check_summary",
     "clauses",
     "confirm_field",
     "contract_for_document",
     "contract_for_number",
     "contract_titles",
     "fields",
+    "generate_summary",
     "get_contract",
     "head_terms",
     "history",
+    "latest_summary",
     "list_contracts",
     "locator_for",
+    "long_document_plan",
+    "long_part_inputs",
     "refresh_family",
+    "request_summary",
     "review_queue",
     "review_total",
     "update_field",

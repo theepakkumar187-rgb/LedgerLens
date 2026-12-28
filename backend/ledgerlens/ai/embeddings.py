@@ -138,9 +138,10 @@ class LocalEmbedder:
 
 
 def build_embedder(settings: Settings) -> Embedder:
-    if settings.embeddings_provider == "hash":
+    provider = settings.effective_embeddings_provider
+    if provider == "hash":
         return HashEmbedder(settings.embeddings_dimensions)
-    if settings.embeddings_provider == "voyage":
+    if provider == "voyage":
         key = settings.voyage_api_key.get_secret_value() if settings.voyage_api_key else ""
         if not key.strip():
             raise ProviderNotConfigured("VOYAGE_API_KEY is required for EMBEDDINGS_PROVIDER=voyage")
@@ -196,9 +197,10 @@ class VoyageReranker:
 
 
 def build_reranker(settings: Settings) -> Reranker:
-    if settings.rerank_provider == "none":
+    provider = settings.effective_rerank_provider
+    if provider == "none":
         return PassthroughReranker()
-    if settings.rerank_provider == "voyage":
+    if provider == "voyage":
         key = settings.voyage_api_key.get_secret_value() if settings.voyage_api_key else ""
         if not key.strip():
             raise ProviderNotConfigured("VOYAGE_API_KEY is required for RERANK_PROVIDER=voyage")

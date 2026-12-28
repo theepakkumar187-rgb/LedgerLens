@@ -1,0 +1,24 @@
+{
+  "inputHash": "10ac1fc534cc2b67ce49f530f422181f8f7b1708be433145e220e7e34468ca80",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "OFFICE EQUIPMENT RENTAL AGREEMENT",
+    "language": "en",
+    "title": "Office Equipment Rental Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1545,
+    "outputTokens": 56
+  }
+}

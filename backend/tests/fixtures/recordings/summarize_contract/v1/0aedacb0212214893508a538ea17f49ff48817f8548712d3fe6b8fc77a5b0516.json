@@ -1,0 +1,76 @@
+{
+  "inputHash": "0aedacb0212214893508a538ea17f49ff48817f8548712d3fe6b8fc77a5b0516",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Brightwave Software Ltd (the \"Supplier\")",
+            "text": "Supplier: Brightwave Software Ltd."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 June 2026",
+            "text": "Starts on 2026-06-01."
+          },
+          {
+            "page": 1,
+            "quote": "The term of the Agreement is extended and now ends on 29 February 2028",
+            "text": "Ends on 2028-02-29."
+          },
+          {
+            "page": 1,
+            "quote": "The notice period for non-renewal is reduced to sixty (60) days",
+            "text": "Notice period in days: 60."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "the annual fee is EUR 57,330.00",
+            "text": "Annual value: EUR 57,330.00."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": []
+      },
+      {
+        "key": "risks",
+        "lines": []
+      },
+      {
+        "key": "notable_clauses",
+        "lines": []
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 807,
+    "outputTokens": 221
+  }
+}

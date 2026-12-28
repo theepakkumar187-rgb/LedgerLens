@@ -56,6 +56,8 @@ export default defineConfig({
             LOG_LEVEL: 'WARNING',
             API_RATE_LIMIT_PER_MIN: '5000',
             MODEL_PROVIDER: 'recorded',
+            EMBEDDINGS_PROVIDER: 'hash',
+            RERANK_PROVIDER: 'none',
             RECORD_MODE: '0',
             OBJECT_STORE_BACKEND: 'local',
             OBJECT_STORE_LOCAL_PATH: '.local/tmp/e2e-objects',

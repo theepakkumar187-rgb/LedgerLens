@@ -1,0 +1,21 @@
+{
+  "inputHash": "d6f0e39176e489d8e78be6da43ed603eefd45be33ded3184a27c8bb025c7e208",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The documents you can see do not answer this question.",
+    "answer_type": "not_found",
+    "citations": [],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 6101,
+    "outputTokens": 35
+  }
+}

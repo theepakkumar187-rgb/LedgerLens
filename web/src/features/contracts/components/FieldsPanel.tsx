@@ -23,7 +23,7 @@ import {
 import { useState } from 'react';
 
 import { ConfidenceBadge, StatusBadge } from '../../../components';
-import type { ContractField, FieldValue } from '../api';
+import type { ContractField, FieldValue, SourceBox } from '../api';
 import { formatFieldValue, reviewReasonLabel } from '../format';
 import { FieldEditor } from './FieldEditor';
 import { SourceQuote } from './SourceQuote';
@@ -70,6 +70,8 @@ export interface FieldsPanelProps {
   confirming: string | null;
   onReload: () => void;
   onOpenVersion: (contractId: string) => void;
+  /** Show any quote on the document (conflicting statements of a value). */
+  onShowQuote?: (page: number, bbox: SourceBox | null, label: string) => void;
 }
 
 function SourceBadge({ field }: { field: ContractField }) {
@@ -105,6 +107,68 @@ function SourceBadge({ field }: { field: ContractField }) {
         leftSection={<IconRobot size={12} aria-hidden />}
       />
     </Tooltip>
+  );
+}
+
+interface ConflictCandidate {
+  value: string;
+  currency?: string | null;
+  page?: number | null;
+  quote?: string | null;
+  partKind?: string;
+  verified?: boolean;
+  bbox?: SourceBox | null;
+}
+
+function conflictsOf(field: ContractField): ConflictCandidate[] {
+  const raw = field.confidenceFactors.conflicts;
+  return Array.isArray(raw) ? (raw as ConflictCandidate[]) : [];
+}
+
+/** Every statement of a value found in different parts of a long document (path C). */
+function ConflictList({ field, props }: { field: ContractField; props: FieldsPanelProps }) {
+  const conflicts = conflictsOf(field);
+  if (conflicts.length === 0) return null;
+  const resolution = field.confidenceFactors.conflictResolution;
+  return (
+    <Paper withBorder p="xs" mt={6} radius="sm" data-testid="field-conflicts">
+      <Text size="xs" fw={600} mb={4}>
+        {conflicts.length} statements in this document
+        {resolution === 'amendment_prevails'
+          ? '. The amendment prevails, so its value is shown.'
+          : '. The first statement is shown.'}
+      </Text>
+      <Stack gap={6}>
+        {conflicts.map((c, index) => (
+          <Group key={index} justify="space-between" wrap="nowrap" align="flex-start" gap="xs">
+            <Stack gap={2} style={{ minWidth: 0 }}>
+              <Group gap={6}>
+                <StatusBadge
+                  status={c.partKind ?? 'base'}
+                  tone={c.partKind === 'amendment' ? 'info' : 'neutral'}
+                  label={c.partKind === 'amendment' ? 'Amendment' : 'Agreement'}
+                  size="xs"
+                />
+                <Text size="xs" fw={600}>
+                  {c.currency ? `${c.currency} ${c.value}` : c.value}
+                </Text>
+              </Group>
+              {c.quote ? <SourceQuote quote={c.quote} page={c.page} /> : null}
+            </Stack>
+            {c.page && c.bbox && props.onShowQuote ? (
+              <Button
+                size="compact-xs"
+                variant="subtle"
+                aria-label={`Show statement ${index + 1} of ${field.label} on page ${c.page}`}
+                onClick={() => props.onShowQuote?.(c.page ?? 1, c.bbox ?? null, field.label)}
+              >
+                Page {c.page}
+              </Button>
+            ) : null}
+          </Group>
+        ))}
+      </Stack>
+    </Paper>
   );
 }
 
@@ -205,6 +269,8 @@ function FieldRow({ field, props }: { field: ContractField; props: FieldsPanelPr
           ))}
         </List>
       ) : null}
+
+      <ConflictList field={field} props={props} />
 
       {hasSource ? <SourceQuote quote={field.quote ?? ''} page={field.page} /> : null}
 

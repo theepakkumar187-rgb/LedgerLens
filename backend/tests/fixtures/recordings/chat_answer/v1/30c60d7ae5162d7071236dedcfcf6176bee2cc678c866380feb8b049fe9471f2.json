@@ -1,0 +1,27 @@
+{
+  "inputHash": "30c60d7ae5162d7071236dedcfcf6176bee2cc678c866380feb8b049fe9471f2",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: This Agreement is governed by the laws of the State of Delaware [S2]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 2,
+        "quote": "This Agreement is governed by the laws of the State of Delaware",
+        "source": "S2"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 4249,
+    "outputTokens": 69
+  }
+}

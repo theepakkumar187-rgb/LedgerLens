@@ -11,12 +11,14 @@ from ledgerlens.ai.extraction.blocks import (
     classify_inputs,
     extract_contract_inputs,
     extract_invoice_inputs,
+    summary_inputs,
 )
 from ledgerlens.ai.extraction.ocr import NullOcr
 from ledgerlens.ai.model_client import ModelClient
 from ledgerlens.ai.prompts import DocumentBlock, load_prompt
 from ledgerlens.core.config import REPO_ROOT, Settings
 from ledgerlens.devtools.sample_finance import sample_ranking
+from ledgerlens.modules.contracts import service as contracts
 from tests.conftest import sample_bytes
 
 ANSWER_KEY = REPO_ROOT / "samples" / "answer_key.json"
@@ -33,9 +35,23 @@ def case_inputs(
     sample = case.get("sample")
     if not sample:
         return case["variables"], [DocumentBlock(**d) for d in case.get("documents", [])]
-    pages = extract_pdf(sample_bytes(sample["file"]), ocr=NullOcr()).pages
+    pages = extract_pdf(sample_bytes(sample["file"]), ocr=NullOcr(), max_pages=500).pages
     if sample["inputs"] == "classify":
         inputs = classify_inputs(pages)
+    elif sample["inputs"] == "summarize":
+        inputs = summary_inputs(
+            pages, title=Path(sample["file"]).name, max_chars=settings.extraction_max_chars
+        )
+    elif sample["inputs"] == "extract_part":
+        plan = contracts.long_document_plan(pages, settings)
+        part = (
+            next(p for p in plan.parts if p.kind == "amendment")
+            if sample.get("part") == "amendment"
+            else plan.parts[0]
+        )
+        inputs = contracts.long_part_inputs(
+            plan, part, contract_type_hint=case["variables"].get("contract_type_hint")
+        )
     elif sample["inputs"] in ("extract_invoice", "match_allocation"):
         inputs = extract_invoice_inputs(pages, max_chars=settings.extraction_max_chars)
         if sample["inputs"] == "match_allocation":

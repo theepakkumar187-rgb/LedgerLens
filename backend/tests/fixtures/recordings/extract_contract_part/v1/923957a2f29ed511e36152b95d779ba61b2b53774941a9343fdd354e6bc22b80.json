@@ -1,0 +1,27 @@
+{
+  "inputHash": "923957a2f29ed511e36152b95d779ba61b2b53774941a9343fdd354e6bc22b80",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract_part",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [],
+    "fields": [
+      {
+        "currency": null,
+        "name": "end_date",
+        "page": 60,
+        "quote": "ending on 31 March 2028",
+        "value": "2028-03-31"
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 10819,
+    "outputTokens": 34
+  }
+}

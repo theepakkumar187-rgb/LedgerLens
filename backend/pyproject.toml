@@ -277,3 +277,49 @@ source_modules = [
   "ledgerlens.modules.documents",
 ]
 forbidden_modules = ["ledgerlens.modules.dashboard"]
+
+# Search and chat (FEAT-006). Search reads documents, contracts and invoices; chat composes
+# search with the read-only query tools (contracts, invoices, allocations). No business module
+# depends on search or chat, and search never depends on chat.
+[[tool.importlinter.contracts]]
+name = "No business module depends on search or chat"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.invoices",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.contracts",
+  "ledgerlens.modules.documents",
+  "ledgerlens.modules.dashboard",
+]
+forbidden_modules = ["ledgerlens.modules.search", "ledgerlens.modules.chat"]
+
+[[tool.importlinter.contracts]]
+name = "Search depends only on documents, contracts and invoices"
+type = "forbidden"
+# Direct imports only: invoices reads vendor names through the vendors service.
+allow_indirect_imports = true
+source_modules = ["ledgerlens.modules.search"]
+forbidden_modules = [
+  "ledgerlens.modules.chat",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.dashboard",
+]
+
+[[tool.importlinter.contracts]]
+name = "Chat does not depend on alerts, budget, vendors or the dashboard"
+type = "forbidden"
+# Direct imports only: the allocations tool reads budget totals through allocations.
+allow_indirect_imports = true
+source_modules = ["ledgerlens.modules.chat"]
+forbidden_modules = [
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.dashboard",
+]

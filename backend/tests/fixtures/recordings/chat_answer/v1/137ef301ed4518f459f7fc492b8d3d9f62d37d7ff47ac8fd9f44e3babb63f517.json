@@ -1,0 +1,27 @@
+{
+  "inputHash": "137ef301ed4518f459f7fc492b8d3d9f62d37d7ff47ac8fd9f44e3babb63f517",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The Contractor shall replace failed parts by the next business day. [S3]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The Contractor shall replace failed parts by the next business day.",
+        "source": "S3"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 3706,
+    "outputTokens": 71
+  }
+}

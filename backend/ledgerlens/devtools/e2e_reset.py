@@ -4,12 +4,14 @@
 
 Rows are archived or reversed, never deleted (standards section 4), so every e2e run can upload
 the same sample files again:
-  - documents, contracts, invoices and allocations are archived;
+  - documents, contracts, invoices, allocations, summaries, search chunks and chat
+    conversations are archived;
   - every ledger posting that is still open gets a reversal row (the ledger is append-only);
   - learned allocation rules are switched off, so the same invoice goes to the exceptions again.
 Then the sample vendor master, a fresh FY2027 budget version and the default notification
-rules are loaded, and three IT invoices are uploaded for the worker (a clean one that posts
-automatically, one without a project code and one with an unconfirmed vendor alias).
+rules are loaded, and the worker gets two contracts for search and chat (Atlas maintenance in IT,
+the office lease in Operations) and three IT invoices (a clean one that posts automatically, one
+without a project code and one with an unconfirmed vendor alias).
 
 Refuses to run unless APP_ENV is local or test and the database name ends in `_test`, so the
 development and production databases are never touched.
@@ -28,6 +30,10 @@ from ledgerlens.core.storage import build_object_store
 from ledgerlens.devtools.finance_seed import seed_budget, seed_rules, seed_vendors
 from ledgerlens.modules.documents import service as documents
 
+E2E_CONTRACTS = (
+    ("contracts/C08-atlas-hardware-maintenance.pdf", "IT"),
+    ("contracts/C09-harbourside-office-lease.pdf", "OPS"),
+)
 E2E_INVOICES = (
     "invoices/I01-brightwave-clean.pdf",
     "invoices/I13-atlas-alias-vendor.pdf",
@@ -65,7 +71,16 @@ def main() -> int:
                     " updated_at = now(), row_version = row_version + 1 WHERE status = 'open'"
                 )
             )
-            for table in ("allocations", "invoices", "contracts", "documents"):
+            for table in (
+                "allocations",
+                "invoices",
+                "contract_summaries",
+                "contracts",
+                "document_chunks",
+                "search_documents",
+                "chat_conversations",
+                "documents",
+            ):
                 conn.execute(
                     text(
                         f"UPDATE {table} SET archived_at = now(), updated_at = now(),"  # noqa: S608
@@ -87,12 +102,13 @@ def main() -> int:
         versions = seed_budget(db, settings, force=True)
         seed_rules(db, settings)
         store = build_object_store(settings)
-        for relative in E2E_INVOICES:
+        uploads = [*E2E_CONTRACTS, *((relative, "IT") for relative in E2E_INVOICES)]
+        for relative, department_code in uploads:
             data = (REPO_ROOT / "samples" / "out" / relative).read_bytes()
             with db.transaction(DbContext.system()) as conn:
-                department_id = documents.department_id_for_code(conn, "IT")
+                department_id = documents.department_id_for_code(conn, department_code)
                 if department_id is None:
-                    raise SystemExit("department IT is missing")
+                    raise SystemExit(f"department {department_code} is missing")
                 documents.upload_document(
                     conn,
                     store=store,
@@ -107,7 +123,7 @@ def main() -> int:
         db.dispose()
     print(  # noqa: T201
         f"reset e2e data in {url.database}: budget {', '.join(versions)},"
-        f" {len(E2E_INVOICES)} invoices queued"
+        f" {len(E2E_CONTRACTS)} contracts and {len(E2E_INVOICES)} invoices queued"
     )
     return 0
 

@@ -28,6 +28,7 @@ export const contractKeys = {
   clauses: (id: string) => [...base.detail(id), 'clauses'] as const,
   versions: (id: string) => [...base.detail(id), 'versions'] as const,
   history: (id: string) => [...base.detail(id), 'history'] as const,
+  summary: (id: string) => [...base.detail(id), 'summary'] as const,
 };
 export const reviewKeys = createQueryKeys('review');
 export const documentKeys = createQueryKeys('documents');
@@ -113,6 +114,30 @@ export function useReviewQueue(params: ReviewQueueParams) {
       unwrap(api.GET('/api/v1/review-queue', { params: { query: params }, signal })),
     placeholderData: keepPreviousData,
   });
+}
+
+export type ContractSummaryView = components['schemas']['SummaryOut'];
+
+export function useSummary(id: string) {
+  return useQuery({
+    queryKey: contractKeys.summary(id),
+    queryFn: ({ signal }) =>
+      unwrap(
+        api.GET('/api/v1/contracts/{contract_id}/summary', {
+          params: { path: { contract_id: id } },
+          signal,
+        }),
+      ),
+  });
+}
+
+/** Queue a new summary; resolves with the job id (follow it with watchJob). */
+export function requestSummary(id: string) {
+  return unwrap(
+    api.POST('/api/v1/contracts/{contract_id}/summaries', {
+      params: { path: { contract_id: id } },
+    }),
+  );
 }
 
 /** The document PDF as bytes for the viewer (the generated client adds auth; access is logged). */

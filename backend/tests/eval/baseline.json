@@ -1,5 +1,5 @@
 {
-  "description": "Minimum scores for make eval (see test_extraction_eval.py and test_allocation_eval.py). Raise them when a prompt or model change improves the scores; never lower them without review.",
+  "description": "Minimum scores for make eval (see test_extraction_eval.py, test_allocation_eval.py, test_chat_eval.py and test_long_document_eval.py). Raise them when a prompt or model change improves the scores; never lower them without review.",
   "fieldAccuracy": 0.96,
   "maxShareWithoutValidQuote": 0.0,
   "maxReviewQueueRate": 0.03,
@@ -8,5 +8,8 @@
   "allocationTop1Accuracy": 1.0,
   "allocationAutoPostPrecision": 1.0,
   "allocationMinAutoPostRate": 0.5,
-  "allocationExceptionFirstCandidateAccuracy": 1.0
+  "allocationExceptionFirstCandidateAccuracy": 1.0,
+  "chatCaseAccuracy": 1.0,
+  "chatRouteAccuracy": 1.0,
+  "chatCitationPageAccuracy": 1.0
 }

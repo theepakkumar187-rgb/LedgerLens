@@ -1,0 +1,25 @@
+{
+  "inputHash": "8c120d3a98023590588dd36789981954dcd49425d7c2e2458b9fd172b6fd3dbc",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "Tell me about the Quantix software licence agreement.",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 454,
+    "outputTokens": 56
+  }
+}

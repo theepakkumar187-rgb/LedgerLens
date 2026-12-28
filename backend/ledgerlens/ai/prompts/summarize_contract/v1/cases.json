@@ -1,0 +1,9 @@
+[
+  {
+    "name": "saas_subscription_summary",
+    "sample": { "file": "contracts/C01-brightwave-crm-subscription.pdf", "inputs": "summarize" },
+    "variables": {},
+    "expect": {},
+    "expectSections": ["parties", "term_and_renewal", "money", "obligations", "risks", "notable_clauses"]
+  }
+]

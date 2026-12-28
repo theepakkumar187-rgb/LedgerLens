@@ -1,0 +1,7 @@
+{
+  "description": "Summarise one contract document for a finance team: parties, term and renewal, money, obligations, risks and notable clauses, every line with its page and an exact quote.",
+  "tier": "strong",
+  "maxTokens": 3072,
+  "toolName": "submit_contract_summary",
+  "toolDescription": "Submit the six summary sections; every line states one fact with the page and a verbatim quote that supports it."
+}

@@ -1,0 +1,24 @@
+{
+  "inputHash": "d9af6699053383d66bc4eee88a91bc84f9c5580273fc4a320629bc08e87cd0cc",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "FACILITIES CLEANING SERVICES AGREEMENT",
+    "language": "en",
+    "title": "Facilities Cleaning Services Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1492,
+    "outputTokens": 59
+  }
+}

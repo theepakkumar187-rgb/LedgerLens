@@ -1,0 +1,87 @@
+{
+  "inputHash": "13fc53cb0fbc5f1fdc821cca9193823501cae2ed31a181fec5384dc1db5cdd72",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Northline Freight Ltd (the \"Provider\")",
+            "text": "Supplier: Northline Freight Ltd."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 April 2025",
+            "text": "Starts on 2025-04-01."
+          },
+          {
+            "page": null,
+            "quote": "ending on 31 March 2028",
+            "text": "Ends on 2028-03-31."
+          },
+          {
+            "page": 1,
+            "quote": "This Agreement does not renew automatically",
+            "text": "Renews automatically: false."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": null,
+            "quote": "\"Annual Service Charge\" means GBP 310,000.00 per contract year",
+            "text": "Annual value: GBP 310,000.00."
+          },
+          {
+            "page": 1,
+            "quote": "Invoices are payable within sixty (60) days of the invoice date",
+            "text": "Invoices are payable within days: 60."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": []
+      },
+      {
+        "key": "risks",
+        "lines": []
+      },
+      {
+        "key": "notable_clauses",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "This Agreement is governed by the laws of Scotland",
+            "text": "Governing law: Scotland."
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 38442,
+    "outputTokens": 276
+  }
+}

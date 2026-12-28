@@ -1,0 +1,34 @@
+{
+  "inputHash": "931c1a1011420a1f040c3dc63122db18be842672a12e965227c2a48b549a6f01",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract_part",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [],
+    "fields": [
+      {
+        "currency": "GBP",
+        "name": "annual_value",
+        "page": 204,
+        "quote": "The annual fee is GBP 1,250,000.00",
+        "value": "1250000.00"
+      },
+      {
+        "currency": null,
+        "name": "governing_law",
+        "page": 203,
+        "quote": "This Agreement is governed by the laws of England and Wales",
+        "value": "England and Wales"
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 7417,
+    "outputTokens": 78
+  }
+}

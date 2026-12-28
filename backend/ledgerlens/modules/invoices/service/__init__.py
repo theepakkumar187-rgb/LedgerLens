@@ -227,6 +227,37 @@ def status_counts(conn: Connection) -> dict[str, int]:
     return repo.counts_by_status(conn)
 
 
+@dataclass(frozen=True)
+class VendorSpend:
+    vendor_id: uuid.UUID | None
+    vendor_name: str
+    currency: str
+    amount: Decimal
+    invoices: int
+
+
+def spend_by_vendor(
+    conn: Connection,
+    *,
+    fiscal_year: str | None = None,
+    vendor: str | None = None,
+    limit: int = 20,
+) -> list[VendorSpend]:
+    """Invoiced spend per vendor in the caller's departments (net of VAT and credit notes)."""
+    rows = repo.spend_by_vendor(conn, fiscal_year=fiscal_year, vendor_like=vendor, limit=limit)
+    names = vendors_service.vendor_names(conn, [r["vendor_id"] for r in rows if r["vendor_id"]])
+    return [
+        VendorSpend(
+            vendor_id=r["vendor_id"],
+            vendor_name=names.get(r["vendor_id"]) or r["vendor_name"] or "Unknown vendor",
+            currency=str(r["currency"]).strip(),
+            amount=Decimal(r["amount"]),
+            invoices=int(r["invoices"]),
+        )
+        for r in rows
+    ]
+
+
 # --------------------------------------------------------------------------- pipeline steps
 
 
@@ -474,11 +505,13 @@ __all__ = [
     "InvoiceFilters",
     "InvoiceLine",
     "InvoiceSteps",
+    "VendorSpend",
     "find_invoice",
     "get_invoice",
     "invoice_for_document",
     "invoice_lines",
     "invoices_by_id",
     "list_invoices",
+    "spend_by_vendor",
     "status_counts",
 ]

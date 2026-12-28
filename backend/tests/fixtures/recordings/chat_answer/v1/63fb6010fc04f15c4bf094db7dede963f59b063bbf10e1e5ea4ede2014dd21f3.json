@@ -1,0 +1,27 @@
+{
+  "inputHash": "63fb6010fc04f15c4bf094db7dede963f59b063bbf10e1e5ea4ede2014dd21f3",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The annual fee is GBP 7,800.00 [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The annual fee is GBP 7,800.00",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 6275,
+    "outputTokens": 52
+  }
+}

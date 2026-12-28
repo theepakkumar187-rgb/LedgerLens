@@ -1550,6 +1550,166 @@
         "title": "CheckOut",
         "type": "object"
       },
+      "CitationBoxOut": {
+        "additionalProperties": false,
+        "properties": {
+          "bottom": {
+            "title": "Bottom",
+            "type": "number"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/BoxOut"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "pageHeight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pageheight"
+          },
+          "pageWidth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagewidth"
+          },
+          "top": {
+            "title": "Top",
+            "type": "number"
+          },
+          "x0": {
+            "title": "X0",
+            "type": "number"
+          },
+          "x1": {
+            "title": "X1",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x0",
+          "top",
+          "x1",
+          "bottom"
+        ],
+        "title": "CitationBoxOut",
+        "type": "object"
+      },
+      "CitationOut": {
+        "additionalProperties": false,
+        "properties": {
+          "bbox": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CitationBoxOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contractId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contractid"
+          },
+          "documentId": {
+            "format": "uuid",
+            "title": "Documentid",
+            "type": "string"
+          },
+          "documentType": {
+            "title": "Documenttype",
+            "type": "string"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "invoiceId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invoiceid"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "ref": {
+            "description": "The source marker used in the answer text, for example S1",
+            "title": "Ref",
+            "type": "string"
+          },
+          "sectionTitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sectiontitle"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "ref",
+          "documentId",
+          "contractId",
+          "invoiceId",
+          "documentType",
+          "title",
+          "filename",
+          "sectionTitle",
+          "page",
+          "quote",
+          "bbox"
+        ],
+        "title": "CitationOut",
+        "type": "object"
+      },
       "ClassificationOut": {
         "additionalProperties": false,
         "properties": {
@@ -2292,6 +2452,257 @@
         "title": "ContractOut",
         "type": "object"
       },
+      "ConversationCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "ConversationCreate",
+        "type": "object"
+      },
+      "ConversationDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "etag": {
+            "title": "Etag",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lastMessageAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastmessageat"
+          },
+          "messageCount": {
+            "title": "Messagecount",
+            "type": "integer"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/MessageOut"
+            },
+            "title": "Messages",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "messageCount",
+          "lastMessageAt",
+          "createdAt",
+          "updatedAt",
+          "etag",
+          "messages"
+        ],
+        "title": "ConversationDetail",
+        "type": "object"
+      },
+      "ConversationList": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "ConversationList",
+        "type": "object"
+      },
+      "ConversationOut": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "etag": {
+            "title": "Etag",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lastMessageAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastmessageat"
+          },
+          "messageCount": {
+            "title": "Messagecount",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "messageCount",
+          "lastMessageAt",
+          "createdAt",
+          "updatedAt",
+          "etag"
+        ],
+        "title": "ConversationOut",
+        "type": "object"
+      },
+      "ConversationUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "ConversationUpdate",
+        "type": "object"
+      },
+      "CostApprovalAccepted": {
+        "additionalProperties": false,
+        "properties": {
+          "document": {
+            "$ref": "#/components/schemas/DocumentOut"
+          },
+          "jobId": {
+            "format": "uuid",
+            "title": "Jobid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document",
+          "jobId"
+        ],
+        "title": "CostApprovalAccepted",
+        "type": "object"
+      },
+      "CostEstimateOut": {
+        "additionalProperties": false,
+        "properties": {
+          "approvalPageLimit": {
+            "title": "Approvalpagelimit",
+            "type": "integer"
+          },
+          "characters": {
+            "title": "Characters",
+            "type": "integer"
+          },
+          "costUsd": {
+            "description": "Estimated model cost in USD (decimal string)",
+            "title": "Costusd",
+            "type": "string"
+          },
+          "inputTokens": {
+            "title": "Inputtokens",
+            "type": "integer"
+          },
+          "modelId": {
+            "title": "Modelid",
+            "type": "string"
+          },
+          "outputTokens": {
+            "title": "Outputtokens",
+            "type": "integer"
+          },
+          "pages": {
+            "title": "Pages",
+            "type": "integer"
+          },
+          "parts": {
+            "title": "Parts",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pages",
+          "characters",
+          "parts",
+          "modelId",
+          "inputTokens",
+          "outputTokens",
+          "costUsd",
+          "approvalPageLimit"
+        ],
+        "title": "CostEstimateOut",
+        "type": "object"
+      },
       "DashboardOut": {
         "additionalProperties": false,
         "properties": {
@@ -2394,6 +2805,31 @@
           "status"
         ],
         "title": "DeliveryOut",
+        "type": "object"
+      },
+      "DepartmentFacet": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "count"
+        ],
+        "title": "DepartmentFacet",
         "type": "object"
       },
       "DepartmentOut": {
@@ -2538,6 +2974,14 @@
       "DocumentDetail": {
         "additionalProperties": false,
         "properties": {
+          "children": {
+            "description": "Agreements split out of this bundle",
+            "items": {
+              "$ref": "#/components/schemas/DocumentOut"
+            },
+            "title": "Children",
+            "type": "array"
+          },
           "classification": {
             "anyOf": [
               {
@@ -2559,6 +3003,28 @@
               }
             ],
             "title": "Contractid"
+          },
+          "costApprovedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costapprovedat"
+          },
+          "costEstimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CostEstimateOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "createdAt": {
             "format": "date-time",
@@ -2687,6 +3153,29 @@
               }
             ],
             "title": "Pagecount"
+          },
+          "parentDocumentId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parentdocumentid"
+          },
+          "parentFirstPage": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parentfirstpage"
           },
           "pipeline": {
             "anyOf": [
@@ -2854,6 +3343,28 @@
             ],
             "title": "Contractid"
           },
+          "costApprovedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costapprovedat"
+          },
+          "costEstimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CostEstimateOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "createdAt": {
             "format": "date-time",
             "title": "Createdat",
@@ -2981,6 +3492,29 @@
               }
             ],
             "title": "Pagecount"
+          },
+          "parentDocumentId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parentdocumentid"
+          },
+          "parentFirstPage": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parentfirstpage"
           },
           "processedAt": {
             "anyOf": [
@@ -3394,6 +3928,62 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "HighlightBox": {
+        "additionalProperties": false,
+        "properties": {
+          "bottom": {
+            "title": "Bottom",
+            "type": "number"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "pageHeight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pageheight"
+          },
+          "pageWidth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagewidth"
+          },
+          "top": {
+            "title": "Top",
+            "type": "number"
+          },
+          "x0": {
+            "title": "X0",
+            "type": "number"
+          },
+          "x1": {
+            "title": "X1",
+            "type": "number"
+          }
+        },
+        "required": [
+          "page",
+          "x0",
+          "top",
+          "x1",
+          "bottom"
+        ],
+        "title": "HighlightBox",
+        "type": "object"
+      },
       "HistoryEntryOut": {
         "additionalProperties": false,
         "properties": {
@@ -3516,6 +4106,43 @@
           }
         },
         "title": "ImportOptionsIn",
+        "type": "object"
+      },
+      "IndexStatusOut": {
+        "additionalProperties": false,
+        "properties": {
+          "chunkerVersion": {
+            "title": "Chunkerversion",
+            "type": "integer"
+          },
+          "chunksByModel": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Chunksbymodel",
+            "type": "object"
+          },
+          "currentModel": {
+            "title": "Currentmodel",
+            "type": "string"
+          },
+          "documents": {
+            "title": "Documents",
+            "type": "integer"
+          },
+          "staleChunks": {
+            "title": "Stalechunks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "documents",
+          "chunksByModel",
+          "currentModel",
+          "staleChunks",
+          "chunkerVersion"
+        ],
+        "title": "IndexStatusOut",
         "type": "object"
       },
       "InheritedOut": {
@@ -3777,7 +4404,7 @@
           },
           "sources": {
             "additionalProperties": {
-              "$ref": "#/components/schemas/SourceOut"
+              "$ref": "#/components/schemas/ledgerlens__modules__invoices__api__SourceOut"
             },
             "title": "Sources",
             "type": "object"
@@ -4865,6 +5492,184 @@
         "title": "MergeRequest",
         "type": "object"
       },
+      "MessageCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "title": "MessageCreate",
+        "type": "object"
+      },
+      "MessageOut": {
+        "additionalProperties": false,
+        "properties": {
+          "answerType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "answered, not_found, clarify, tool, not_allowed, unverified or error",
+            "title": "Answertype"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationOut"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "conversationId": {
+            "format": "uuid",
+            "title": "Conversationid",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errorcode"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "latencyMs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latencyms"
+          },
+          "modelId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelid"
+          },
+          "offline": {
+            "description": "Answered without a model (extractive offline answer)",
+            "title": "Offline",
+            "type": "boolean"
+          },
+          "promptVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promptversion"
+          },
+          "role": {
+            "description": "user or assistant",
+            "title": "Role",
+            "type": "string"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/ledgerlens__modules__chat__api__SourceOut"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "standaloneQuestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Standalonequestion"
+          },
+          "status": {
+            "description": "complete or failed",
+            "title": "Status",
+            "type": "string"
+          },
+          "tool": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ToolResultOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "conversationId",
+          "role",
+          "content",
+          "status",
+          "answerType",
+          "route",
+          "standaloneQuestion",
+          "tool",
+          "citations",
+          "sources",
+          "offline",
+          "modelId",
+          "promptVersion",
+          "errorCode",
+          "latencyMs",
+          "createdAt"
+        ],
+        "title": "MessageOut",
+        "type": "object"
+      },
       "MoneyModel": {
         "additionalProperties": false,
         "properties": {
@@ -5780,6 +6585,40 @@
         "title": "ReassignIn",
         "type": "object"
       },
+      "RebuildAccepted": {
+        "additionalProperties": false,
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "title": "Jobid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "title": "RebuildAccepted",
+        "type": "object"
+      },
+      "RebuildRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "description": "reembed: new vectors for chunks of another embedding model; rebuild: chunk and embed every processed document again",
+            "enum": [
+              "reembed",
+              "rebuild"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "RebuildRequest",
+        "type": "object"
+      },
       "RenewalWindow": {
         "additionalProperties": false,
         "properties": {
@@ -6319,6 +7158,261 @@
         "title": "RunIn",
         "type": "object"
       },
+      "SearchFacets": {
+        "additionalProperties": false,
+        "properties": {
+          "departments": {
+            "items": {
+              "$ref": "#/components/schemas/DepartmentFacet"
+            },
+            "title": "Departments",
+            "type": "array"
+          },
+          "documentTypes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Documenttypes",
+            "type": "object"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "totalCapped": {
+            "default": false,
+            "title": "Totalcapped",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "total",
+          "documentTypes",
+          "departments"
+        ],
+        "title": "SearchFacets",
+        "type": "object"
+      },
+      "SearchHitOut": {
+        "additionalProperties": false,
+        "properties": {
+          "chunkId": {
+            "format": "uuid",
+            "title": "Chunkid",
+            "type": "string"
+          },
+          "contractId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contractid"
+          },
+          "contractType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contracttype"
+          },
+          "departmentId": {
+            "format": "uuid",
+            "title": "Departmentid",
+            "type": "string"
+          },
+          "departmentName": {
+            "title": "Departmentname",
+            "type": "string"
+          },
+          "documentDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documentdate"
+          },
+          "documentId": {
+            "format": "uuid",
+            "title": "Documentid",
+            "type": "string"
+          },
+          "documentType": {
+            "title": "Documenttype",
+            "type": "string"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "highlight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HighlightBox"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "invoiceId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invoiceid"
+          },
+          "kind": {
+            "description": "text or table",
+            "title": "Kind",
+            "type": "string"
+          },
+          "page": {
+            "description": "The page to open (where the first match is)",
+            "title": "Page",
+            "type": "integer"
+          },
+          "pageEnd": {
+            "title": "Pageend",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "sectionKind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sectionkind"
+          },
+          "sectionTitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sectiontitle"
+          },
+          "snippet": {
+            "items": {
+              "$ref": "#/components/schemas/SnippetSegment"
+            },
+            "title": "Snippet",
+            "type": "array"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "vendorName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vendorname"
+          }
+        },
+        "required": [
+          "chunkId",
+          "documentId",
+          "departmentId",
+          "departmentName",
+          "documentType",
+          "title",
+          "filename",
+          "vendorName",
+          "contractType",
+          "documentDate",
+          "contractId",
+          "invoiceId",
+          "kind",
+          "sectionTitle",
+          "sectionKind",
+          "page",
+          "pageEnd",
+          "snippet",
+          "highlight",
+          "score"
+        ],
+        "title": "SearchHitOut",
+        "type": "object"
+      },
+      "SearchResultsOut": {
+        "additionalProperties": false,
+        "properties": {
+          "facets": {
+            "$ref": "#/components/schemas/SearchFacets"
+          },
+          "filtersApplied": {
+            "title": "Filtersapplied",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SearchHitOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor",
+          "facets",
+          "filtersApplied"
+        ],
+        "title": "SearchResultsOut",
+        "type": "object"
+      },
       "SectionOut": {
         "additionalProperties": false,
         "properties": {
@@ -6426,6 +7520,25 @@
         "title": "SheetOut",
         "type": "object"
       },
+      "SnippetSegment": {
+        "additionalProperties": false,
+        "properties": {
+          "match": {
+            "title": "Match",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "match"
+        ],
+        "title": "SnippetSegment",
+        "type": "object"
+      },
       "SourceBoxOut": {
         "additionalProperties": false,
         "properties": {
@@ -6484,47 +7597,6 @@
         "title": "SourceBoxOut",
         "type": "object"
       },
-      "SourceOut": {
-        "additionalProperties": false,
-        "properties": {
-          "bbox": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/QuoteBoxOut"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "page": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Page"
-          },
-          "quote": {
-            "title": "Quote",
-            "type": "string"
-          },
-          "verified": {
-            "title": "Verified",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "verified",
-          "quote",
-          "page"
-        ],
-        "title": "SourceOut",
-        "type": "object"
-      },
       "SplitIn": {
         "additionalProperties": false,
         "properties": {
@@ -6575,6 +7647,201 @@
           "amount"
         ],
         "title": "SplitPartIn",
+        "type": "object"
+      },
+      "SummaryLineOut": {
+        "additionalProperties": false,
+        "properties": {
+          "bbox": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceBoxOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "verified": {
+            "description": "The quote was found on the page (faithfulness check)",
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text",
+          "page",
+          "quote",
+          "verified",
+          "bbox"
+        ],
+        "title": "SummaryLineOut",
+        "type": "object"
+      },
+      "SummaryOut": {
+        "additionalProperties": false,
+        "properties": {
+          "contractId": {
+            "format": "uuid",
+            "title": "Contractid",
+            "type": "string"
+          },
+          "faithfulness": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Faithfulness"
+          },
+          "generatedAt": {
+            "format": "date-time",
+            "title": "Generatedat",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "modelId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelid"
+          },
+          "promptVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promptversion"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SummarySectionOut"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "source": {
+            "description": "model, or offline (built from verified values)",
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "description": "ready, or needs_review when too few quotes were verified",
+            "title": "Status",
+            "type": "string"
+          },
+          "totalLines": {
+            "title": "Totallines",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "verifiedLines": {
+            "title": "Verifiedlines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "contractId",
+          "status",
+          "source",
+          "sections",
+          "faithfulness",
+          "verifiedLines",
+          "totalLines",
+          "truncated",
+          "modelId",
+          "promptVersion",
+          "generatedAt"
+        ],
+        "title": "SummaryOut",
+        "type": "object"
+      },
+      "SummaryRequested": {
+        "additionalProperties": false,
+        "properties": {
+          "jobId": {
+            "format": "uuid",
+            "title": "Jobid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "title": "SummaryRequested",
+        "type": "object"
+      },
+      "SummarySectionOut": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/SummaryLineOut"
+            },
+            "title": "Lines",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "lines"
+        ],
+        "title": "SummarySectionOut",
         "type": "object"
       },
       "TemplateList": {
@@ -6639,6 +7906,48 @@
           "updatedAt"
         ],
         "title": "TemplateOut",
+        "type": "object"
+      },
+      "ToolResultOut": {
+        "additionalProperties": false,
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "title": "Args",
+            "type": "object"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "label",
+          "args",
+          "columns",
+          "rows"
+        ],
+        "title": "ToolResultOut",
         "type": "object"
       },
       "UpcomingEvent": {
@@ -7209,6 +8518,143 @@
           "vendorProposals"
         ],
         "title": "WorkCounts",
+        "type": "object"
+      },
+      "ledgerlens__modules__chat__api__SourceOut": {
+        "additionalProperties": false,
+        "properties": {
+          "chunkId": {
+            "format": "uuid",
+            "title": "Chunkid",
+            "type": "string"
+          },
+          "contractId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contractid"
+          },
+          "documentId": {
+            "format": "uuid",
+            "title": "Documentid",
+            "type": "string"
+          },
+          "documentType": {
+            "title": "Documenttype",
+            "type": "string"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "invoiceId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invoiceid"
+          },
+          "pageEnd": {
+            "title": "Pageend",
+            "type": "integer"
+          },
+          "pageStart": {
+            "title": "Pagestart",
+            "type": "integer"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "sectionTitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sectiontitle"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "ref",
+          "chunkId",
+          "documentId",
+          "contractId",
+          "invoiceId",
+          "documentType",
+          "title",
+          "filename",
+          "sectionTitle",
+          "pageStart",
+          "pageEnd"
+        ],
+        "title": "SourceOut",
+        "type": "object"
+      },
+      "ledgerlens__modules__invoices__api__SourceOut": {
+        "additionalProperties": false,
+        "properties": {
+          "bbox": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuoteBoxOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "verified",
+          "quote",
+          "page"
+        ],
+        "title": "SourceOut",
         "type": "object"
       }
     }
@@ -9077,6 +10523,311 @@
         ]
       }
     },
+    "/api/v1/chat/conversations": {
+      "get": {
+        "operationId": "list_conversations_api_v1_chat_conversations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Your conversations, most recent first",
+        "tags": [
+          "chat"
+        ]
+      },
+      "post": {
+        "operationId": "create_conversation_api_v1_chat_conversations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start a conversation",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/api/v1/chat/conversations/{conversation_id}": {
+      "delete": {
+        "operationId": "archive_conversation_api_v1_chat_conversations__conversation_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Archive a conversation (it no longer appears in your list)",
+        "tags": [
+          "chat"
+        ]
+      },
+      "get": {
+        "operationId": "get_conversation_api_v1_chat_conversations__conversation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "A conversation with its messages",
+        "tags": [
+          "chat"
+        ]
+      },
+      "patch": {
+        "operationId": "rename_conversation_api_v1_chat_conversations__conversation_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversationUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "412": {
+            "description": "Changed elsewhere"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "428": {
+            "description": "If-Match missing"
+          }
+        },
+        "summary": "Rename a conversation (If-Match required)",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/api/v1/chat/conversations/{conversation_id}/messages": {
+      "post": {
+        "operationId": "post_message_api_v1_chat_conversations__conversation_id__messages_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {}
+            },
+            "description": "SSE stream: message, status, delta, done (or error) events"
+          },
+          "404": {
+            "description": "Conversation not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Per-user chat rate limit or daily AI spend cap (Retry-After)"
+          }
+        },
+        "summary": "Ask a question; the answer streams as Server-Sent Events",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
     "/api/v1/contracts": {
       "get": {
         "operationId": "list_contracts_api_v1_contracts_get",
@@ -9637,6 +11388,95 @@
         ]
       }
     },
+    "/api/v1/contracts/{contract_id}/summaries": {
+      "post": {
+        "operationId": "request_summary_api_v1_contracts__contract_id__summaries_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contract_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Contract Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryRequested"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate a new summary (runs in a job)",
+        "tags": [
+          "contracts"
+        ]
+      }
+    },
+    "/api/v1/contracts/{contract_id}/summary": {
+      "get": {
+        "operationId": "get_summary_api_v1_contracts__contract_id__summary_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contract_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Contract Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No summary yet"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "The latest page-cited summary of the contract",
+        "tags": [
+          "contracts"
+        ]
+      }
+    },
     "/api/v1/contracts/{contract_id}/versions": {
       "get": {
         "operationId": "list_versions_api_v1_contracts__contract_id__versions_get",
@@ -9885,6 +11725,52 @@
           }
         },
         "summary": "Get a document with its processing status",
+        "tags": [
+          "documents"
+        ]
+      }
+    },
+    "/api/v1/documents/{document_id}/cost-approvals": {
+      "post": {
+        "operationId": "approve_cost_api_v1_documents__document_id__cost_approvals_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "document_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Document Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CostApprovalAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "The document is not waiting for an approval"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve the estimated model cost of a very long document (processing resumes)",
         "tags": [
           "documents"
         ]
@@ -10662,6 +12548,348 @@
         "summary": "Extracted values waiting for review, lowest confidence first",
         "tags": [
           "contracts"
+        ]
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "operationId": "search_documents_api_v1_search_get",
+        "parameters": [
+          {
+            "description": "Words, \"quoted phrases\", OR and -excluded words",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "description": "Words, \"quoted phrases\", OR and -excluded words",
+              "maxLength": 300,
+              "minLength": 2,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "mode",
+            "required": false,
+            "schema": {
+              "default": "keyword",
+              "enum": [
+                "keyword",
+                "hybrid"
+              ],
+              "title": "Mode",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "departmentId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Departmentid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "documentType",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "contract",
+                    "invoice",
+                    "purchase_order",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Documenttype"
+            }
+          },
+          {
+            "in": "query",
+            "name": "contractType",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "saas",
+                    "services",
+                    "licence",
+                    "maintenance",
+                    "lease",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Contracttype"
+            }
+          },
+          {
+            "in": "query",
+            "name": "vendor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Vendor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dateFrom",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Datefrom"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dateTo",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dateto"
+            }
+          },
+          {
+            "in": "query",
+            "name": "uploadedFrom",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Uploadedfrom"
+            }
+          },
+          {
+            "in": "query",
+            "name": "uploadedTo",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Uploadedto"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sectionKind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "cover",
+                    "body",
+                    "definitions",
+                    "schedule",
+                    "amendment",
+                    "signature"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sectionkind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "chunkKind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "text",
+                    "table"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Chunkkind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResultsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search the text of every document you can see (up to 10 filters)",
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/api/v1/search-index": {
+      "get": {
+        "operationId": "get_index_status_api_v1_search_index_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndexStatusOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Search index status (documents, chunks per embedding model)",
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/api/v1/search-index/rebuilds": {
+      "post": {
+        "operationId": "rebuild_index_api_v1_search_index_rebuilds_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RebuildAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Re-embed or rebuild the search index (runs in a job)",
+        "tags": [
+          "search"
         ]
       }
     },

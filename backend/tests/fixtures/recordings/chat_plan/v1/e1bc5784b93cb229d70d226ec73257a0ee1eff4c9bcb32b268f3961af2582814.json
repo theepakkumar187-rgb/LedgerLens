@@ -1,0 +1,25 @@
+{
+  "inputHash": "e1bc5784b93cb229d70d226ec73257a0ee1eff4c9bcb32b268f3961af2582814",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "How quickly must Sentinel respond to critical security alerts?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 456,
+    "outputTokens": 58
+  }
+}

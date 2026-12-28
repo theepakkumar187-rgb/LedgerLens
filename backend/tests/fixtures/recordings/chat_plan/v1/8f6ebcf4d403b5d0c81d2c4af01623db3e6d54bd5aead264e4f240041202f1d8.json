@@ -1,0 +1,25 @@
+{
+  "inputHash": "8f6ebcf4d403b5d0c81d2c4af01623db3e6d54bd5aead264e4f240041202f1d8",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "Which law governs the Sentinel endpoint security subscription?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 456,
+    "outputTokens": 58
+  }
+}

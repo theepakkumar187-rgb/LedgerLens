@@ -1,0 +1,25 @@
+{
+  "inputHash": "a44225f24781ba11b3e45afe587c53a057d5ec07528b7ad3b9c5a8561ee34b83",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "What annual fee does Amendment No. 1 to the Cloud CRM agreement set?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 458,
+    "outputTokens": 60
+  }
+}

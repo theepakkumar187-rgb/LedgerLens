@@ -71,11 +71,22 @@ export const STEP_LABELS: Record<string, string> = {
   verify: 'Verifying every quote',
   link: 'Linking to the contract family',
   persist: 'Saving the contract',
+  split: 'Looking for separate agreements',
+  index: 'Indexing for search',
+  'Indexing for search': 'Indexing for search',
+  extract_invoice: 'Extracting invoice details',
+  check_invoice: 'Checking the invoice',
+  persist_invoice: 'Saving the invoice',
+  rank_allocation: 'Ranking budget lines',
+  allocate: 'Allocating to the budget',
   done: 'Finishing',
 };
 
 export const STATUS_REASON_LABELS: Record<string, string> = {
   contract_extracted: 'Contract extracted',
+  split_into_agreements:
+    'This file holds several agreements. Each one was split out and is processed on its own.',
+  cost_approval_required: 'Waiting for an Admin to approve the estimated model cost.',
   classified_invoice:
     'Classified as an invoice. Invoice processing arrives with the invoices module.',
   classified_purchase_order: 'Classified as a purchase order.',

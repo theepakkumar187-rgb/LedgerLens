@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "answer_type": { "type": "string", "enum": ["answered", "not_found", "clarify"] },
+    "answer": { "type": "string" },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": { "type": "string" },
+          "page": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+          "quote": { "type": "string" }
+        },
+        "required": ["source", "page", "quote"],
+        "additionalProperties": false
+      }
+    },
+    "clarifying_question": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+  },
+  "required": ["answer_type", "answer", "citations", "clarifying_question"],
+  "additionalProperties": false
+}

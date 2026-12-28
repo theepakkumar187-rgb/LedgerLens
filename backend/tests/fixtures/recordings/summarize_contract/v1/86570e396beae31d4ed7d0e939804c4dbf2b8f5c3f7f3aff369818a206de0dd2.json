@@ -1,0 +1,139 @@
+{
+  "inputHash": "86570e396beae31d4ed7d0e939804c4dbf2b8f5c3f7f3aff369818a206de0dd2",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Brightwave Software Ltd (the \"Supplier\")",
+            "text": "Supplier: Brightwave Software Ltd."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 March 2024",
+            "text": "Starts on 2024-03-01."
+          },
+          {
+            "page": 1,
+            "quote": "ends on 28 February 2027",
+            "text": "Ends on 2027-02-28."
+          },
+          {
+            "page": 1,
+            "quote": "renews automatically for successive periods of twelve (12) months",
+            "text": "Renews automatically: true."
+          },
+          {
+            "page": 1,
+            "quote": "at least ninety (90) days before the end of the then-current term",
+            "text": "Notice period in days: 90."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The annual fee is EUR 48,000.00",
+            "text": "Annual value: EUR 48,000.00."
+          },
+          {
+            "page": 1,
+            "quote": "Invoices are payable within thirty (30) days of the invoice date",
+            "text": "Invoices are payable within days: 30."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The Supplier shall make the service available 99.9% of each calendar month.",
+            "text": "Service Levels: The Supplier shall make the service available 99.9% of each calendar month."
+          },
+          {
+            "page": 2,
+            "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement.",
+            "text": "Confidentiality: Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+          },
+          {
+            "page": 2,
+            "quote": "The Supplier shall process Customer Personal Data only on the documented instructions of the Customer.",
+            "text": "Data Protection: The Supplier shall process Customer Personal Data only on the documented instructions of the Customer."
+          }
+        ]
+      },
+      {
+        "key": "risks",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The Supplier may increase the fees once a year by no more than five percent (5%).",
+            "text": "Price Adjustment: The Supplier may increase the fees once a year by no more than five percent (5%)."
+          },
+          {
+            "page": 2,
+            "quote": "Each party's total aggregate liability under this Agreement is limited to the fees paid in the twelve (12) months before the claim.",
+            "text": "Limitation of Liability: Each party's total aggregate liability under this Agreement is limited to the fees paid in the twelve (12) months before the claim."
+          },
+          {
+            "page": 2,
+            "quote": "The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights.",
+            "text": "Indemnities: The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+          },
+          {
+            "page": 2,
+            "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days.",
+            "text": "Termination: Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+          },
+          {
+            "page": 2,
+            "quote": "Neither party may assign this Agreement without the prior written consent of the other party.",
+            "text": "Assignment: Neither party may assign this Agreement without the prior written consent of the other party."
+          }
+        ]
+      },
+      {
+        "key": "notable_clauses",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of England and Wales",
+            "text": "Governing law: England and Wales."
+          },
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of England and Wales.",
+            "text": "Governing Law: This Agreement is governed by the laws of England and Wales."
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1671,
+    "outputTokens": 902
+  }
+}

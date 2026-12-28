@@ -3,6 +3,8 @@ system prompt, retries with exponential backoff and jitter (tenacity)."""
 
 from __future__ import annotations
 
+import random
+import time
 from typing import Any
 
 import anthropic
@@ -13,7 +15,13 @@ from tenacity import (
     wait_random_exponential,
 )
 
-from ledgerlens.ai.types import ModelError, ProviderRequest, ProviderResponse, Usage
+from ledgerlens.ai.types import (
+    ModelError,
+    PartialCallback,
+    ProviderRequest,
+    ProviderResponse,
+    Usage,
+)
 
 RETRYABLE_STATUS = {408, 409, 429, 500, 502, 503, 504, 529}
 
@@ -84,6 +92,43 @@ class AnthropicProvider:
                 f"Anthropic call failed: {type(exc).__name__}",
                 extra={"providerError": type(exc).__name__},
             ) from exc
+        return self._response(message, request, attempts)
+
+    def complete_streaming(
+        self, request: ProviderRequest, on_partial: PartialCallback
+    ) -> ProviderResponse:
+        """Stream the forced tool call; `on_partial` gets the tool input JSON written so far.
+
+        Connection failures before the first token are retried like `complete`; once text has
+        been streamed a failure is raised, so the caller never shows two different answers.
+        """
+        params = self._params(request)
+        attempts = 0
+        while True:
+            attempts += 1
+            buffer = ""
+            try:
+                with self.client.messages.stream(**params) as stream:
+                    for raw_event in stream:
+                        event: Any = raw_event
+                        if getattr(event, "type", None) != "content_block_delta":
+                            continue
+                        delta: Any = event.delta
+                        if getattr(delta, "type", None) == "input_json_delta":
+                            buffer += str(delta.partial_json or "")
+                            on_partial(buffer)
+                    message = stream.get_final_message()
+                return self._response(message, request, attempts)
+            except anthropic.APIError as exc:
+                if buffer or attempts >= self.max_attempts or not is_retryable(exc):
+                    raise ModelError(
+                        f"Anthropic call failed: {type(exc).__name__}",
+                        extra={"providerError": type(exc).__name__},
+                    ) from exc
+                # Full jitter, like the tenacity policy of `complete`.
+                time.sleep(random.uniform(0, min(self.wait_max_seconds, 2.0**attempts)))  # noqa: S311
+
+    def _response(self, message: Any, request: ProviderRequest, attempts: int) -> ProviderResponse:
         tool_input: dict[str, Any] | None = None
         for block in message.content:
             if getattr(block, "type", None) == "tool_use" and block.name == request.tool_name:

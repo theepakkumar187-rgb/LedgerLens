@@ -80,12 +80,27 @@ class Settings(BaseSettings):
     record_mode: bool = False
     llm_daily_spend_cap: Decimal = Decimal("20")
 
-    embeddings_provider: Literal["voyage", "local", "hash"] = "hash"
+    # auto = voyage when VOYAGE_API_KEY is set, otherwise the offline hash embedder / no rerank.
+    embeddings_provider: Literal["auto", "voyage", "local", "hash"] = "auto"
     embeddings_dimensions: int = 1024
     voyage_api_key: SecretStr | None = None
     voyage_embed_model: str = "voyage-3"
     voyage_rerank_model: str = "rerank-2"
-    rerank_provider: Literal["none", "voyage", "local"] = "none"
+    rerank_provider: Literal["auto", "none", "voyage", "local"] = "auto"
+
+    # Search and chat
+    search_max_results: int = 200
+    # Hybrid retrieval for chat: candidates per leg, chunks after rerank (8 to 12).
+    chat_candidates_per_leg: int = Field(default=40, ge=5, le=200)
+    chat_context_chunks: int = Field(default=10, ge=8, le=12)
+    chat_history_messages: int = Field(default=6, ge=0, le=20)
+    chat_max_question_chars: int = 2000
+
+    # Long documents (path C): above long_document_chars the contract is split into parts;
+    # above long_document_approval_pages an Admin approves the cost estimate first.
+    long_document_chars: int = 150_000
+    long_document_part_chars: int = 40_000
+    long_document_approval_pages: int = 150
 
     # Documents: object store, upload limits and optional local tools
     # local = filesystem under object_store_local_path; s3 = S3 or MinIO (docker-compose).
@@ -157,6 +172,21 @@ class Settings(BaseSettings):
             key = self.anthropic_api_key.get_secret_value() if self.anthropic_api_key else ""
             return "anthropic" if key.strip() else "recorded"
         return self.model_provider
+
+    def _voyage_key(self) -> str:
+        return self.voyage_api_key.get_secret_value().strip() if self.voyage_api_key else ""
+
+    @property
+    def effective_embeddings_provider(self) -> Literal["voyage", "local", "hash"]:
+        if self.embeddings_provider == "auto":
+            return "voyage" if self._voyage_key() else "hash"
+        return self.embeddings_provider
+
+    @property
+    def effective_rerank_provider(self) -> Literal["none", "voyage", "local"]:
+        if self.rerank_provider == "auto":
+            return "voyage" if self._voyage_key() else "none"
+        return self.rerank_provider
 
     def flag(self, name: str, default: bool = False) -> bool:
         return self.feature_flags.get(name, default)

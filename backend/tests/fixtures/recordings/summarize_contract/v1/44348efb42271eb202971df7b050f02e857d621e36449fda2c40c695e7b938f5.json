@@ -1,0 +1,76 @@
+{
+  "inputHash": "44348efb42271eb202971df7b050f02e857d621e36449fda2c40c695e7b938f5",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Corelink Networks Inc. (the \"Provider\")",
+            "text": "Supplier: Corelink Networks Inc.."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 February 2025",
+            "text": "Starts on 2025-02-01."
+          },
+          {
+            "page": 1,
+            "quote": "ends on 31 January 2027",
+            "text": "Ends on 2027-01-31."
+          },
+          {
+            "page": 1,
+            "quote": "This Agreement does not renew automatically",
+            "text": "Renews automatically: false."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "the annual fee is USD 138,600.00",
+            "text": "Annual value: USD 138,600.00."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": []
+      },
+      {
+        "key": "risks",
+        "lines": []
+      },
+      {
+        "key": "notable_clauses",
+        "lines": []
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 809,
+    "outputTokens": 206
+  }
+}

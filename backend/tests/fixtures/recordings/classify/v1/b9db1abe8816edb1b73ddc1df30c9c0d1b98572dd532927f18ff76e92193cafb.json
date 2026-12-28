@@ -1,0 +1,24 @@
+{
+  "inputHash": "b9db1abe8816edb1b73ddc1df30c9c0d1b98572dd532927f18ff76e92193cafb",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "LOGISTICS SERVICES AGREEMENT",
+    "language": "en",
+    "title": "Logistics Services Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 2261,
+    "outputTokens": 54
+  }
+}

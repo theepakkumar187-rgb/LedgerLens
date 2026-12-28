@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "standalone_question": { "type": "string" },
+    "route": { "type": "string", "enum": ["retrieval", "tool", "clarify"] },
+    "tool_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": ["spend_by_vendor", "renewals_in_window", "totals_by_department"]
+        },
+        { "type": "null" }
+      ]
+    },
+    "vendor": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "days": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+    "fiscal_year": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "department_code": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "clarifying_question": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+  },
+  "required": [
+    "standalone_question",
+    "route",
+    "tool_name",
+    "vendor",
+    "days",
+    "fiscal_year",
+    "department_code",
+    "clarifying_question"
+  ],
+  "additionalProperties": false
+}

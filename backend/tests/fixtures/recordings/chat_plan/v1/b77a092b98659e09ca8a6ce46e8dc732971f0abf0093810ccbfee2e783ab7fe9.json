@@ -1,0 +1,25 @@
+{
+  "inputHash": "b77a092b98659e09ca8a6ce46e8dc732971f0abf0093810ccbfee2e783ab7fe9",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "When does it end? (follow-up to: What is the annual fee of the Cloud CRM Subscription Agreement?)",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 482,
+    "outputTokens": 67
+  }
+}

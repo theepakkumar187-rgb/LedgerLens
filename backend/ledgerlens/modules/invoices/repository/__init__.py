@@ -212,3 +212,39 @@ def counts_by_status(conn: Connection) -> dict[str, int]:
         text("SELECT status, count(*) FROM invoices WHERE archived_at IS NULL GROUP BY status")
     ).all()
     return {str(r[0]): int(r[1]) for r in rows}
+
+
+def spend_by_vendor(
+    conn: Connection, *, fiscal_year: str | None, vendor_like: str | None, limit: int
+) -> list[RowMapping]:
+    """Net invoiced amounts (credit notes negative) per vendor and currency, for invoices that
+    are not duplicates, quotes or proformas."""
+    where = [
+        "archived_at IS NULL",
+        "status IN ('ready', 'needs_review')",
+        "document_kind IN ('invoice', 'credit_note')",
+        "net_amount IS NOT NULL",
+        "currency IS NOT NULL",
+    ]
+    params: dict[str, Any] = {"limit": limit}
+    if fiscal_year:
+        where.append("fiscal_year = :fy")
+        params["fy"] = fiscal_year
+    if vendor_like:
+        where.append("vendor_name ILIKE :vendor ESCAPE '\\'")
+        escaped = vendor_like.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        params["vendor"] = f"%{escaped}%"
+    return list(
+        conn.execute(
+            text(
+                "SELECT vendor_id, min(vendor_name) AS vendor_name, currency,"  # noqa: S608
+                " sum(CASE WHEN document_kind = 'credit_note' THEN -net_amount"
+                " ELSE net_amount END) AS amount, count(*) AS invoices"
+                f" FROM invoices WHERE {' AND '.join(where)}"
+                " GROUP BY vendor_id, currency ORDER BY amount DESC LIMIT :limit"
+            ),
+            params,
+        )
+        .mappings()
+        .all()
+    )

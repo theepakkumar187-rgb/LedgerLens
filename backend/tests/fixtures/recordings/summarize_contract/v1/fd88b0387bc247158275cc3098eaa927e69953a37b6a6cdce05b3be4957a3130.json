@@ -1,0 +1,92 @@
+{
+  "inputHash": "fd88b0387bc247158275cc3098eaa927e69953a37b6a6cdce05b3be4957a3130",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Quantum Ledger Analytics Ltd (the \"Provider\")",
+            "text": "Supplier: Quantum Ledger Analytics Ltd."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 October 2024",
+            "text": "Starts on 2024-10-01."
+          },
+          {
+            "page": 1,
+            "quote": "ends on 30 September 2027",
+            "text": "Ends on 2027-09-30."
+          },
+          {
+            "page": 1,
+            "quote": "renews automatically for successive periods of twelve (12) months",
+            "text": "Renews automatically: true."
+          },
+          {
+            "page": null,
+            "quote": "The notice period for non-renewal is reduced to sixty (60) days",
+            "text": "Notice period in days: 60."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": null,
+            "quote": "With effect from 1 January 2026, the annual fee is EUR 104,500.00",
+            "text": "Annual value: EUR 104,500.00."
+          },
+          {
+            "page": 1,
+            "quote": "Invoices are payable within thirty (30) days of the invoice date",
+            "text": "Invoices are payable within days: 30."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": []
+      },
+      {
+        "key": "risks",
+        "lines": []
+      },
+      {
+        "key": "notable_clauses",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "This Agreement is governed by the laws of Ireland",
+            "text": "Governing law: Ireland."
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 38444,
+    "outputTokens": 318
+  }
+}

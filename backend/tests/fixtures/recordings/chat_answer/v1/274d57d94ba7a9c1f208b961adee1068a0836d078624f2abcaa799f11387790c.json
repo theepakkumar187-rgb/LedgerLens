@@ -1,0 +1,27 @@
+{
+  "inputHash": "274d57d94ba7a9c1f208b961adee1068a0836d078624f2abcaa799f11387790c",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The annual fee is EUR 48,000.00 [S2]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The annual fee is EUR 48,000.00",
+        "source": "S2"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 6275,
+    "outputTokens": 53
+  }
+}

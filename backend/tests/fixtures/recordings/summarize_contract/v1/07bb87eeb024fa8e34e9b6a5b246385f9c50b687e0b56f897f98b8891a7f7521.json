@@ -1,0 +1,66 @@
+{
+  "inputHash": "07bb87eeb024fa8e34e9b6a5b246385f9c50b687e0b56f897f98b8891a7f7521",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Corelink Networks Inc. (the \"Provider\")",
+            "text": "Supplier: Corelink Networks Inc.."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 March 2026",
+            "text": "Starts on 2026-03-01."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Invoices are payable within thirty (30) days of the invoice date",
+            "text": "Invoices are payable within days: 30."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": []
+      },
+      {
+        "key": "risks",
+        "lines": []
+      },
+      {
+        "key": "notable_clauses",
+        "lines": []
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 779,
+    "outputTokens": 168
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Rewrite a chat question as a standalone question and choose how to answer it: search the documents, run one fixed read-only query tool, or ask a clarifying question.",
+  "tier": "fast",
+  "maxTokens": 512,
+  "toolName": "submit_chat_plan",
+  "toolDescription": "Submit the standalone question and the route (retrieval, tool or clarify) with the tool parameters."
+}

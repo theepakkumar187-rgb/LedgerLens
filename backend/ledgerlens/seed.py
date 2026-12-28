@@ -10,9 +10,12 @@ documents already present are skipped.
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Any
+
+from sqlalchemy import text
 
 from ledgerlens.core import jobs
 from ledgerlens.core.auth import Authenticator, GroupMapping, TokenVerifier
@@ -24,7 +27,9 @@ from ledgerlens.core.time import system_clock
 from ledgerlens.devtools.finance_seed import seed_budget, seed_rules, seed_vendors
 from ledgerlens.devtools.mock_users import MOCK_USERS
 from ledgerlens.modules.alerts import service as alerts
+from ledgerlens.modules.contracts import service as contracts
 from ledgerlens.modules.documents import service as documents
+from ledgerlens.modules.search import service as search
 
 log = get_logger("seed")
 
@@ -63,7 +68,14 @@ def seed_documents(db: Database, settings: Settings) -> tuple[int, int]:
         log.warning("seed_documents_skipped", reason="run `make samples` first")
         return 0, 0
     key = json.loads(answer_key.read_text(encoding="utf-8"))
-    entries = key["contracts"] + key["invoices"]
+    # Long documents and the prompt-injection sample come after the short contracts: the 200+
+    # page agreement waits for an Admin to approve its cost estimate (Admin > Approvals).
+    entries = (
+        key["contracts"]
+        + key.get("longDocuments", [])
+        + key.get("specialDocuments", [])
+        + key["invoices"]
+    )
     store = build_object_store(settings)
     queued = present = 0
     for entry in entries:
@@ -104,12 +116,61 @@ def queue_alert_run(db: Database) -> None:
         )
 
 
-def main() -> int:
+def queue_index_sync(db: Database) -> None:
+    """Index documents processed before search existed (an existing development database)."""
+    with db.transaction(DbContext.system()) as conn:
+        now = system_clock.now()
+        jobs.enqueue(
+            conn,
+            search.REINDEX_JOB_TYPE,
+            payload={"mode": "sync"},
+            idempotency_key=f"{search.REINDEX_JOB_TYPE}:seed:{now.isoformat()}",
+            priority=-8,
+        )
+
+
+def queue_summaries(db: Database) -> int:
+    """A summary job for every contract that has none yet (`make seed`, after the worker has
+    processed the documents)."""
+    queued = 0
+    with db.transaction(DbContext.system()) as conn:
+        ids = conn.execute(
+            text(
+                "SELECT c.id FROM contracts c WHERE c.archived_at IS NULL AND NOT EXISTS"
+                " (SELECT 1 FROM contract_summaries s WHERE s.contract_id = c.id"
+                " AND s.archived_at IS NULL) ORDER BY c.created_at"
+            )
+        ).scalars()
+        for contract_id in ids:
+            jobs.enqueue(
+                conn,
+                contracts.SUMMARIZE_JOB_TYPE,
+                payload={"contractId": str(contract_id)},
+                idempotency_key=f"{contracts.SUMMARIZE_JOB_TYPE}:seed:{contract_id}",
+                priority=-5,
+            )
+            queued += 1
+    return queued
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="ledgerlens.seed")
+    parser.add_argument(
+        "--summaries", action="store_true", help="only queue summaries of seeded contracts"
+    )
+    args = parser.parse_args(argv)
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_format)
     if settings.app_env not in ("local", "test"):
         raise SystemExit("seed data is only for local and test environments")
     db = Database(settings.effective_app_database_url, pool_size=2)
+    if args.summaries:
+        try:
+            summaries = queue_summaries(db)
+        finally:
+            db.dispose()
+        log.info("seeded_summaries", queued=summaries)
+        return 0
     try:
         count = seed_users(db, GroupMapping.from_settings(settings))
         vendor_count = seed_vendors(db)
@@ -117,6 +178,7 @@ def main() -> int:
         rules = seed_rules(db, settings)
         queued, present = seed_documents(db, settings)
         queue_alert_run(db)
+        queue_index_sync(db)
     finally:
         db.dispose()
     log.info("seeded_users", count=count)

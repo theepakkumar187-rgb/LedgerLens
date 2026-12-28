@@ -1,0 +1,25 @@
+{
+  "inputHash": "da271c5b1482dfc29d046fdb30f6c70d73a8390aea574f4710056a2f7041b59b",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": "Which contract, vendor or invoice do you mean?",
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "clarify",
+    "standalone_question": "What about it?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 444,
+    "outputTokens": 57
+  }
+}

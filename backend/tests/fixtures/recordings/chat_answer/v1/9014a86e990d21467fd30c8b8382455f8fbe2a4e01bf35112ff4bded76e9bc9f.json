@@ -1,0 +1,27 @@
+{
+  "inputHash": "9014a86e990d21467fd30c8b8382455f8fbe2a4e01bf35112ff4bded76e9bc9f",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The rent is reviewed on the fifth anniversary of the Effective Date in line with the Consumer Prices Index. [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The rent is reviewed on the fifth anniversary of the Effective Date in line with the Consumer Prices Index.",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 4080,
+    "outputTokens": 91
+  }
+}

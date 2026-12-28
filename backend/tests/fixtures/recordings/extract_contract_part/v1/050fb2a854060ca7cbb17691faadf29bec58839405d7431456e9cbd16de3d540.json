@@ -1,0 +1,34 @@
+{
+  "inputHash": "050fb2a854060ca7cbb17691faadf29bec58839405d7431456e9cbd16de3d540",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract_part",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [],
+    "fields": [
+      {
+        "currency": null,
+        "name": "end_date",
+        "page": 60,
+        "quote": "ending on 31 March 2028",
+        "value": "2028-03-31"
+      },
+      {
+        "currency": null,
+        "name": "initial_term_months",
+        "page": 60,
+        "quote": "\"Initial Term\" means the period of thirty-six (36) months from the Effective Date",
+        "value": "36"
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 9187,
+    "outputTokens": 78
+  }
+}

@@ -122,7 +122,16 @@ export const routes: RouteObject[] = [
         },
       ]),
       page('vendors', 'VendorsPage', () => import('../features/vendors/VendorsPage')),
-      page('search', 'SearchPage', () => import('../features/search/SearchPage')),
+      page('search', 'SearchPage', () => import('../features/search/SearchPage'), [
+        {
+          path: 'documents/:documentId',
+          exportName: 'DocumentViewerPage',
+          load: () => import('../features/search/DocumentViewerPage'),
+          crumb: 'Document',
+          title: 'Document',
+          permission: 'documents:read',
+        },
+      ]),
       page('chat', 'ChatPage', () => import('../features/chat/ChatPage')),
       page('alerts', 'AlertsPage', () => import('../features/alerts/AlertsPage'), [
         {

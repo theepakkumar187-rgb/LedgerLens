@@ -13,10 +13,12 @@ from pathlib import Path
 from typing import Any
 
 from ledgerlens.ai.types import (
+    PartialCallback,
     Provider,
     ProviderRequest,
     ProviderResponse,
     RecordingNotFound,
+    StreamingProvider,
     Usage,
 )
 
@@ -43,6 +45,19 @@ class RecordedProvider:
             response = self.record_with.complete(request)
             self._write(path, request, response)
             return response
+        return self._replay(request, path)
+
+    def complete_streaming(
+        self, request: ProviderRequest, on_partial: PartialCallback
+    ) -> ProviderResponse:
+        """Record mode streams from the live provider; replay returns the whole response."""
+        if self.record_with is not None and isinstance(self.record_with, StreamingProvider):
+            response = self.record_with.complete_streaming(request, on_partial)
+            self._write(self.path_for(request), request, response)
+            return response
+        return self.complete(request)
+
+    def _replay(self, request: ProviderRequest, path: Path) -> ProviderResponse:
         if not path.is_file():
             raise RecordingNotFound(
                 f"No recording for {request.prompt_name}.{request.prompt_version} "

@@ -12,6 +12,7 @@ const BASE = [
   'vendors:read',
   'search:use',
   'chat:use',
+  'contracts:summarize',
 ];
 
 // Mirrors backend/ledgerlens/core/authz.py (tested there by test_area_permissions_per_role).
@@ -28,6 +29,8 @@ export const ROLE_PERMISSIONS: Record<string, string[]> = {
     'budget:read',
     'alerts:read',
     'admin:access',
+    'documents:approve',
+    'search:manage',
   ],
   Owner: [...BASE, ...WRITE, 'review:read', 'invoices:read', 'budget:read', 'alerts:read'],
   Finance: [

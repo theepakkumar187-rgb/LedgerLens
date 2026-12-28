@@ -1,0 +1,48 @@
+{
+  "inputHash": "7ef5adcc55e5f30de538ede63f85e89b6d2be1059e6572be0b6eb894f582c134",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract_part",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [],
+    "fields": [
+      {
+        "currency": null,
+        "name": "auto_renew",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "renewal_term_months",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "notice_period_days",
+        "page": 60,
+        "quote": "The notice period for non-renewal is reduced to sixty (60) days",
+        "value": "60"
+      },
+      {
+        "currency": "EUR",
+        "name": "annual_value",
+        "page": 60,
+        "quote": "With effect from 1 January 2026, the annual fee is EUR 104,500.00",
+        "value": "104500.00"
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1010,
+    "outputTokens": 129
+  }
+}

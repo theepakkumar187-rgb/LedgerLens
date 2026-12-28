@@ -1,0 +1,123 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: var(--mantine-spacing-md);
+  height: calc(100vh - var(--app-shell-header-height, 56px) - 170px);
+  min-height: 520px;
+}
+
+@media (max-width: 62em) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .sidebar {
+    max-height: 240px;
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.conversations {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-lg);
+}
+
+.composer {
+  border-top: 1px solid var(--ll-border);
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  background: var(--ll-surface);
+}
+
+.user {
+  align-self: flex-end;
+  max-width: min(720px, 85%);
+  background: var(--mantine-color-brand-light, var(--mantine-primary-color-light));
+  border: 1px solid var(--ll-border);
+}
+
+.assistant {
+  align-self: flex-start;
+  max-width: min(860px, 100%);
+  width: 100%;
+}
+
+.answer {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.1em;
+  margin-inline-start: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  padding: 0 4px;
+  margin: 0 2px;
+  border-radius: 4px;
+  border: 1px solid var(--mantine-color-brand-6, var(--mantine-primary-color-filled));
+  background: transparent;
+  color: var(--mantine-color-anchor);
+  font-size: 0.75em;
+  font-weight: 700;
+  cursor: pointer;
+  vertical-align: super;
+  line-height: 1;
+}
+
+.marker:hover {
+  background: var(--mantine-color-brand-light, var(--mantine-primary-color-light));
+}
+
+.marker:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+.citation {
+  cursor: default;
+}
+
+.conversationActive {
+  background: var(--mantine-color-brand-light, var(--mantine-primary-color-light));
+}

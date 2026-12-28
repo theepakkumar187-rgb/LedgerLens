@@ -31,10 +31,12 @@ from ledgerlens.ai.providers import AnthropicProvider, FakeProvider, RecordedPro
 from ledgerlens.ai.types import (
     ModelError,
     ModelOutputInvalid,
+    PartialCallback,
     Provider,
     ProviderNotConfigured,
     ProviderRequest,
     SpendCapReached,
+    StreamingProvider,
     Usage,
 )
 from ledgerlens.ai.usage import (
@@ -112,7 +114,10 @@ class ModelClient:
         user_id: uuid.UUID | None = None,
         job_id: uuid.UUID | None = None,
         request_id: str | None = None,
+        on_partial: PartialCallback | None = None,
     ) -> ModelResult:
+        """Run one prompt. With `on_partial`, a streaming provider reports the tool input JSON
+        as it is written (chat answers); other providers return the whole response at once."""
         model_id = self.model_for(prompt, tier)
         user_message = prompt.render(variables, documents)
         digest = input_hash(model_id, prompt, user_message)
@@ -135,7 +140,10 @@ class ModelClient:
         status, error_code = "ok", None
         usage, actual_model, attempts = Usage(), model_id, 1
         try:
-            response = self.provider.complete(request)
+            if on_partial is not None and isinstance(self.provider, StreamingProvider):
+                response = self.provider.complete_streaming(request, on_partial)
+            else:
+                response = self.provider.complete(request)
             usage, actual_model, attempts = response.usage, response.model_id, response.attempts
             errors = sorted(
                 Draft202012Validator(prompt.schema).iter_errors(response.data),
@@ -210,6 +218,17 @@ class ModelClient:
             cost_usd=cost,
             latency_ms=latency_ms,
         )
+
+    def ensure_within_spend_cap(self) -> None:
+        """Raise SpendCapReached (429 with Retry-After) before work that will call the model,
+        for example before a chat answer starts streaming."""
+        if self.provider.billable:
+            self._check_spend_cap()
+
+    @property
+    def live(self) -> bool:
+        """True when calls reach a real model (not recordings or the fake provider)."""
+        return self.provider.billable
 
     def _check_spend_cap(self) -> None:
         since = start_of_day(self.clock)

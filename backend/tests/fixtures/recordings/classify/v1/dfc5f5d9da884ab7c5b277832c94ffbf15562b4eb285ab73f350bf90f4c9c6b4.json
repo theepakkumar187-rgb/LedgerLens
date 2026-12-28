@@ -1,0 +1,24 @@
+{
+  "inputHash": "dfc5f5d9da884ab7c5b277832c94ffbf15562b4eb285ab73f350bf90f4c9c6b4",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "DATA PLATFORM SERVICES AGREEMENT",
+    "language": "en",
+    "title": "Data Platform Services Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 2298,
+    "outputTokens": 56
+  }
+}

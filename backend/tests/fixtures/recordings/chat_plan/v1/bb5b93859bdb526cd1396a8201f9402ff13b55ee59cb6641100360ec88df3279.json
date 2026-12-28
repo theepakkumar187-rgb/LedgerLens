@@ -1,0 +1,25 @@
+{
+  "inputHash": "bb5b93859bdb526cd1396a8201f9402ff13b55ee59cb6641100360ec88df3279",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "tool",
+    "standalone_question": "How much have we spent with Brightwave?",
+    "tool_name": "spend_by_vendor",
+    "vendor": "Brightwave"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 451,
+    "outputTokens": 57
+  }
+}

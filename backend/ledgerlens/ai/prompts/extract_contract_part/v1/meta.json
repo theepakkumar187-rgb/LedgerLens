@@ -1,0 +1,7 @@
+{
+  "description": "Extract the requested terms from one part of a long contract, with the document's definitions attached, each with its page and an exact source quote.",
+  "tier": "strong",
+  "maxTokens": 4096,
+  "toolName": "submit_contract_part_extraction",
+  "toolDescription": "Submit one entry per requested field (value or null) and the notable clauses of this part, each with page and verbatim quote."
+}

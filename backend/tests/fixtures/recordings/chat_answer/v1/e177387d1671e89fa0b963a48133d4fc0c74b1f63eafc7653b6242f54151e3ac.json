@@ -1,0 +1,27 @@
+{
+  "inputHash": "e177387d1671e89fa0b963a48133d4fc0c74b1f63eafc7653b6242f54151e3ac",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The Supplier may increase the fees once a year by no more than five percent (5%). [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The Supplier may increase the fees once a year by no more than five percent (5%).",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 5703,
+    "outputTokens": 78
+  }
+}

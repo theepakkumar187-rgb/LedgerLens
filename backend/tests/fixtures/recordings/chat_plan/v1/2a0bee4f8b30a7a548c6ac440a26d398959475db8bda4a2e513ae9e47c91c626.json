@@ -1,0 +1,25 @@
+{
+  "inputHash": "2a0bee4f8b30a7a548c6ac440a26d398959475db8bda4a2e513ae9e47c91c626",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "tool",
+    "standalone_question": "Show the remaining budget by department",
+    "tool_name": "totals_by_department",
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 451,
+    "outputTokens": 56
+  }
+}

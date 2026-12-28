@@ -1,0 +1,7 @@
+{
+  "description": "Answer a question only from retrieved document passages, citing each statement with the source, page and an exact quote; say when the passages do not answer it.",
+  "tier": "strong",
+  "maxTokens": 2048,
+  "toolName": "submit_chat_answer",
+  "toolDescription": "Submit the answer type, the answer text with [S1]-style source markers, and one citation (source, page, verbatim quote) per marker."
+}

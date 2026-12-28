@@ -1,0 +1,25 @@
+{
+  "inputHash": "c27b85f678775c391ecb8701d560e8c33b605a70f70c9f4e3c3c968167b391ec",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "How much notice is needed to stop the Cloud CRM subscription from renewing?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 460,
+    "outputTokens": 62
+  }
+}

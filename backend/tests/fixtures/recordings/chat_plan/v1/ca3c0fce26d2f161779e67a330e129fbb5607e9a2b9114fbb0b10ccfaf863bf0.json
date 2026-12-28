@@ -1,0 +1,25 @@
+{
+  "inputHash": "ca3c0fce26d2f161779e67a330e129fbb5607e9a2b9114fbb0b10ccfaf863bf0",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "By how much can Brightwave increase the CRM fees each year?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 456,
+    "outputTokens": 58
+  }
+}

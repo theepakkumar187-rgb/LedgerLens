@@ -1,0 +1,92 @@
+{
+  "inputHash": "748cf809b12c471802db9cd60f328b91894aa4dadb22d1685c10bac6a5e50cc7",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Meridian Systems plc (the \"Provider\")",
+            "text": "Supplier: Meridian Systems plc."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 July 2025",
+            "text": "Starts on 2025-07-01."
+          },
+          {
+            "page": 1,
+            "quote": "ends on 30 June 2030",
+            "text": "Ends on 2030-06-30."
+          },
+          {
+            "page": 1,
+            "quote": "renews automatically for successive periods of twenty-four (24) months",
+            "text": "Renews automatically: true."
+          },
+          {
+            "page": 1,
+            "quote": "at least one hundred and eighty (180) days before the end of the then-current term",
+            "text": "Notice period in days: 180."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": null,
+            "quote": "The annual fee is GBP 1,250,000.00",
+            "text": "Annual value: GBP 1,250,000.00."
+          },
+          {
+            "page": 112,
+            "quote": "Invoices are payable within forty-five (45) days of the invoice date",
+            "text": "Invoices are payable within days: 45."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": []
+      },
+      {
+        "key": "risks",
+        "lines": []
+      },
+      {
+        "key": "notable_clauses",
+        "lines": [
+          {
+            "page": null,
+            "quote": "This Agreement is governed by the laws of England and Wales",
+            "text": "Governing law: England and Wales."
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 39483,
+    "outputTokens": 317
+  }
+}

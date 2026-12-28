@@ -102,7 +102,8 @@ def test_contract_upload_runs_every_step_and_creates_a_verified_contract(
         calls = conn.execute(
             text("SELECT count(*) FROM llm_calls WHERE job_id = :j"), {"j": upload.job_id}
         ).scalar_one()
-    assert len(steps) == 10
+    # 6 document steps, split, extract, verify, link, persist and the search index.
+    assert len(steps) == 12
     assert all(s.status == "succeeded" for s in steps)
     assert audit == 1
     assert calls == 2  # classify + extract, recorded

@@ -1,0 +1,25 @@
+{
+  "inputHash": "75e59881dfa248bcf9a5bfa53898c4b36ce8a0cddb41d0f2036a5bb8ff22148e",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "How fast must Corelink restore Priority 1 incidents?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 454,
+    "outputTokens": 56
+  }
+}

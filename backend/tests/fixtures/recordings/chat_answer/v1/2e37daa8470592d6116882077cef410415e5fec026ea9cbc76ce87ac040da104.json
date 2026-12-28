@@ -1,0 +1,27 @@
+{
+  "inputHash": "2e37daa8470592d6116882077cef410415e5fec026ea9cbc76ce87ac040da104",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "Either party must give notice of non-renewal at least ninety (90) days before the end of the then-current term. [S1] [S2]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "at least ninety (90) days before the end of the then-current term",
+        "source": "S2"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 6278,
+    "outputTokens": 78
+  }
+}

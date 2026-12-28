@@ -29,10 +29,12 @@ from ledgerlens.core.telemetry import configure_tracing
 from ledgerlens.modules.alerts import api as alerts_api
 from ledgerlens.modules.allocations import api as allocations_api
 from ledgerlens.modules.budget import api as budget_api
+from ledgerlens.modules.chat import api as chat_api
 from ledgerlens.modules.contracts import api as contracts_api
 from ledgerlens.modules.dashboard import api as dashboard_api
 from ledgerlens.modules.documents import api as documents_api
 from ledgerlens.modules.invoices import api as invoices_api
+from ledgerlens.modules.search import api as search_api
 from ledgerlens.modules.vendors import api as vendors_api
 
 
@@ -106,6 +108,8 @@ def create_app(
     app.include_router(allocations_api.router)
     app.include_router(alerts_api.router)
     app.include_router(dashboard_api.router)
+    app.include_router(search_api.router)
+    app.include_router(chat_api.router)
     for router in extra_routers:
         app.include_router(router)
 

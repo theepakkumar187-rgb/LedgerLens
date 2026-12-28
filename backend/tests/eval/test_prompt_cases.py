@@ -43,3 +43,6 @@ def test_prompt_case(name: str, version: str, case: dict[str, Any]) -> None:
     fields = {f["name"]: f["value"] for f in result.data.get("fields", [])}
     for key, expected in case.get("expectFields", {}).items():
         assert fields.get(key) == expected, f"{name}.{version} {case['name']}: field {key}"
+    sections = [s["key"] for s in result.data.get("sections", [])]
+    if "expectSections" in case:
+        assert sections == case["expectSections"], f"{name}.{version} {case['name']}: sections"

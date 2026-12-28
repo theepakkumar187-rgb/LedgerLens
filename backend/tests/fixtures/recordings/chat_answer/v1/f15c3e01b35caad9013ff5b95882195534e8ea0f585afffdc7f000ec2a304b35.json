@@ -1,0 +1,27 @@
+{
+  "inputHash": "f15c3e01b35caad9013ff5b95882195534e8ea0f585afffdc7f000ec2a304b35",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The Licensor warrants that the software performs materially in accordance with its documentation for ninety (90) days from delivery. [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The Licensor warrants that the software performs materially in accordance with its documentation for ninety (90) days from delivery.",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 4133,
+    "outputTokens": 103
+  }
+}

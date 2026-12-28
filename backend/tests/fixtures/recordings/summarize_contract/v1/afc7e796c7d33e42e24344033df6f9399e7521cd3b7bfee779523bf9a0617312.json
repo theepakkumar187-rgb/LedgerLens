@@ -1,0 +1,129 @@
+{
+  "inputHash": "afc7e796c7d33e42e24344033df6f9399e7521cd3b7bfee779523bf9a0617312",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "BrightClean Services Ltd (the \"Provider\")",
+            "text": "Supplier: BrightClean Services Ltd."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 May 2025",
+            "text": "Starts on 2025-05-01."
+          },
+          {
+            "page": 1,
+            "quote": "ends on 30 April 2027",
+            "text": "Ends on 2027-04-30."
+          },
+          {
+            "page": 1,
+            "quote": "This Agreement does not renew automatically",
+            "text": "Renews automatically: false."
+          },
+          {
+            "page": 1,
+            "quote": "not less than thirty (30) days' written notice before the end of the term",
+            "text": "Notice period in days: 30."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The annual fee is GBP 64,800.00",
+            "text": "Annual value: GBP 64,800.00."
+          },
+          {
+            "page": 1,
+            "quote": "Invoices are payable within thirty (30) days of the invoice date",
+            "text": "Invoices are payable within days: 30."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement.",
+            "text": "Confidentiality: Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+          },
+          {
+            "page": 1,
+            "quote": "The Provider shall process Customer Personal Data only on the documented instructions of the Customer.",
+            "text": "Data Protection: The Provider shall process Customer Personal Data only on the documented instructions of the Customer."
+          }
+        ]
+      },
+      {
+        "key": "risks",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "Each party's total aggregate liability under this Agreement is limited to the fees paid in the twelve (12) months before the claim.",
+            "text": "Limitation of Liability: Each party's total aggregate liability under this Agreement is limited to the fees paid in the twelve (12) months before the claim."
+          },
+          {
+            "page": 2,
+            "quote": "The Provider shall indemnify the Customer against third-party claims that the services infringe intellectual property rights.",
+            "text": "Indemnities: The Provider shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+          },
+          {
+            "page": 2,
+            "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days.",
+            "text": "Termination: Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+          },
+          {
+            "page": 2,
+            "quote": "Neither party may assign this Agreement without the prior written consent of the other party.",
+            "text": "Assignment: Neither party may assign this Agreement without the prior written consent of the other party."
+          }
+        ]
+      },
+      {
+        "key": "notable_clauses",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of England and Wales",
+            "text": "Governing law: England and Wales."
+          },
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of England and Wales.",
+            "text": "Governing Law: This Agreement is governed by the laws of England and Wales."
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1588,
+    "outputTokens": 793
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "contract_question_goes_to_retrieval",
+    "variables": {
+      "question": "What is the notice period of the Atlas hardware maintenance agreement?"
+    },
+    "expect": { "route": "retrieval", "tool_name": null }
+  },
+  {
+    "name": "renewals_in_the_next_60_days",
+    "variables": { "question": "Which contracts renew in the next 60 days?" },
+    "expect": { "route": "tool", "tool_name": "renewals_in_window", "days": 60 }
+  },
+  {
+    "name": "spend_with_a_vendor",
+    "variables": { "question": "How much have we spent with Brightwave?" },
+    "expect": { "route": "tool", "tool_name": "spend_by_vendor", "vendor": "Brightwave" }
+  },
+  {
+    "name": "budget_by_department",
+    "variables": { "question": "Show the remaining budget by department" },
+    "expect": { "route": "tool", "tool_name": "totals_by_department" }
+  },
+  {
+    "name": "vague_first_question_needs_clarifying",
+    "variables": { "question": "What about it?" },
+    "expect": { "route": "clarify", "tool_name": null }
+  },
+  {
+    "name": "follow_up_is_rewritten",
+    "variables": { "question": "When does it end?" },
+    "documents": [
+      {
+        "doc_id": "conversation",
+        "text": "[\n {\n  \"role\": \"user\",\n  \"content\": \"What is the annual fee of the Cloud CRM Subscription Agreement?\"\n }\n]"
+      }
+    ],
+    "expect": { "route": "retrieval" }
+  }
+]

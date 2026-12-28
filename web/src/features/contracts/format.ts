@@ -28,6 +28,7 @@ export const REVIEW_REASON_LABELS: Record<string, string> = {
   'rule:term_matches_dates': 'Term length does not match the dates',
   'rule:renewal_term_needs_auto_renew': 'Renewal term set but the contract does not auto-renew',
   'rule:positive_amount': 'Amount must be positive',
+  conflicting_values: 'The document states different values in different places',
 };
 
 export const CLAUSE_LABELS: Record<string, string> = {

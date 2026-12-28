@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "title",
+              "contract_number",
+              "parent_reference",
+              "document_kind",
+              "contract_type",
+              "vendor_name",
+              "customer_name",
+              "effective_date",
+              "end_date",
+              "initial_term_months",
+              "auto_renew",
+              "renewal_term_months",
+              "notice_period_days",
+              "annual_value",
+              "payment_terms_days",
+              "governing_law"
+            ]
+          },
+          "value": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "currency": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+          "page": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+          "quote": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+        },
+        "required": ["name", "value", "currency", "page", "quote"],
+        "additionalProperties": false
+      }
+    },
+    "clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clause_type": {
+            "type": "string",
+            "enum": [
+              "termination",
+              "liability",
+              "indemnity",
+              "confidentiality",
+              "data_protection",
+              "sla",
+              "price_adjustment",
+              "assignment",
+              "governing_law",
+              "renewal",
+              "payment",
+              "warranty",
+              "other"
+            ]
+          },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "page": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+          "quote": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+        },
+        "required": ["clause_type", "title", "summary", "page", "quote"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["fields", "clauses"],
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+{
+  "inputHash": "c66c0591879317e85ae60a8e3342bd1c3d0aeaed9b2cb017d1752d328ef3f229",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "SOFTWARE LICENCE AGREEMENT [S4]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "SOFTWARE LICENCE AGREEMENT",
+        "source": "S4"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 5685,
+    "outputTokens": 46
+  }
+}

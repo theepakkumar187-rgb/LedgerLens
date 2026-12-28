@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 from pypdf.errors import PdfReadError
 from sqlalchemy import Connection, RowMapping
 
@@ -35,6 +35,7 @@ from ledgerlens.ai.extraction.ocr import OcrEngine
 from ledgerlens.ai.model_client import ModelClient
 from ledgerlens.ai.prompts import load_prompt
 from ledgerlens.core import jobs
+from ledgerlens.core.audit import write_audit
 from ledgerlens.core.auth.principal import Principal
 from ledgerlens.core.authz import register_permission
 from ledgerlens.core.config import Settings
@@ -42,6 +43,7 @@ from ledgerlens.core.db import Database, DbContext
 from ledgerlens.core.errors import AppError, Conflict, NotFound, ValidationProblem
 from ledgerlens.core.storage import ObjectStore
 from ledgerlens.core.time import Clock, system_clock
+from ledgerlens.core.web import UnitOfWork
 from ledgerlens.modules.documents import repository as repo
 from ledgerlens.modules.documents.domain.intake import (
     IMAGE_KINDS,
@@ -69,6 +71,9 @@ register_permission(
 )
 register_permission(
     "documents:read", "Open documents in your departments", ["Admin", "Owner", "Finance", "Viewer"]
+)
+register_permission(
+    "documents:approve", "Approve the processing cost of very long documents", ["Admin"]
 )
 
 PROCESS_JOB_TYPE = "documents.process"
@@ -115,6 +120,11 @@ class Document:
     uploaded_by: uuid.UUID | None
     job_id: uuid.UUID | None
     processed_at: datetime | None
+    cost_estimate: dict[str, Any] | None
+    cost_approved_by: uuid.UUID | None
+    cost_approved_at: datetime | None
+    parent_document_id: uuid.UUID | None
+    parent_first_page: int | None
     created_at: datetime
     updated_at: datetime
     row_version: int
@@ -150,6 +160,11 @@ class Document:
             uploaded_by=row["uploaded_by"],
             job_id=row["job_id"],
             processed_at=row["processed_at"],
+            cost_estimate=row["cost_estimate"],
+            cost_approved_by=row["cost_approved_by"],
+            cost_approved_at=row["cost_approved_at"],
+            parent_document_id=row["parent_document_id"],
+            parent_first_page=row["parent_first_page"],
             created_at=row["created_at"],
             updated_at=row["updated_at"],
             row_version=row["row_version"],
@@ -202,6 +217,8 @@ def upload_document(
     data: bytes,
     source: str = "upload",
     clock: Clock = system_clock,
+    parent_document_id: uuid.UUID | None = None,
+    parent_first_page: int | None = None,
 ) -> UploadResult:
     """Store an uploaded file, create its document row and queue the processing job.
 
@@ -256,6 +273,8 @@ def upload_document(
             "storage_key": storage_key,
             "source": source,
             "uploaded_by": actor,
+            "parent_document_id": parent_document_id,
+            "parent_first_page": parent_first_page,
         },
         now,
     )
@@ -316,6 +335,11 @@ def department_id_for_code(conn: Connection, code: str) -> uuid.UUID | None:
     return row["id"] if row else None
 
 
+def children_of(conn: Connection, document_id: uuid.UUID) -> list[Document]:
+    """Documents split out of a bundle, in page order."""
+    return [Document.from_row(r) for r in repo.children_of(conn, document_id)]
+
+
 def load_pages(conn: Connection, document_id: uuid.UUID) -> list[PageText]:
     pages = []
     for row in repo.get_pages(conn, document_id):
@@ -369,6 +393,155 @@ def mark_document(
     if status in ("processed", "needs_review", "rejected", "failed"):
         values["processed_at"] = clock.now()
     repo.update_document(conn, document_id, values, now=clock.now())
+
+
+# --------------------------------------------------------------------------- long documents
+
+
+class AwaitingApproval(Exception):
+    """Raised by a pipeline step when an Admin must approve the processing cost first. The
+    worker marks the run as waiting; `approve_cost` queues the document again."""
+
+    def __init__(self, estimate: dict[str, Any]) -> None:
+        super().__init__("cost approval required")
+        self.estimate = estimate
+
+
+class NotAwaitingApproval(Conflict):
+    code = "document.not_awaiting_approval"
+    title = "The document is not waiting for a cost approval"
+
+
+def request_cost_approval(
+    db: Database, document_id: uuid.UUID, estimate: dict[str, Any], clock: Clock = system_clock
+) -> None:
+    with db.transaction(DbContext.system()) as conn:
+        document = get_document(conn, document_id)
+        mark_document(
+            conn,
+            document_id,
+            status="awaiting_approval",
+            reason="cost_approval_required",
+            clock=clock,
+            cost_estimate=estimate,
+        )
+        write_audit(
+            conn,
+            actor_user_id=None,
+            action="document.cost_approval_requested",
+            entity_type="document",
+            entity_id=document_id,
+            department_id=document.department_id,
+            after=estimate,
+        )
+
+
+def approve_cost(uow: UnitOfWork, document_id: uuid.UUID, clock: Clock = system_clock) -> uuid.UUID:
+    """An Admin approves the estimated model cost of a very long document; processing resumes
+    in a new job after the steps that already succeeded."""
+    document = get_document(uow.conn, document_id)
+    if document.status != "awaiting_approval":
+        raise NotAwaitingApproval("Only documents waiting for a cost approval can be approved.")
+    now = clock.now()
+    repo.update_document(
+        uow.conn,
+        document_id,
+        {
+            "cost_approved_by": uow.actor_id,
+            "cost_approved_at": now,
+            "status": "received",
+            "status_reason": "cost_approved",
+        },
+        now=now,
+        actor=uow.actor_id,
+    )
+    job_id = jobs.enqueue(
+        uow.conn,
+        PROCESS_JOB_TYPE,
+        payload={"documentId": str(document_id)},
+        idempotency_key=f"{PROCESS_JOB_TYPE}:{document_id}:approved:{now.isoformat()}",
+        requested_by=uow.actor_id,
+        department_id=document.department_id,
+        max_attempts=4,
+        clock=clock,
+    )
+    repo.update_document(uow.conn, document_id, {"job_id": job_id}, now=now, actor=uow.actor_id)
+    uow.audit(
+        "document.cost_approved",
+        "document",
+        document_id,
+        department_id=document.department_id,
+        before={"status": document.status},
+        after={"estimate": document.cost_estimate, "jobId": str(job_id)},
+    )
+    return job_id
+
+
+def split_pdf_pages(data: bytes, first: int, last: int) -> bytes:
+    """Pages first..last (1-based, inclusive) of a PDF as a new PDF."""
+    reader = PdfReader(io.BytesIO(data))
+    writer = PdfWriter()
+    for index in range(first - 1, last):
+        writer.add_page(reader.pages[index])
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    return buffer.getvalue()
+
+
+@dataclass(frozen=True)
+class PageRange:
+    first: int
+    last: int
+
+
+def split_document(
+    db: Database,
+    store: ObjectStore,
+    settings: Settings,
+    document_id: uuid.UUID,
+    ranges: list[PageRange],
+    clock: Clock = system_clock,
+) -> list[uuid.UUID]:
+    """Split a bundle of agreements into one child document per agreement. Each child runs the
+    whole pipeline on its own. Safe to run twice: existing children are returned."""
+    with db.transaction(DbContext.system()) as conn:
+        document = get_document(conn, document_id)
+        existing = repo.children_of(conn, document_id)
+    if existing:
+        return [row["id"] for row in existing]
+    data = pdf_bytes(store, document)
+    stem = document.filename.removesuffix(".pdf").removesuffix(".PDF")
+    children = []
+    with db.transaction(DbContext.system()) as conn:
+        for number, page_range in enumerate(ranges, start=1):
+            part = split_pdf_pages(data, page_range.first, page_range.last)
+            result = upload_document(
+                conn,
+                store=store,
+                settings=settings,
+                principal=None,
+                department_id=document.department_id,
+                filename=f"{stem}-agreement-{number}.pdf",
+                data=part,
+                source="split",
+                clock=clock,
+                parent_document_id=document.id,
+                parent_first_page=page_range.first,
+            )
+            children.append(result.document.id)
+        write_audit(
+            conn,
+            actor_user_id=None,
+            action="document.split",
+            entity_type="document",
+            entity_id=document.id,
+            department_id=document.department_id,
+            after={
+                "children": [str(c) for c in children],
+                "ranges": [[r.first, r.last] for r in ranges],
+            },
+        )
+    return children
 
 
 # --------------------------------------------------------------------------- pipeline runs
@@ -681,12 +854,17 @@ class DocumentSteps:
 
 __all__ = [
     "PROCESS_JOB_TYPE",
+    "AwaitingApproval",
     "Document",
     "DocumentRejected",
     "DocumentSteps",
     "DuplicateDocument",
+    "NotAwaitingApproval",
+    "PageRange",
     "UploadResult",
+    "approve_cost",
     "check_pdf",
+    "children_of",
     "department_id_for_code",
     "find_document",
     "get_document",
@@ -698,6 +876,9 @@ __all__ = [
     "page_png",
     "pdf_bytes",
     "record_run",
+    "request_cost_approval",
+    "split_document",
+    "split_pdf_pages",
     "start_run",
     "upload_document",
 ]

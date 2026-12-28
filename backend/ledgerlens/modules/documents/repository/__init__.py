@@ -33,9 +33,12 @@ _UPDATABLE = frozenset(
         "classification",
         "job_id",
         "processed_at",
+        "cost_estimate",
+        "cost_approved_by",
+        "cost_approved_at",
     }
 )
-_JSON_COLUMNS = frozenset({"sections", "flags", "classification"})
+_JSON_COLUMNS = frozenset({"sections", "flags", "classification", "cost_estimate"})
 
 DOCUMENT_COLUMNS = (
     "d.id, d.department_id, dep.code AS department_code, dep.name AS department_name,"
@@ -43,7 +46,8 @@ DOCUMENT_COLUMNS = (
     " d.source, d.status, d.status_reason, d.document_type, d.language, d.page_count,"
     " d.has_text_layer, d.ocr_status, d.scan_status, d.near_duplicate_of, d.near_duplicate_score,"
     " d.sections, d.flags, d.classification, d.uploaded_by, d.job_id, d.processed_at,"
-    " d.created_at, d.updated_at, d.row_version"
+    " d.cost_estimate, d.cost_approved_by, d.cost_approved_at, d.parent_document_id,"
+    " d.parent_first_page, d.created_at, d.updated_at, d.row_version"
 )
 _FROM = " FROM documents d JOIN departments dep ON dep.id = d.department_id"
 
@@ -72,14 +76,15 @@ def department_by_code(conn: Connection, code: str) -> RowMapping | None:
 def insert_document(conn: Connection, values: dict[str, Any], now: datetime) -> uuid.UUID | None:
     """Insert a document; None when the department already has a live file with this hash."""
     document_id = new_id()
+    values = {"parent_document_id": None, "parent_first_page": None, **values}
     inserted = conn.execute(
         text(
             "INSERT INTO documents (id, department_id, filename, mime_type, size_bytes, sha256,"
-            " storage_key, source, status, scan_status, uploaded_by, created_at, updated_at,"
-            " created_by, updated_by)"
+            " storage_key, source, status, scan_status, uploaded_by, parent_document_id,"
+            " parent_first_page, created_at, updated_at, created_by, updated_by)"
             " VALUES (:id, :department_id, :filename, :mime_type, :size_bytes, :sha256,"
-            " :storage_key, :source, 'received', 'pending', :uploaded_by, :now, :now,"
-            " :uploaded_by, :uploaded_by)"
+            " :storage_key, :source, 'received', 'pending', :uploaded_by, :parent_document_id,"
+            " :parent_first_page, :now, :now, :uploaded_by, :uploaded_by)"
             " ON CONFLICT (department_id, sha256) WHERE archived_at IS NULL DO NOTHING"
             " RETURNING id"
         ),
@@ -174,6 +179,20 @@ def list_documents(
         " ORDER BY d.created_at DESC, d.id DESC LIMIT :limit"
     )
     return list(conn.execute(text(sql), params).mappings().all())
+
+
+def children_of(conn: Connection, document_id: uuid.UUID) -> list[RowMapping]:
+    return list(
+        conn.execute(
+            text(
+                f"SELECT {DOCUMENT_COLUMNS}{_FROM} WHERE d.parent_document_id = :id"
+                " AND d.archived_at IS NULL ORDER BY d.parent_first_page, d.id"
+            ),
+            {"id": document_id},
+        )
+        .mappings()
+        .all()
+    )
 
 
 def near_duplicate_candidates(

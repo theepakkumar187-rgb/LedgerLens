@@ -1,52 +1,99 @@
 import { Card, Tabs } from '@mantine/core';
-import { IconHistory, IconPlugConnected, IconRuler2, IconUsers } from '@tabler/icons-react';
+import {
+  IconCoin,
+  IconDatabaseSearch,
+  IconHistory,
+  IconPlugConnected,
+  IconRuler2,
+  IconUsers,
+  type Icon,
+} from '@tabler/icons-react';
+import type { ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { EmptyState, PageHeader } from '../../components';
+import { ApprovalsPanel, SearchIndexPanel } from './AdminPanels';
 
-const TABS = [
+interface AdminTab {
+  value: string;
+  label: string;
+  icon: Icon;
+  content: ReactNode;
+}
+
+const TABS: AdminTab[] = [
+  { value: 'approvals', label: 'Approvals', icon: IconCoin, content: <ApprovalsPanel /> },
+  {
+    value: 'search',
+    label: 'Search index',
+    icon: IconDatabaseSearch,
+    content: <SearchIndexPanel />,
+  },
   {
     value: 'users',
     label: 'Users and roles',
     icon: IconUsers,
-    title: 'Users and roles',
-    description:
-      'Users are created on first sign-in. Roles and departments come from identity provider groups. Management screens arrive in Phase 7.',
+    content: (
+      <EmptyState
+        icon={IconUsers}
+        title="Users and roles"
+        description="Users are created on first sign-in. Roles and departments come from identity provider groups. Management screens arrive in Phase 7."
+      />
+    ),
   },
   {
     value: 'audit',
     label: 'Audit log',
     icon: IconHistory,
-    title: 'Audit log',
-    description:
-      'Every change and every document access is recorded. The audit log viewer with filters arrives in Phase 7.',
+    content: (
+      <EmptyState
+        icon={IconHistory}
+        title="Audit log"
+        description="Every change and every document access is recorded. The audit log viewer with filters arrives in Phase 7."
+      />
+    ),
   },
   {
     value: 'rules',
     label: 'Rules',
     icon: IconRuler2,
-    title: 'Notification and retention rules',
-    description:
-      'Configure renewal alerts and retention periods per document type. Arrives in Phases 3 and 7.',
+    content: (
+      <EmptyState
+        icon={IconRuler2}
+        title="Notification and retention rules"
+        description="Renewal alert rules are under Alerts. Retention periods per document type arrive in Phase 7."
+      />
+    ),
   },
   {
     value: 'connectors',
     label: 'Connectors',
     icon: IconPlugConnected,
-    title: 'Connectors',
-    description:
-      'SharePoint, mailbox, ManageEngine and PPM connectors with their sync status. Arrives in Phase 7.',
+    content: (
+      <EmptyState
+        icon={IconPlugConnected}
+        title="Connectors"
+        description="SharePoint, mailbox, ManageEngine and PPM connectors with their sync status. Arrives in Phase 7."
+      />
+    ),
   },
 ];
 
 export function AdminPage() {
+  const [params, setParams] = useSearchParams();
+  const tab = TABS.some((t) => t.value === params.get('tab')) ? params.get('tab') : 'approvals';
   return (
     <>
       <PageHeader
         title="Admin"
-        description="Users and roles, rules, connectors and the audit log."
+        description="Cost approvals for long documents, the search index, users and roles, rules, connectors and the audit log."
       />
       <Card padding={0}>
-        <Tabs defaultValue="users" keepMounted={false}>
+        <Tabs
+          value={tab}
+          onChange={(value) => setParams(value ? { tab: value } : {}, { replace: true })}
+          keepMounted={false}
+        >
           <Tabs.List px="md" pt="xs">
             {TABS.map((t) => (
               <Tabs.Tab
@@ -59,8 +106,8 @@ export function AdminPage() {
             ))}
           </Tabs.List>
           {TABS.map((t) => (
-            <Tabs.Panel key={t.value} value={t.value}>
-              <EmptyState icon={t.icon} title={t.title} description={t.description} />
+            <Tabs.Panel key={t.value} value={t.value} p="md">
+              {t.content}
             </Tabs.Panel>
           ))}
         </Tabs>

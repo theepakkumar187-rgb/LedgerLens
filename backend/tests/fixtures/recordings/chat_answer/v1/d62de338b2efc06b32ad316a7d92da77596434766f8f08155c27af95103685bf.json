@@ -1,0 +1,27 @@
+{
+  "inputHash": "d62de338b2efc06b32ad316a7d92da77596434766f8f08155c27af95103685bf",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The term of the Agreement is extended and now ends on 29 February 2028 [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The term of the Agreement is extended and now ends on 29 February 2028",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 6273,
+    "outputTokens": 72
+  }
+}

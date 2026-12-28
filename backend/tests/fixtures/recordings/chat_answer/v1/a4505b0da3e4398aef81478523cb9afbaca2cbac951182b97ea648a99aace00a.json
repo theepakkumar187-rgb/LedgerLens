@@ -1,0 +1,27 @@
+{
+  "inputHash": "a4505b0da3e4398aef81478523cb9afbaca2cbac951182b97ea648a99aace00a",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: The Supplier shall respond to critical security alerts within fifteen (15) minutes. [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The Supplier shall respond to critical security alerts within fifteen (15) minutes.",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 5479,
+    "outputTokens": 79
+  }
+}

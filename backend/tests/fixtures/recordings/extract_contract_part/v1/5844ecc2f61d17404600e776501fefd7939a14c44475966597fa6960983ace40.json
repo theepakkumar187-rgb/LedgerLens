@@ -1,0 +1,27 @@
+{
+  "inputHash": "5844ecc2f61d17404600e776501fefd7939a14c44475966597fa6960983ace40",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract_part",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [],
+    "fields": [
+      {
+        "currency": null,
+        "name": "end_date",
+        "page": null,
+        "quote": null,
+        "value": null
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 9087,
+    "outputTokens": 27
+  }
+}

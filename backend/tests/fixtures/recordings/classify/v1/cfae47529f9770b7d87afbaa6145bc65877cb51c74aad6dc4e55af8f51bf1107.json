@@ -1,0 +1,24 @@
+{
+  "inputHash": "cfae47529f9770b7d87afbaa6145bc65877cb51c74aad6dc4e55af8f51bf1107",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "ENTERPRISE PLATFORM MASTER SERVICES AGREEMENT",
+    "language": "en",
+    "title": "Enterprise Platform Master Services Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1205,
+    "outputTokens": 62
+  }
+}

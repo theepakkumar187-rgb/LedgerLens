@@ -1,0 +1,132 @@
+{
+  "inputHash": "fa83c11d8ad15ae7ce5f6abd1fb49e3a1b5f674f2743be7e4a8bb9f1866bb047",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "extract_contract_part",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "clauses": [],
+    "fields": [
+      {
+        "currency": null,
+        "name": "title",
+        "page": 1,
+        "quote": "LOGISTICS SERVICES AGREEMENT",
+        "value": "Logistics Services Agreement"
+      },
+      {
+        "currency": null,
+        "name": "contract_number",
+        "page": 1,
+        "quote": "Agreement Reference: NW-LOG-2025-004",
+        "value": "NW-LOG-2025-004"
+      },
+      {
+        "currency": null,
+        "name": "parent_reference",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "document_kind",
+        "page": 1,
+        "quote": "Agreement Reference: NW-LOG-2025-004",
+        "value": "agreement"
+      },
+      {
+        "currency": null,
+        "name": "contract_type",
+        "page": 1,
+        "quote": "LOGISTICS SERVICES AGREEMENT",
+        "value": "services"
+      },
+      {
+        "currency": null,
+        "name": "vendor_name",
+        "page": 1,
+        "quote": "Northline Freight Ltd (the \"Provider\")",
+        "value": "Northline Freight Ltd"
+      },
+      {
+        "currency": null,
+        "name": "customer_name",
+        "page": 1,
+        "quote": "Northwind Holdings Ltd (the \"Customer\")",
+        "value": "Northwind Holdings Ltd"
+      },
+      {
+        "currency": null,
+        "name": "effective_date",
+        "page": 1,
+        "quote": "takes effect on 1 April 2025",
+        "value": "2025-04-01"
+      },
+      {
+        "currency": null,
+        "name": "end_date",
+        "page": 60,
+        "quote": "ending on 31 March 2028",
+        "value": "2028-03-31"
+      },
+      {
+        "currency": null,
+        "name": "initial_term_months",
+        "page": 60,
+        "quote": "\"Initial Term\" means the period of thirty-six (36) months from the Effective Date",
+        "value": "36"
+      },
+      {
+        "currency": null,
+        "name": "auto_renew",
+        "page": 1,
+        "quote": "This Agreement does not renew automatically",
+        "value": "false"
+      },
+      {
+        "currency": null,
+        "name": "renewal_term_months",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": null,
+        "name": "notice_period_days",
+        "page": null,
+        "quote": null,
+        "value": null
+      },
+      {
+        "currency": "GBP",
+        "name": "annual_value",
+        "page": 60,
+        "quote": "\"Annual Service Charge\" means GBP 310,000.00 per contract year",
+        "value": "310000.00"
+      },
+      {
+        "currency": null,
+        "name": "payment_terms_days",
+        "page": 1,
+        "quote": "Invoices are payable within sixty (60) days of the invoice date",
+        "value": "60"
+      },
+      {
+        "currency": null,
+        "name": "governing_law",
+        "page": 1,
+        "quote": "This Agreement is governed by the laws of Scotland",
+        "value": "Scotland"
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 11021,
+    "outputTokens": 521
+  }
+}

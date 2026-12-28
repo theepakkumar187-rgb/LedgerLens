@@ -588,3 +588,45 @@ def titles_for(conn: Connection, ids: list[uuid.UUID]) -> dict[uuid.UUID, RowMap
         .all()
     )
     return {r["id"]: r for r in rows}
+
+
+# --------------------------------------------------------------------------- summaries
+
+_SUMMARY_SELECT = (
+    "id, contract_id, document_id, department_id, status, source, sections, faithfulness,"
+    " verified_lines, total_lines, truncated, model_id, prompt_version, input_hash, error_code,"
+    " generated_by, generated_at"
+)
+
+
+def insert_summary(conn: Connection, values: dict[str, Any], now: datetime) -> uuid.UUID:
+    summary_id = new_id()
+    conn.execute(
+        text(
+            "INSERT INTO contract_summaries (id, contract_id, document_id, department_id, status,"
+            " source, sections, faithfulness, verified_lines, total_lines, truncated, model_id,"
+            " prompt_version, input_hash, error_code, generated_by, generated_at, created_at,"
+            " updated_at, created_by, updated_by)"
+            " VALUES (:id, :contract_id, :document_id, :department_id, :status, :source,"
+            " CAST(:sections AS jsonb), :faithfulness, :verified_lines, :total_lines, :truncated,"
+            " :model_id, :prompt_version, :input_hash, :error_code, :generated_by, :now, :now,"
+            " :now, :generated_by, :generated_by)"
+        ),
+        {**values, "sections": dumps(values["sections"]), "id": summary_id, "now": now},
+    )
+    return summary_id
+
+
+def latest_summary(conn: Connection, contract_id: uuid.UUID) -> RowMapping | None:
+    return (
+        conn.execute(
+            text(
+                f"SELECT {_SUMMARY_SELECT} FROM contract_summaries"  # noqa: S608
+                " WHERE contract_id = :id AND archived_at IS NULL"
+                " ORDER BY generated_at DESC, id DESC LIMIT 1"
+            ),
+            {"id": contract_id},
+        )
+        .mappings()
+        .first()
+    )

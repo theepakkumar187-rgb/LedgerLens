@@ -115,7 +115,7 @@ The menu and route guards come from the `permissions` in `/api/v1/me` (area perm
 | `make worker` | run the job queue worker and scheduler |
 | `make gen-client` | regenerate the TypeScript client in `web/src/api/generated/` |
 | `make samples` | generate the synthetic sample documents into `samples/out/` and `samples/answer_key.json` |
-| `make record-samples` | re-author the synthetic recordings for the samples (no API key needed) |
+| `make record-samples` | re-author the synthetic recordings for the samples and the chat eval (no API key needed; needs `make up`) |
 
 ## Documents and contracts
 
@@ -140,6 +140,23 @@ The sample recordings in `backend/tests/fixtures/recordings/` are synthetic (`"r
 | Confirm, reject, reassign, split, reverse allocations (`allocations:confirm`) | yes | | yes | |
 | Manage notification rules, run alerts (`alerts:manage`) | yes | | yes | |
 | Acknowledge alerts (`alerts:acknowledge`) | yes | yes | yes | |
+
+## Search, chat, summaries and long documents
+
+- **Search** (header search box or <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd>): full-text search over every processed document you may see, with web search syntax (`"exact phrase"`, `OR`, `-exclude`), "Words and meaning" (adds semantically close passages) and filters for department, document type, contract type, vendor, document date, upload date, part of the document and tables. Each result opens the contract (or the document viewer) at the page of the match with the passage marked. Documents are split into section-based chunks (about 800 tokens; tables are never split) with a contextual line, an embedding (`vector(1024)`) and an English full-text vector, tagged with their department. The department filter is part of every SQL query; row-level security is the backstop.
+- **Chat**: each question is rewritten as a standalone question and routed (`chat_plan.v1`) to the documents (hybrid retrieval: vector top 40 and full text top 40, fused with reciprocal rank fusion, reranked to 10 passages), to a fixed read-only query tool (`spend_by_vendor`, `renewals_in_window`, `totals_by_department`, parameters only, role-checked) or to a clarifying question. Answers (`chat_answer.v1`) use only the passages, which reach the model as untrusted document blocks; every statement cites source, page and an exact quote. Quotes are checked against the passages (the page comes from where the quote really is; quotes from instruction-like text are dropped), and clicking a citation opens the PDF page with the quote highlighted. Answers stream over Server-Sent Events. "Not found", "needs more detail" and "not available for your role" are explicit answers. Limits: `CHAT_RATE_LIMIT_PER_MIN` per user and `LLM_DAILY_SPEND_CAP` (both 429 with `Retry-After`).
+- **Offline mode**: without `ANTHROPIC_API_KEY`, chat questions that have no recorded response get an extractive answer, labelled "Offline mode": the most relevant sentences from your documents, quoted as written with clickable page citations, or "not found". Tool questions (renewals, spend, budget totals) are computed from your data either way. Summaries without a model are built from the contract's verified values and clauses. Set `ANTHROPIC_API_KEY` (with `MODEL_PROVIDER=auto`) to get Claude answers, streamed token by token.
+- **Summaries**: the contract's **Summary** tab generates (`summarize_contract.v1`) parties, term and renewal, money, obligations, risks and notable clauses. Every line has a page and a quote; the faithfulness check looks for each quote on the document and flags lines whose quote is not found.
+- **Long documents** (path C): contracts longer than `LONG_DOCUMENT_CHARS` are split at section boundaries (never inside a clause or table) into parts of about `LONG_DOCUMENT_PART_CHARS`, with the definitions (also from an exhibit) attached to every part. Fields are routed to the parts that mention them (`extract_contract_part.v1`), and the answers are merged: identity terms from the agreement, commercial terms from the latest amendment. Different statements of the same value go to review with every quote. A file that holds several agreements is split into one document per agreement. Above `LONG_DOCUMENT_APPROVAL_PAGES` pages an Admin approves the cost estimate first (**Admin > Approvals**). The samples include a 205-page agreement (waits for approval after `make seed`), a bundle of three agreements, an agreement with a conflicting amendment, and one whose fee is defined in an exhibit.
+- **Embeddings**: `EMBEDDINGS_PROVIDER=auto` uses Voyage (`voyage-3`) when `VOYAGE_API_KEY` is set and the offline hash embedder otherwise (`RERANK_PROVIDER=auto` likewise). Every chunk stores its embedding model; after switching models, **Admin > Search index** re-embeds the chunks in a job.
+- **Eval**: `make eval` includes the chat eval (27 questions by three users, including not-found, not-allowed and the prompt-injection contract; report `docs/eval/chat.md`).
+
+| Action | Admin | Owner | Finance | Viewer |
+| --- | --- | --- | --- | --- |
+| Search and chat (`search:use`, `chat:use`) | yes | yes | yes | yes |
+| Generate summaries (`contracts:summarize`) | yes | yes | yes | yes |
+| Approve long-document costs (`documents:approve`) | yes | | | |
+| Re-embed or rebuild the search index (`search:manage`) | yes | | | |
 
 ## AI configuration
 

@@ -1,0 +1,25 @@
+{
+  "inputHash": "48dc8424fb3c4e3cbb97f5f4c5f40abfb4e2d41e33ab211fa34003337be25739",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": 60,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "tool",
+    "standalone_question": "Which contracts renew in the next 60 days?",
+    "tool_name": "renewals_in_window",
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 451,
+    "outputTokens": 56
+  }
+}

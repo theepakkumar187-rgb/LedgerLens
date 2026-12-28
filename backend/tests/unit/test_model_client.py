@@ -104,6 +104,86 @@ def _overloaded() -> anthropic.APIStatusError:
     )
 
 
+class _FakeStream:
+    def __init__(self, pieces: list[str], final: Any) -> None:
+        self.pieces = pieces
+        self.final = final
+
+    def __enter__(self) -> _FakeStream:
+        return self
+
+    def __exit__(self, *_exc: object) -> None:
+        return None
+
+    def __iter__(self) -> Any:
+        yield SimpleNamespace(type="message_start")
+        for piece in self.pieces:
+            yield SimpleNamespace(
+                type="content_block_delta",
+                delta=SimpleNamespace(type="input_json_delta", partial_json=piece),
+            )
+
+    def get_final_message(self) -> Any:
+        return self.final
+
+
+class _StreamingMessages:
+    def __init__(self, outcomes: list[Any]) -> None:
+        self.outcomes = outcomes
+
+    def stream(self, **_params: Any) -> Any:
+        outcome = self.outcomes.pop(0)
+        if isinstance(outcome, BaseException):
+            raise outcome
+        return outcome
+
+
+def test_anthropic_streaming_reports_the_tool_input_as_it_is_written() -> None:
+    data = {"status": "ok", "echo": "stream"}
+    pieces = ['{"status": "o', 'k", "echo"', ': "str', 'eam"}']
+    messages = _StreamingMessages([_overloaded(), _FakeStream(pieces, _message(data))])
+    provider = AnthropicProvider(
+        "k", client=SimpleNamespace(messages=messages), max_attempts=3, wait_max_seconds=0.01
+    )
+    seen: list[str] = []
+    client = ModelClient(provider, models=MODELS)
+    result = client.complete(
+        load_prompt("health_check", "v1"), {"token": "stream"}, on_partial=seen.append
+    )
+    assert result.data == data
+    assert seen[-1] == "".join(pieces)
+    assert seen == ["".join(pieces[: i + 1]) for i in range(len(pieces))]
+
+
+def test_a_failure_after_streaming_started_is_not_retried() -> None:
+    class Broken(_FakeStream):
+        def __iter__(self) -> Any:
+            yield SimpleNamespace(
+                type="content_block_delta",
+                delta=SimpleNamespace(type="input_json_delta", partial_json='{"st'),
+            )
+            raise _overloaded()
+
+    messages = _StreamingMessages([Broken([], None), _FakeStream([], _message({}))])
+    provider = AnthropicProvider(
+        "k", client=SimpleNamespace(messages=messages), max_attempts=3, wait_max_seconds=0.01
+    )
+    with pytest.raises(ModelError):
+        ModelClient(provider, models=MODELS).complete(
+            load_prompt("health_check", "v1"), {"token": "t"}, on_partial=lambda _: None
+        )
+    assert len(messages.outcomes) == 1  # no second attempt
+
+
+def test_spend_cap_can_be_checked_before_work_starts() -> None:
+    clock = ManualClock(datetime(2026, 12, 28, 12, tzinfo=UTC))
+    provider = AnthropicProvider("k", client=SimpleNamespace(messages=None))
+    capped = ModelClient(provider, models=MODELS, daily_spend_cap=Decimal(0), clock=clock)
+    with pytest.raises(SpendCapReached):
+        capped.ensure_within_spend_cap()
+    ModelClient(FakeProvider(), models=MODELS, daily_spend_cap=Decimal(0)).ensure_within_spend_cap()
+
+
 def test_anthropic_provider_uses_strict_tool_cache_and_retries() -> None:
     messages = _FakeMessages([_overloaded(), _message({"status": "ok", "echo": "t"})])
     provider = AnthropicProvider(

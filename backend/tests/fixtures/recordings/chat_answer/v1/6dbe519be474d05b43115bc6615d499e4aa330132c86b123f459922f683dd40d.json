@@ -1,0 +1,27 @@
+{
+  "inputHash": "6dbe519be474d05b43115bc6615d499e4aa330132c86b123f459922f683dd40d",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The annual fee is GBP 7,800.00, invoiced annually in advance. [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "The annual fee is GBP 7,800.00, invoiced annually in advance.",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 578,
+    "outputTokens": 63
+  }
+}

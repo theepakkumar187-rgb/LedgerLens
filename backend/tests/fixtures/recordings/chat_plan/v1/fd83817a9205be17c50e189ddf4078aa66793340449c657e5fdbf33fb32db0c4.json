@@ -1,0 +1,25 @@
+{
+  "inputHash": "fd83817a9205be17c50e189ddf4078aa66793340449c657e5fdbf33fb32db0c4",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "tool",
+    "standalone_question": "How much have we spent with Atlas?",
+    "tool_name": "spend_by_vendor",
+    "vendor": "Atlas"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 449,
+    "outputTokens": 54
+  }
+}

@@ -14,14 +14,21 @@ from sqlalchemy import text
 from ledgerlens.core.config import Settings, get_settings
 from ledgerlens.core.events import Subscriptions
 from ledgerlens.modules.alerts import service as alerts
+from ledgerlens.modules.contracts.service import SUMMARIZE_JOB_TYPE
 from ledgerlens.modules.documents.service import PROCESS_JOB_TYPE
+from ledgerlens.modules.search.service import REINDEX_JOB_TYPE
 from ledgerlens.worker.consumer import Handler, JobContext
-from ledgerlens.worker.document_pipeline import build_document_handler
+from ledgerlens.worker.document_pipeline import (
+    INDEX_JOB_TYPE,
+    build_document_handler,
+    build_index_handler,
+)
 from ledgerlens.worker.finance_jobs import (
     build_alerts_daily_handler,
     build_alerts_deliver_handler,
 )
 from ledgerlens.worker.scheduler import ScheduleSpec
+from ledgerlens.worker.search_jobs import build_reindex_handler, build_summarize_handler
 
 
 @dataclass
@@ -46,6 +53,9 @@ def build_registry(settings: Settings | None = None) -> Registry:
     registry.handlers[PROCESS_JOB_TYPE] = build_document_handler(settings)
     registry.handlers[alerts.DAILY_JOB_TYPE] = build_alerts_daily_handler(settings)
     registry.handlers[alerts.DELIVER_JOB_TYPE] = build_alerts_deliver_handler(settings)
+    registry.handlers[INDEX_JOB_TYPE] = build_index_handler(settings)
+    registry.handlers[REINDEX_JOB_TYPE] = build_reindex_handler(settings)
+    registry.handlers[SUMMARIZE_JOB_TYPE] = build_summarize_handler(settings)
     registry.schedules.append(
         ScheduleSpec(
             name="idempotency-cleanup",

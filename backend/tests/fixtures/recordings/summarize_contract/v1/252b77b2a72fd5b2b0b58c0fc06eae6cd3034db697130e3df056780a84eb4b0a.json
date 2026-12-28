@@ -1,0 +1,134 @@
+{
+  "inputHash": "252b77b2a72fd5b2b0b58c0fc06eae6cd3034db697130e3df056780a84eb4b0a",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Sentinel Shield Corp. (the \"Supplier\")",
+            "text": "Supplier: Sentinel Shield Corp.."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 September 2025",
+            "text": "Starts on 2025-09-01."
+          },
+          {
+            "page": 1,
+            "quote": "ends on 31 August 2026",
+            "text": "Ends on 2026-08-31."
+          },
+          {
+            "page": 1,
+            "quote": "renews automatically for successive periods of twelve (12) months",
+            "text": "Renews automatically: true."
+          },
+          {
+            "page": 1,
+            "quote": "at least thirty (30) days before the end of the then-current term",
+            "text": "Notice period in days: 30."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The annual fee is USD 18,900.00",
+            "text": "Annual value: USD 18,900.00."
+          },
+          {
+            "page": 1,
+            "quote": "Invoices are payable within thirty (30) days of the invoice date",
+            "text": "Invoices are payable within days: 30."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The Supplier shall respond to critical security alerts within fifteen (15) minutes.",
+            "text": "Service Levels: The Supplier shall respond to critical security alerts within fifteen (15) minutes."
+          },
+          {
+            "page": 1,
+            "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement.",
+            "text": "Confidentiality: Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+          },
+          {
+            "page": 2,
+            "quote": "The Supplier shall process Customer Personal Data only on the documented instructions of the Customer.",
+            "text": "Data Protection: The Supplier shall process Customer Personal Data only on the documented instructions of the Customer."
+          }
+        ]
+      },
+      {
+        "key": "risks",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "Each party's total aggregate liability under this Agreement is limited to the fees paid in the previous twelve (12) months.",
+            "text": "Limitation of Liability: Each party's total aggregate liability under this Agreement is limited to the fees paid in the previous twelve (12) months."
+          },
+          {
+            "page": 2,
+            "quote": "The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights.",
+            "text": "Indemnities: The Supplier shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+          },
+          {
+            "page": 2,
+            "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days.",
+            "text": "Termination: Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+          },
+          {
+            "page": 2,
+            "quote": "Neither party may assign this Agreement without the prior written consent of the other party.",
+            "text": "Assignment: Neither party may assign this Agreement without the prior written consent of the other party."
+          }
+        ]
+      },
+      {
+        "key": "notable_clauses",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of the State of Delaware",
+            "text": "Governing law: the State of Delaware."
+          },
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of the State of Delaware.",
+            "text": "Governing Law: This Agreement is governed by the laws of the State of Delaware."
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1624,
+    "outputTokens": 851
+  }
+}

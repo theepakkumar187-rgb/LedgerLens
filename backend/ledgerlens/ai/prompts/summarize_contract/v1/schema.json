@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "properties": {
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": ["parties", "term_and_renewal", "money", "obligations", "risks", "notable_clauses"]
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": { "type": "string" },
+                "page": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+                "quote": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              },
+              "required": ["text", "page", "quote"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["key", "lines"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["sections"],
+  "additionalProperties": false
+}

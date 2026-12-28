@@ -1,0 +1,134 @@
+{
+  "inputHash": "d102f9352c7090172708e0d246705cb40fa30e503bdd262cf51c92b3ae61d56e",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Harbourside Properties LLP (the \"Landlord\")",
+            "text": "Supplier: Harbourside Properties LLP."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 October 2021",
+            "text": "Starts on 2021-10-01."
+          },
+          {
+            "page": 1,
+            "quote": "ends on 30 September 2031",
+            "text": "Ends on 2031-09-30."
+          },
+          {
+            "page": 1,
+            "quote": "This Agreement does not renew automatically",
+            "text": "Renews automatically: false."
+          },
+          {
+            "page": 1,
+            "quote": "not less than one hundred and eighty (180) days' written notice before the end of the term",
+            "text": "Notice period in days: 180."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The annual rent is GBP 186,000.00",
+            "text": "Annual value: GBP 186,000.00."
+          },
+          {
+            "page": 1,
+            "quote": "Invoices are payable within fourteen (14) days of the invoice date",
+            "text": "Invoices are payable within days: 14."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement.",
+            "text": "Confidentiality: Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+          },
+          {
+            "page": 2,
+            "quote": "The Landlord shall process Customer Personal Data only on the documented instructions of the Customer.",
+            "text": "Data Protection: The Landlord shall process Customer Personal Data only on the documented instructions of the Customer."
+          }
+        ]
+      },
+      {
+        "key": "risks",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The rent is reviewed on the fifth anniversary of the Effective Date in line with the Consumer Prices Index.",
+            "text": "Rent Review: The rent is reviewed on the fifth anniversary of the Effective Date in line with the Consumer Prices Index."
+          },
+          {
+            "page": 2,
+            "quote": "Each party's total aggregate liability under this Agreement is limited to the annual rent.",
+            "text": "Limitation of Liability: Each party's total aggregate liability under this Agreement is limited to the annual rent."
+          },
+          {
+            "page": 2,
+            "quote": "The Landlord shall indemnify the Customer against third-party claims that the services infringe intellectual property rights.",
+            "text": "Indemnities: The Landlord shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+          },
+          {
+            "page": 2,
+            "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days.",
+            "text": "Termination: Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+          },
+          {
+            "page": 2,
+            "quote": "Neither party may assign this Agreement without the prior written consent of the other party.",
+            "text": "Assignment: Neither party may assign this Agreement without the prior written consent of the other party."
+          }
+        ]
+      },
+      {
+        "key": "notable_clauses",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of England and Wales",
+            "text": "Governing law: England and Wales."
+          },
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of England and Wales.",
+            "text": "Governing Law: This Agreement is governed by the laws of England and Wales."
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1632,
+    "outputTokens": 847
+  }
+}

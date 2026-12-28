@@ -1,0 +1,25 @@
+{
+  "inputHash": "51ede6ffb12a554ccefe4fe9cb0efc3266d19f3f1b1d04c84a8c5fba1534bdaf",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "What is the notice period of the Atlas hardware maintenance agreement?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 458,
+    "outputTokens": 60
+  }
+}

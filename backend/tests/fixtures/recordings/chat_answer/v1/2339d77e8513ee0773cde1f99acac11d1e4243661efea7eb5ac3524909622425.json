@@ -1,0 +1,27 @@
+{
+  "inputHash": "2339d77e8513ee0773cde1f99acac11d1e4243661efea7eb5ac3524909622425",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: This Agreement is governed by the laws of Germany [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 2,
+        "quote": "This Agreement is governed by the laws of Germany",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 4998,
+    "outputTokens": 62
+  }
+}

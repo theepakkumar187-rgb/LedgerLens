@@ -492,6 +492,78 @@ def list_history(contract_id: uuid.UUID, uow: UoW) -> HistoryList:
     )
 
 
+# --------------------------------------------------------------------------- summaries
+
+
+class SummaryLineOut(ApiModel):
+    text: str
+    page: int | None
+    quote: str | None
+    verified: bool = Field(description="The quote was found on the page (faithfulness check)")
+    bbox: SourceBoxOut | None
+
+
+class SummarySectionOut(ApiModel):
+    key: str
+    label: str
+    lines: list[SummaryLineOut]
+
+
+class SummaryOut(ApiModel):
+    id: uuid.UUID
+    contract_id: uuid.UUID
+    status: str = Field(description="ready, or needs_review when too few quotes were verified")
+    source: str = Field(description="model, or offline (built from verified values)")
+    sections: list[SummarySectionOut]
+    faithfulness: float | None
+    verified_lines: int
+    total_lines: int
+    truncated: bool
+    model_id: str | None
+    prompt_version: str | None
+    generated_at: datetime
+
+
+class SummaryRequested(ApiModel):
+    job_id: uuid.UUID
+
+
+@router.get(
+    "/contracts/{contract_id}/summary",
+    dependencies=[require_permission("contracts:read")],
+    summary="The latest page-cited summary of the contract",
+    responses={404: {"description": "No summary yet"}},
+)
+def get_summary(contract_id: uuid.UUID, uow: UoW) -> SummaryOut:
+    s = contracts.latest_summary(uow.conn, contract_id, _today())
+    return SummaryOut(
+        id=s.id,
+        contract_id=s.contract_id,
+        status=s.status,
+        source=s.source,
+        sections=[SummarySectionOut.model_validate(x) for x in s.sections],
+        faithfulness=float(s.faithfulness) if s.faithfulness is not None else None,
+        verified_lines=s.verified_lines,
+        total_lines=s.total_lines,
+        truncated=s.truncated,
+        model_id=s.model_id,
+        prompt_version=s.prompt_version,
+        generated_at=s.generated_at,
+    )
+
+
+@router.post(
+    "/contracts/{contract_id}/summaries",
+    status_code=202,
+    dependencies=[require_permission("contracts:summarize")],
+    summary="Generate a new summary (runs in a job)",
+)
+def request_summary(contract_id: uuid.UUID, uow: UoW, response: Response) -> SummaryRequested:
+    job_id = contracts.request_summary(uow, contract_id)
+    response.headers["Location"] = f"/api/v1/jobs/{job_id}"
+    return SummaryRequested(job_id=job_id)
+
+
 # --------------------------------------------------------------------------- review queue
 
 

@@ -1,0 +1,134 @@
+{
+  "inputHash": "b7457dca8550f93ecb4cd79c4f12a363326ddbe06247a9f2e56921358ae34095",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "summarize_contract",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "sections": [
+      {
+        "key": "parties",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "Corelink Networks Inc. (the \"Provider\")",
+            "text": "Supplier: Corelink Networks Inc.."
+          },
+          {
+            "page": 1,
+            "quote": "Northwind Holdings Ltd (the \"Customer\")",
+            "text": "Customer: Northwind Holdings Ltd."
+          }
+        ]
+      },
+      {
+        "key": "term_and_renewal",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "takes effect on 1 February 2022",
+            "text": "Starts on 2022-02-01."
+          },
+          {
+            "page": 1,
+            "quote": "ends on 31 January 2025",
+            "text": "Ends on 2025-01-31."
+          },
+          {
+            "page": 1,
+            "quote": "This Agreement does not renew automatically",
+            "text": "Renews automatically: false."
+          },
+          {
+            "page": 1,
+            "quote": "not less than sixty (60) days' written notice before the end of the term",
+            "text": "Notice period in days: 60."
+          }
+        ]
+      },
+      {
+        "key": "money",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The annual fee is USD 132,000.00",
+            "text": "Annual value: USD 132,000.00."
+          },
+          {
+            "page": 1,
+            "quote": "Invoices are payable within forty-five (45) days of the invoice date",
+            "text": "Invoices are payable within days: 45."
+          }
+        ]
+      },
+      {
+        "key": "obligations",
+        "lines": [
+          {
+            "page": 1,
+            "quote": "The Provider shall restore Priority 1 incidents within four (4) hours.",
+            "text": "Service Levels: The Provider shall restore Priority 1 incidents within four (4) hours."
+          },
+          {
+            "page": 1,
+            "quote": "Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement.",
+            "text": "Confidentiality: Each party shall keep the other party's Confidential Information secret and use it only to perform this Agreement."
+          },
+          {
+            "page": 2,
+            "quote": "The Provider shall process Customer Personal Data only on the documented instructions of the Customer.",
+            "text": "Data Protection: The Provider shall process Customer Personal Data only on the documented instructions of the Customer."
+          }
+        ]
+      },
+      {
+        "key": "risks",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "Each party's total aggregate liability under this Agreement is limited to USD 250,000.00.",
+            "text": "Limitation of Liability: Each party's total aggregate liability under this Agreement is limited to USD 250,000.00."
+          },
+          {
+            "page": 2,
+            "quote": "The Provider shall indemnify the Customer against third-party claims that the services infringe intellectual property rights.",
+            "text": "Indemnities: The Provider shall indemnify the Customer against third-party claims that the services infringe intellectual property rights."
+          },
+          {
+            "page": 2,
+            "quote": "Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days.",
+            "text": "Termination: Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days."
+          },
+          {
+            "page": 2,
+            "quote": "Neither party may assign this Agreement without the prior written consent of the other party.",
+            "text": "Assignment: Neither party may assign this Agreement without the prior written consent of the other party."
+          }
+        ]
+      },
+      {
+        "key": "notable_clauses",
+        "lines": [
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of the State of New York",
+            "text": "Governing law: the State of New York."
+          },
+          {
+            "page": 2,
+            "quote": "This Agreement is governed by the laws of the State of New York.",
+            "text": "Governing Law: This Agreement is governed by the laws of the State of New York."
+          }
+        ]
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1625,
+    "outputTokens": 826
+  }
+}

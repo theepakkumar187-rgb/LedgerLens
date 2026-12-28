@@ -74,7 +74,8 @@ migrate: ## Apply database migrations
 .PHONY: seed
 seed: samples ## Load synthetic seed data (users, vendors, budget, rules, sample contracts and invoices) and process it
 	@if [ -f backend/ledgerlens/seed.py ]; then \
-		$(BACKEND) $(UV) run python -m ledgerlens.seed && $(UV) run python -m ledgerlens.worker --once; \
+		$(BACKEND) $(UV) run python -m ledgerlens.seed && $(UV) run python -m ledgerlens.worker --once \
+			&& $(UV) run python -m ledgerlens.seed --summaries && $(UV) run python -m ledgerlens.worker --once; \
 	else echo "seed: no seed data yet (added in the Skeleton phase)"; fi
 
 .PHONY: samples
@@ -83,8 +84,9 @@ samples: ## Generate synthetic sample documents into samples/out (deterministic)
 	else echo "samples: generator not written yet (Phase 2)"; fi
 
 .PHONY: record-samples
-record-samples: samples ## Re-author synthetic recordings for the samples (no key needed)
+record-samples: samples ## Re-author synthetic recordings for the samples (no key needed; chat eval needs `make up`)
 	$(BACKEND) $(UV) run python -m ledgerlens.devtools.record_samples
+	$(BACKEND) MODEL_PROVIDER=recorded CHAT_EVAL_RECORD=synthetic $(UV) run pytest -m eval tests/eval/test_chat_eval.py -q
 
 .PHONY: lint
 lint: lint-backend lint-web ## Run all linters and type checks

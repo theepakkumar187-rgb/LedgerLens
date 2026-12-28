@@ -3,6 +3,7 @@ import { notifications } from '@mantine/notifications';
 import {
   IconAlertTriangle,
   IconChecklist,
+  IconFileDescription,
   IconFileText,
   IconHistory,
   IconListDetails,
@@ -32,14 +33,17 @@ import {
   useVersions,
   type Clause,
   type ContractField,
+  type SourceBox,
 } from './api';
+import { parseHighlight } from '../search/api';
 import { ClausesPanel, HistoryPanel, VersionTimeline } from './components/ContractTabs';
 import { FieldsPanel } from './components/FieldsPanel';
 import { PdfViewer, type PdfHighlight } from './components/PdfViewer';
 import { RenewalBadge } from './components/RenewalBadge';
+import { SummaryPanel } from './components/SummaryPanel';
 import { CONTRACT_TYPE_LABELS, DOCUMENT_KIND_LABELS } from './format';
 
-const TABS = ['fields', 'clauses', 'versions', 'history'] as const;
+const TABS = ['fields', 'summary', 'clauses', 'versions', 'history'] as const;
 type TabKey = (typeof TABS)[number];
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
@@ -84,6 +88,22 @@ export function ContractDetailPage() {
     setHighlight(null);
     setEditing(null);
   }, [contractId]);
+
+  // Deep link from search and chat: ?page=<n>&hl=<box> opens the page with the passage marked.
+  const pageParam = search.get('page');
+  const hlParam = search.get('hl');
+  useEffect(() => {
+    const requested = Number(pageParam);
+    if (!pageParam || !Number.isFinite(requested) || requested < 1) return;
+    setPage(requested);
+    const box = parseHighlight(hlParam);
+    setHighlight(box ? { page: requested, bbox: box, label: 'the passage' } : null);
+  }, [pageParam, hlParam, contractId]);
+
+  function showQuote(page: number, bbox: SourceBox | null, label: string) {
+    setPage(page);
+    setHighlight(bbox ? { page, bbox, label } : null);
+  }
 
   // Deep link from the review queue: ?field=<name> selects the field and shows its source.
   useEffect(() => {
@@ -265,6 +285,9 @@ export function ContractDetailPage() {
               <Tabs.Tab value="fields" leftSection={<IconListDetails size={14} aria-hidden />}>
                 Key terms
               </Tabs.Tab>
+              <Tabs.Tab value="summary" leftSection={<IconFileDescription size={14} aria-hidden />}>
+                Summary
+              </Tabs.Tab>
               <Tabs.Tab value="clauses" leftSection={<IconFileText size={14} aria-hidden />}>
                 Clauses
               </Tabs.Tab>
@@ -299,6 +322,7 @@ export function ContractDetailPage() {
                     void fields.refetch();
                   }}
                   onOpenVersion={(id) => navigate(`/contracts/${id}`)}
+                  onShowQuote={showQuote}
                   onSave={(field, value, reason) =>
                     update.mutate(
                       { contractId, field, value, reason },
@@ -342,6 +366,13 @@ export function ContractDetailPage() {
                   }}
                 />
               )}
+            </Tabs.Panel>
+            <Tabs.Panel value="summary">
+              <SummaryPanel
+                contractId={contractId}
+                canGenerate={can('contracts:summarize')}
+                onShowSource={showQuote}
+              />
             </Tabs.Panel>
             <Tabs.Panel value="clauses">
               <ClausesPanel

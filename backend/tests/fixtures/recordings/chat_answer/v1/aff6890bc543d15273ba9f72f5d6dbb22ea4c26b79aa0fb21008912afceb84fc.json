@@ -1,0 +1,27 @@
+{
+  "inputHash": "aff6890bc543d15273ba9f72f5d6dbb22ea4c26b79aa0fb21008912afceb84fc",
+  "modelId": "claude-sonnet-4-5-20250929",
+  "promptName": "chat_answer",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-sonnet-4-5-20250929",
+  "response": {
+    "answer": "The document says: Each party's total aggregate liability under this Agreement is limited to EUR 150,000.00. [S1]",
+    "answer_type": "answered",
+    "citations": [
+      {
+        "page": 1,
+        "quote": "Each party's total aggregate liability under this Agreement is limited to EUR 150,000.00.",
+        "source": "S1"
+      }
+    ],
+    "clarifying_question": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 6086,
+    "outputTokens": 82
+  }
+}

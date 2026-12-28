@@ -68,3 +68,9 @@ def extract_invoice_inputs(pages: Sequence[PageLike], *, max_chars: int) -> Prom
     """Inputs of `extract_invoice.v1`: every page up to `max_chars`."""
     blocks, truncated = _blocks(pages, max_chars)
     return PromptInputs({}, blocks, truncated)
+
+
+def summary_inputs(pages: Sequence[PageLike], *, title: str, max_chars: int) -> PromptInputs:
+    """Inputs of `summarize_contract.v1`: every page up to `max_chars`."""
+    blocks, truncated = _blocks(pages, max_chars)
+    return PromptInputs({"document_title": title}, blocks, truncated)

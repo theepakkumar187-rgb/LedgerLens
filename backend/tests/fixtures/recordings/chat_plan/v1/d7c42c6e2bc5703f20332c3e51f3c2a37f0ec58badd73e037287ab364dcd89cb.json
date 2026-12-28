@@ -1,0 +1,25 @@
+{
+  "inputHash": "d7c42c6e2bc5703f20332c3e51f3c2a37f0ec58badd73e037287ab364dcd89cb",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "chat_plan",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "clarifying_question": null,
+    "days": null,
+    "department_code": null,
+    "fiscal_year": null,
+    "route": "retrieval",
+    "standalone_question": "What is the annual fee for the Atlas hardware maintenance agreement?",
+    "tool_name": null,
+    "vendor": null
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 458,
+    "outputTokens": 60
+  }
+}

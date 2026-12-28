@@ -1,0 +1,24 @@
+{
+  "inputHash": "f63b01699fbef60f47674df27a634dbc876c291f57eef70eb8b8c90fbdda2579",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": "services",
+    "document_kind": "agreement",
+    "document_type": "contract",
+    "evidence_page": 1,
+    "evidence_quote": "CATERING SERVICES AGREEMENT",
+    "language": "en",
+    "title": "Catering Services Agreement"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 1491,
+    "outputTokens": 53
+  }
+}

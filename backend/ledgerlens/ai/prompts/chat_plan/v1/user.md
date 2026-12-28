@@ -1,0 +1,3 @@
+New question: {{question}}
+
+{{documents}}

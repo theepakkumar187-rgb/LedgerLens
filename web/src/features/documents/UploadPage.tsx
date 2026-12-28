@@ -41,7 +41,15 @@ import {
 } from './api';
 
 type ItemStatus =
-  'uploading' | 'queued' | 'processing' | 'done' | 'review' | 'rejected' | 'failed' | 'duplicate';
+  | 'uploading'
+  | 'queued'
+  | 'processing'
+  | 'done'
+  | 'review'
+  | 'awaiting'
+  | 'rejected'
+  | 'failed'
+  | 'duplicate';
 
 interface UploadItem {
   key: string;
@@ -59,6 +67,7 @@ const STATUS_VIEW: Record<ItemStatus, { status: string; label: string }> = {
   processing: { status: 'processing', label: 'Processing' },
   done: { status: 'succeeded', label: 'Done' },
   review: { status: 'pending_review', label: 'Needs review' },
+  awaiting: { status: 'on_hold', label: 'Awaiting approval' },
   rejected: { status: 'rejected', label: 'Rejected' },
   failed: { status: 'failed', label: 'Failed' },
   duplicate: { status: 'on_hold', label: 'Already uploaded' },
@@ -84,6 +93,15 @@ function outcome(document: DocumentDetail): Pick<UploadItem, 'status' | 'message
       };
     case 'needs_review':
       return { status: 'review', message, contractId: document.contractId };
+    case 'awaiting_approval': {
+      const estimate = document.costEstimate;
+      return {
+        status: 'awaiting',
+        message: estimate
+          ? `A long document (${estimate.pages} pages, ${estimate.parts} parts). An Admin must approve the estimated model cost of USD ${Number(estimate.costUsd).toFixed(2)} before it is read.`
+          : 'An Admin must approve the processing cost first.',
+      };
+    }
     case 'rejected':
       return { status: 'rejected', message };
     case 'failed':
@@ -122,7 +140,7 @@ export function UploadPage() {
     controllers.current.add(controller);
     const onJob = (job: Job) => {
       const total = job.progress.total || 10;
-      const step = STEP_LABELS[job.progress.message] ?? 'Processing';
+      const step = STEP_LABELS[job.progress.message] ?? (job.progress.message || 'Processing');
       if (job.status === 'running' || (job.status === 'queued' && job.attempts > 0)) {
         patch(key, {
           status: 'processing',
