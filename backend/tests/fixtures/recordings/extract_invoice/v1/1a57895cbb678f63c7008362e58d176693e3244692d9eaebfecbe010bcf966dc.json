@@ -1,0 +1,70 @@
+{
+  "inputHash": "1a57895cbb678f63c7008362e58d176693e3244692d9eaebfecbe010bcf966dc",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "QX-LIC-2023-044",
+    "currency": "EUR",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-09-18",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "QUANTIX GMBH"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260014"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 19 August 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total EUR 6,664.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-BI-03"
+      }
+    ],
+    "invoice_date": "2026-08-19",
+    "invoice_number": "INV-20260014",
+    "lines": [
+      {
+        "amount": "5600.00",
+        "description": "Quantix consulting days",
+        "quantity": "4",
+        "unit_price": "1400.00"
+      }
+    ],
+    "project_code": "PRJ-BI-03",
+    "purchase_order": null,
+    "subtotal": "5600.00",
+    "tax": "1064.00",
+    "total": "6664.00",
+    "vendor_name": "Quantix GmbH"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 549,
+    "outputTokens": 222
+  }
+}

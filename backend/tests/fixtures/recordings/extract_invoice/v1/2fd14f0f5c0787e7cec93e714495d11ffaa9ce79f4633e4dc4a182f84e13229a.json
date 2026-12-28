@@ -1,0 +1,65 @@
+{
+  "inputHash": "2fd14f0f5c0787e7cec93e714495d11ffaa9ce79f4633e4dc4a182f84e13229a",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "BW-MSA-2024-001",
+    "currency": "EUR",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-12-22",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "BRIGHTWAVE SOFTWARE LTD"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260017"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 22 November 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total EUR 3,808.00"
+      }
+    ],
+    "invoice_date": "2026-11-22",
+    "invoice_number": "INV-20260017",
+    "lines": [
+      {
+        "amount": "3200.00",
+        "description": "CRM training workshop",
+        "quantity": "1",
+        "unit_price": "3200.00"
+      }
+    ],
+    "project_code": null,
+    "purchase_order": null,
+    "subtotal": "3200.00",
+    "tax": "608.00",
+    "total": "3808.00",
+    "vendor_name": "Brightwave Software Ltd"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 545,
+    "outputTokens": 207
+  }
+}

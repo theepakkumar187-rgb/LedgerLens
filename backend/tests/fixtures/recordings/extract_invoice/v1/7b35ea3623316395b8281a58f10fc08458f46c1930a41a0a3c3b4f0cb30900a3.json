@@ -1,0 +1,70 @@
+{
+  "inputHash": "7b35ea3623316395b8281a58f10fc08458f46c1930a41a0a3c3b4f0cb30900a3",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "AD-MNT-2024-210",
+    "currency": "GBP",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-05-24",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "ATLAS DATA SYSTEMS LTD"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260019"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 24 April 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total GBP 57,600.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-DC-02"
+      }
+    ],
+    "invoice_date": "2026-04-24",
+    "invoice_number": "INV-20260019",
+    "lines": [
+      {
+        "amount": "48000.00",
+        "description": "Storage array replacement",
+        "quantity": "1",
+        "unit_price": "48000.00"
+      }
+    ],
+    "project_code": "PRJ-DC-02",
+    "purchase_order": null,
+    "subtotal": "48000.00",
+    "tax": "9600.00",
+    "total": "57600.00",
+    "vendor_name": "Atlas Data Systems Ltd"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 552,
+    "outputTokens": 229
+  }
+}

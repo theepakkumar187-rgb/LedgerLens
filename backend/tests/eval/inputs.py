@@ -2,18 +2,33 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 from ledgerlens.ai.extraction import extract_pdf
-from ledgerlens.ai.extraction.blocks import classify_inputs, extract_contract_inputs
+from ledgerlens.ai.extraction.blocks import (
+    classify_inputs,
+    extract_contract_inputs,
+    extract_invoice_inputs,
+)
 from ledgerlens.ai.extraction.ocr import NullOcr
-from ledgerlens.ai.prompts import DocumentBlock
-from ledgerlens.core.config import Settings
+from ledgerlens.ai.model_client import ModelClient
+from ledgerlens.ai.prompts import DocumentBlock, load_prompt
+from ledgerlens.core.config import REPO_ROOT, Settings
+from ledgerlens.devtools.sample_finance import sample_ranking
 from tests.conftest import sample_bytes
+
+ANSWER_KEY = REPO_ROOT / "samples" / "answer_key.json"
+
+
+def answer_key() -> dict[str, Any]:
+    data: dict[str, Any] = json.loads(Path(ANSWER_KEY).read_text(encoding="utf-8"))
+    return data
 
 
 def case_inputs(
-    case: dict[str, Any], settings: Settings
+    case: dict[str, Any], settings: Settings, client: ModelClient | None = None
 ) -> tuple[dict[str, str], list[DocumentBlock]]:
     sample = case.get("sample")
     if not sample:
@@ -21,6 +36,18 @@ def case_inputs(
     pages = extract_pdf(sample_bytes(sample["file"]), ocr=NullOcr()).pages
     if sample["inputs"] == "classify":
         inputs = classify_inputs(pages)
+    elif sample["inputs"] in ("extract_invoice", "match_allocation"):
+        inputs = extract_invoice_inputs(pages, max_chars=settings.extraction_max_chars)
+        if sample["inputs"] == "match_allocation":
+            if client is None:
+                raise ValueError("match_allocation cases need a model client")
+            extracted = client.complete(
+                load_prompt("extract_invoice", "v1"), inputs.variables, inputs.documents
+            )
+            key = answer_key()
+            entry = next(e for e in key["invoices"] if e["file"] == sample["file"])
+            ranking = sample_ranking(key, entry, extracted.data, settings.fiscal_year_start_month)
+            return ranking.variables, ranking.documents
     else:
         inputs = extract_contract_inputs(
             pages,

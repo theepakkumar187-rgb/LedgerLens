@@ -106,6 +106,27 @@ class Settings(BaseSettings):
     # flagged; long-document handling arrives with search and chat).
     extraction_max_chars: int = 150_000
 
+    # Finance: fiscal years are named after the calendar year they end in (start month 4 means
+    # FY2027 runs from 1 April 2026 to 31 March 2027).
+    fiscal_year_start_month: int = Field(default=4, ge=1, le=12)
+    # Allocations at or above this computed confidence, within budget, post without a person.
+    allocation_auto_confirm_threshold: Decimal = Decimal("0.90")
+    bulk_max_items: int = 500
+    # Bulk requests running at the same time per API process (429 above it).
+    bulk_max_concurrent: int = 2
+
+    # Alerts and notifications
+    alerts_max_rules: int = 25
+    holiday_calendar: str = "GB"
+    # file writes .eml files (local default), smtp sends to Mailpit or a relay, log only logs ids.
+    mail_backend: Literal["file", "smtp", "log"] = "file"
+    mail_file_path: str = ".local/mail"
+    mail_smtp_host: str = "localhost"
+    mail_smtp_port: int = 1025
+    mail_from: str = "ledgerlens@example.com"
+    # Teams messages are logged until a webhook connector is configured (Phase 7).
+    teams_backend: Literal["log"] = "log"
+
     # Worker
     worker_poll_interval_seconds: float = 1.0
     worker_lease_seconds: int = 300

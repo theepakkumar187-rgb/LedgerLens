@@ -22,7 +22,7 @@ from pydantic.alias_generators import to_camel
 from sqlalchemy import Connection
 
 from ledgerlens.core.audit import write_access, write_audit
-from ledgerlens.core.auth.principal import Principal
+from ledgerlens.core.auth.principal import Principal, system_principal
 from ledgerlens.core.authz import authenticate_request
 from ledgerlens.core.db import Database
 from ledgerlens.core.errors import BadRequest, PreconditionFailed, PreconditionRequired
@@ -43,6 +43,18 @@ class ApiModel(BaseModel):
     )
 
 
+class OpenApiModel(ApiModel):
+    """For JSON shapes that may carry extra keys (problem extensions, delivery details)."""
+
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        validate_by_name=True,
+        validate_by_alias=True,
+        serialize_by_alias=True,
+        extra="allow",
+    )
+
+
 class MoneyModel(ApiModel):
     amount: str = Field(pattern=r"^-?\d{1,15}(\.\d{1,4})?$", examples=["1234.5000"])
     currency: str = Field(pattern=r"^[A-Z]{3}$", examples=["EUR"])
@@ -56,6 +68,16 @@ class UnitOfWork:
     trace_id: str | None
     audit_ids: list[uuid.UUID] = field(default_factory=list)
 
+    @classmethod
+    def system(cls, conn: Connection) -> UnitOfWork:
+        """A unit of work for seeds, imports and worker steps (no user; audit actor is null)."""
+        return cls(conn=conn, principal=system_principal(), request_id=None, trace_id=None)
+
+    @property
+    def actor_id(self) -> uuid.UUID | None:
+        """The acting user for created_by/updated_by columns; None for the system."""
+        return None if self.principal.is_system else self.principal.user_id
+
     def audit(
         self,
         action: str,
@@ -68,7 +90,7 @@ class UnitOfWork:
     ) -> uuid.UUID:
         audit_id = write_audit(
             self.conn,
-            actor_user_id=self.principal.user_id,
+            actor_user_id=self.actor_id,
             action=action,
             entity_type=entity_type,
             entity_id=entity_id,
@@ -92,7 +114,7 @@ class UnitOfWork:
     ) -> uuid.UUID:
         return write_access(
             self.conn,
-            user_id=self.principal.user_id,
+            user_id=self.actor_id,
             action=action,
             resource_type=resource_type,
             resource_id=resource_id,
@@ -115,7 +137,7 @@ class UnitOfWork:
             aggregate_type=aggregate_type,
             aggregate_id=aggregate_id,
             payload=payload,
-            actor_user_id=self.principal.user_id,
+            actor_user_id=self.actor_id,
             request_id=self.request_id,
         )
 
@@ -192,3 +214,20 @@ def decode_cursor(cursor: str | None) -> dict[str, Any] | None:
     if not isinstance(data, dict):
         raise BadRequest("invalid cursor", code="pagination.invalid_cursor")
     return data
+
+
+def decode_position(cursor: str | None) -> tuple[str, uuid.UUID] | None:
+    """A (sort key, id) keyset position from a cursor made by `encode_position`."""
+    position = decode_cursor(cursor)
+    if position is None:
+        return None
+    try:
+        return str(position["k"]), uuid.UUID(str(position["id"]))
+    except (KeyError, ValueError) as exc:
+        raise BadRequest("invalid cursor", code="pagination.invalid_cursor") from exc
+
+
+def encode_position(position: tuple[str, uuid.UUID] | None) -> str | None:
+    if position is None:
+        return None
+    return encode_cursor({"k": position[0], "id": str(position[1])})

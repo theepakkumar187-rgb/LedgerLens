@@ -1,3 +1,4 @@
+export { ChartCard, type ChartCardProps, type ChartTable } from './ChartCard';
 export { ConfidenceBadge } from './ConfidenceBadge';
 export { ConfirmDialog } from './ConfirmDialog';
 export {
@@ -10,6 +11,7 @@ export {
 export { useCursorPagination } from './DataTable/useCursorPagination';
 export { DateText } from './DateText';
 export { EmptyState } from './EmptyState';
+export { KpiCard, type KpiCardProps } from './KpiCard';
 export { MoneyText, type Money } from './MoneyText';
 export { PageHeader } from './PageHeader';
 export { ProblemAlert } from './ProblemAlert';

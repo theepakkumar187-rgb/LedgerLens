@@ -1,0 +1,70 @@
+{
+  "inputHash": "768aff321eecbe027cd4a0f1ba98381c69ab57a3095ddfcda67220f88c2e5889",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "CL-SVC-2022-117",
+    "currency": "USD",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-07-17",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "CORELINK NETWORKS"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260012"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 17 June 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total USD 9,600.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-WAN-07"
+      }
+    ],
+    "invoice_date": "2026-06-17",
+    "invoice_number": "INV-20260012",
+    "lines": [
+      {
+        "amount": "9600.00",
+        "description": "Managed WAN, monthly",
+        "quantity": "1",
+        "unit_price": "9600.00"
+      }
+    ],
+    "project_code": "PRJ-WAN-07",
+    "purchase_order": null,
+    "subtotal": "9600.00",
+    "tax": "0.00",
+    "total": "9600.00",
+    "vendor_name": "CoreLink Networks"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 547,
+    "outputTokens": 223
+  }
+}

@@ -1,0 +1,40 @@
+.card {
+  border-left: 3px solid var(--mantine-color-default-border);
+  transition: box-shadow 120ms ease;
+}
+
+.card[data-tone='warning'] {
+  border-left-color: var(--mantine-color-yellow-6);
+}
+
+.card[data-tone='danger'] {
+  border-left-color: var(--mantine-color-red-6);
+}
+
+.card[data-tone='success'] {
+  border-left-color: var(--mantine-color-teal-6);
+}
+
+.card:has(.link:hover) {
+  box-shadow: var(--mantine-shadow-sm);
+}
+
+.link {
+  display: block;
+  width: 100%;
+  border-radius: var(--mantine-radius-sm);
+  color: inherit;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 4px;
+}
+
+.label {
+  letter-spacing: 0.4px;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}

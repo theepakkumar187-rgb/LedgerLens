@@ -437,7 +437,8 @@ class DocumentSteps:
         "layout": 1,
         "dedupe": 1,
         "sections": 1,
-        "classify": 1,
+        # v2: invoices continue into the invoice steps instead of stopping here.
+        "classify": 2,
     }
 
     def __init__(
@@ -672,8 +673,8 @@ class DocumentSteps:
             "contractType": data.get("contract_type"),
             "documentKind": data.get("document_kind"),
         }
-        if data["document_type"] != "contract":
-            # Invoices and other documents are kept; their modules pick them up later.
+        if data["document_type"] not in ("contract", "invoice"):
+            # Purchase orders and other documents are kept as processed documents.
             return output | self._stop(document, "processed", f"classified_{data['document_type']}")
         return output
 

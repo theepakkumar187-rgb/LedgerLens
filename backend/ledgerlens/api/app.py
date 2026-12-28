@@ -26,8 +26,14 @@ from ledgerlens.core.logging import configure_logging
 from ledgerlens.core.ratelimit import RateLimiter
 from ledgerlens.core.storage import ObjectStore, build_object_store
 from ledgerlens.core.telemetry import configure_tracing
+from ledgerlens.modules.alerts import api as alerts_api
+from ledgerlens.modules.allocations import api as allocations_api
+from ledgerlens.modules.budget import api as budget_api
 from ledgerlens.modules.contracts import api as contracts_api
+from ledgerlens.modules.dashboard import api as dashboard_api
 from ledgerlens.modules.documents import api as documents_api
+from ledgerlens.modules.invoices import api as invoices_api
+from ledgerlens.modules.vendors import api as vendors_api
 
 
 def _build_verifier(settings: Settings, mock_jwks: dict[str, object] | None) -> TokenVerifier:
@@ -94,6 +100,12 @@ def create_app(
     app.include_router(jobs.router)
     app.include_router(documents_api.router)
     app.include_router(contracts_api.router)
+    app.include_router(vendors_api.router)
+    app.include_router(budget_api.router)
+    app.include_router(invoices_api.router)
+    app.include_router(allocations_api.router)
+    app.include_router(alerts_api.router)
+    app.include_router(dashboard_api.router)
     for router in extra_routers:
         app.include_router(router)
 

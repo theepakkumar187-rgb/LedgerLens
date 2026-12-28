@@ -46,3 +46,25 @@ class Principal:
             department_ids=self.department_ids,
             all_departments=self.all_departments,
         )
+
+    @property
+    def is_system(self) -> bool:
+        return self.subject == SYSTEM_SUBJECT
+
+
+SYSTEM_SUBJECT = "system"
+SYSTEM_USER_ID = uuid.UUID(int=0)
+
+
+def system_principal() -> Principal:
+    """The actor for seeds, imports and worker steps: all departments, no user row. Audit rows
+    written for it have no actor."""
+    return Principal(
+        user_id=SYSTEM_USER_ID,
+        subject=SYSTEM_SUBJECT,
+        email="system@ledgerlens.local",
+        display_name="LedgerLens",
+        roles=frozenset({"Admin"}),
+        departments=(),
+        all_departments=True,
+    )

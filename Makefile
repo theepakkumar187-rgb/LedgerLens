@@ -72,7 +72,7 @@ migrate: ## Apply database migrations
 	else echo "migrate: no migrations yet (added in the Skeleton phase)"; fi
 
 .PHONY: seed
-seed: samples ## Load synthetic seed data (users and the 10 sample contracts) and process it
+seed: samples ## Load synthetic seed data (users, vendors, budget, rules, sample contracts and invoices) and process it
 	@if [ -f backend/ledgerlens/seed.py ]; then \
 		$(BACKEND) $(UV) run python -m ledgerlens.seed && $(UV) run python -m ledgerlens.worker --once; \
 	else echo "seed: no seed data yet (added in the Skeleton phase)"; fi

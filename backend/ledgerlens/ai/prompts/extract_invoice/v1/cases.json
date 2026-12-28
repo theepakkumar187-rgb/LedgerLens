@@ -1,0 +1,31 @@
+[
+  {
+    "name": "clean_invoice",
+    "sample": { "file": "invoices/I01-brightwave-clean.pdf", "inputs": "extract_invoice" },
+    "variables": {},
+    "expect": {
+      "document_kind": "invoice",
+      "invoice_number": "INV-20260001",
+      "currency": "EUR",
+      "project_code": "PRJ-CRM-01"
+    }
+  },
+  {
+    "name": "missing_project_code",
+    "sample": { "file": "invoices/I15-sentinel-missing-project-code.pdf", "inputs": "extract_invoice" },
+    "variables": {},
+    "expect": { "document_kind": "invoice", "project_code": null, "currency": "USD" }
+  },
+  {
+    "name": "credit_note",
+    "sample": { "file": "invoices/I21-corelink-credit-note.pdf", "inputs": "extract_invoice" },
+    "variables": {},
+    "expect": { "document_kind": "credit_note", "currency": "USD" }
+  },
+  {
+    "name": "proforma",
+    "sample": { "file": "invoices/I22-sentinel-proforma.pdf", "inputs": "extract_invoice" },
+    "variables": {},
+    "expect": { "document_kind": "proforma" }
+  }
+]

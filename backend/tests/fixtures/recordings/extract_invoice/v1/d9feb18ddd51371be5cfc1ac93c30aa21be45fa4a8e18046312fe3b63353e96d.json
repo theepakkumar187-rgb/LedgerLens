@@ -1,0 +1,70 @@
+{
+  "inputHash": "d9feb18ddd51371be5cfc1ac93c30aa21be45fa4a8e18046312fe3b63353e96d",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "HP-LSE-2021-009",
+    "currency": "GBP",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-11-11",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "HARBOURSIDE PROPERTIES LLP"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260007"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 12 October 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total GBP 18,600.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-FAC-01"
+      }
+    ],
+    "invoice_date": "2026-10-12",
+    "invoice_number": "INV-20260007",
+    "lines": [
+      {
+        "amount": "15500.00",
+        "description": "Rent, third floor, monthly",
+        "quantity": "1",
+        "unit_price": "15500.00"
+      }
+    ],
+    "project_code": "PRJ-FAC-01",
+    "purchase_order": null,
+    "subtotal": "15500.00",
+    "tax": "3100.00",
+    "total": "18600.00",
+    "vendor_name": "Harbourside Properties LLP"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 555,
+    "outputTokens": 232
+  }
+}

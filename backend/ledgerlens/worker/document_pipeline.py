@@ -1,10 +1,12 @@
-"""`documents.process` job: the document pipeline from upload to contract record.
+"""`documents.process` job: the document pipeline from upload to contract or invoice record.
 
 Steps (each stored in `pipeline_steps` keyed by (`<sha256>:<document id>`, step, version), so a
 retried job resumes after the last step that succeeded):
 
     scan -> normalise -> layout -> dedupe -> sections -> classify      (documents module)
-    -> extract -> verify -> link -> persist                            (contracts module)
+    contracts: extract -> verify -> link -> persist                    (contracts module)
+    invoices:  extract_invoice -> check_invoice -> persist_invoice     (invoices module)
+               -> rank_allocation -> allocate                          (allocations module)
 
 A step can end the pipeline early with the document's final status (rejected, needs review, or
 processed for documents that are not contracts). Progress is reported on the job, so the web app
@@ -23,8 +25,10 @@ from ledgerlens.core.db import DbContext
 from ledgerlens.core.jobs import PermanentJobError
 from ledgerlens.core.logging import get_logger
 from ledgerlens.core.storage import ObjectStore, build_object_store
+from ledgerlens.modules.allocations.service import AllocationSteps
 from ledgerlens.modules.contracts.service import ContractSteps
 from ledgerlens.modules.documents import service as documents
+from ledgerlens.modules.invoices.service import InvoiceSteps
 from ledgerlens.worker.consumer import Handler, JobContext
 from ledgerlens.worker.pipeline import PipelineRunner, Step
 
@@ -48,11 +52,26 @@ def build_document_handler(settings: Settings, *, store: ObjectStore | None = No
         client = build_model_client(settings, db=db, clock=ctx.clock)
         steps = [
             Step(name, version, fn)
-            for name, version, fn in (
-                documents.DocumentSteps(db, object_store, settings, client, clock=ctx.clock).steps()
-                + ContractSteps(db, settings, client, clock=ctx.clock).steps()
-            )
+            for name, version, fn in documents.DocumentSteps(
+                db, object_store, settings, client, clock=ctx.clock
+            ).steps()
         ]
+        # After classification the pipeline continues with the steps of the document's type.
+        branches = {
+            "contract": [
+                Step(name, version, fn)
+                for name, version, fn in ContractSteps(
+                    db, settings, client, clock=ctx.clock
+                ).steps()
+            ],
+            "invoice": [
+                Step(name, version, fn)
+                for name, version, fn in (
+                    InvoiceSteps(db, settings, client, clock=ctx.clock).steps()
+                    + AllocationSteps(db, settings, client, clock=ctx.clock).steps()
+                )
+            ],
+        }
         key = pipeline_key(document.sha256, document.id)
         run_id = documents.start_run(db, document.id, ctx.job.id, key, ctx.clock)
         runner = PipelineRunner(db, clock=ctx.clock)
@@ -60,10 +79,12 @@ def build_document_handler(settings: Settings, *, store: ObjectStore | None = No
             "input": {"documentId": str(document.id), "jobId": str(ctx.job.id)}
         }
         summary: list[dict[str, Any]] = []
-        total = len(steps)
+        total = len(steps) + len(branches["contract"])
         current = steps[0]
+        index = 0
         try:
-            for index, step in enumerate(steps):
+            while index < len(steps):
+                step = steps[index]
                 current = step
                 ctx.progress(index, total, step.name)
                 documents.record_run(
@@ -79,8 +100,13 @@ def build_document_handler(settings: Settings, *, store: ObjectStore | None = No
                 summary.append(
                     {"name": step.name, "status": "succeeded", "skipped": result.skipped}
                 )
+                index += 1
                 if result.output.get("stop"):
                     break
+                if step.name == "classify":
+                    branch = branches.get(str(result.output.get("documentType")), [])
+                    steps = steps + branch
+                    total = len(steps)
         except Exception as exc:
             summary.append({"name": current.name, "status": "failed"})
             permanent = isinstance(exc, RecordingNotFound | ProviderNotConfigured)
@@ -107,11 +133,16 @@ def build_document_handler(settings: Settings, *, store: ObjectStore | None = No
             db, run_id, status="succeeded", current_step=None, steps=summary, clock=ctx.clock
         )
         last = state.get(current.name, {})
-        outcome = (
-            (str(last["status"]), str(last["reason"]))
-            if last.get("stop")
-            else ("processed", "contract_extracted")
-        )
+        invoice = state.get("persist_invoice")
+        if last.get("stop"):
+            outcome = (str(last["status"]), str(last["reason"]))
+        elif invoice is not None:
+            outcome = (
+                "needs_review" if invoice.get("status") == "needs_review" else "processed",
+                f"invoice_{invoice.get('status')}",
+            )
+        else:
+            outcome = ("processed", "contract_extracted")
         with db.transaction(DbContext.system()) as conn:
             final = documents.get_document(conn, document.id)
             if final.status == "processing":
@@ -121,6 +152,7 @@ def build_document_handler(settings: Settings, *, store: ObjectStore | None = No
                 )
                 final = documents.get_document(conn, document.id)
         persisted = state.get("persist", {})
+        allocated = state.get("allocate", {})
         log.info(
             "document_processed",
             document_id=str(document.id),
@@ -135,6 +167,9 @@ def build_document_handler(settings: Settings, *, store: ObjectStore | None = No
             "documentType": final.document_type,
             "contractId": persisted.get("contractId"),
             "reviewCount": state.get("verify", {}).get("reviewCount"),
+            "invoiceId": (invoice or {}).get("invoiceId"),
+            "allocationId": allocated.get("allocationId"),
+            "allocationStatus": allocated.get("status"),
         }
 
     return handle

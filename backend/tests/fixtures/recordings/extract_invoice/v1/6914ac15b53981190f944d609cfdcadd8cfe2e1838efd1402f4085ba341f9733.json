@@ -1,0 +1,70 @@
+{
+  "inputHash": "6914ac15b53981190f944d609cfdcadd8cfe2e1838efd1402f4085ba341f9733",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "CL-SVC-2022-117",
+    "currency": "USD",
+    "discount": null,
+    "document_kind": "credit_note",
+    "due_date": "2026-07-06",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "CREDIT NOTE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "CORELINK NETWORKS INC."
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Credit note number: CN-20260021"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 6 June 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total USD 2,500.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-WAN-07"
+      }
+    ],
+    "invoice_date": "2026-06-06",
+    "invoice_number": "CN-20260021",
+    "lines": [
+      {
+        "amount": "2500.00",
+        "description": "Credit: site survey, new branch (not performed)",
+        "quantity": "1",
+        "unit_price": "2500.00"
+      }
+    ],
+    "project_code": "PRJ-WAN-07",
+    "purchase_order": null,
+    "subtotal": "2500.00",
+    "tax": "0.00",
+    "total": "2500.00",
+    "vendor_name": "Corelink Networks Inc."
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 569,
+    "outputTokens": 235
+  }
+}

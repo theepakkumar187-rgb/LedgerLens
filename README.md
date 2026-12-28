@@ -68,7 +68,8 @@ Restricted sandboxes (for example an AI coding agent's macOS sandbox) let proces
 
 ```sh
 make migrate
-make seed    # mock users, plus the 10 sample contracts processed by the worker
+make seed    # mock users, vendor master, FY2027 budget, alert rules, 10 sample contracts and
+             # 23 sample invoices processed by the worker, then an alert run for today
 make dev     # API http://localhost:8000, worker, and web http://localhost:5173
 ```
 
@@ -123,6 +124,22 @@ Upload from **Contracts > Upload documents** (Admin, Owner, Finance) or with `PO
 Verification checks every value against an exact quote on its page. A value whose quote cannot be found, or that does not parse, is stored as null and goes to the **Review queue** with the model's proposal for the reviewer. Confidence is computed from the evidence (quote found, value parses, business rules, and a second reading of the value from the quote). Amendments and renewals join their agreement's family; the contract list shows the latest version with the effective terms across the family. Editing a value needs the field's ETag (`If-Match`, 412 when someone else changed it) and is written to the audit history shown on the contract's History tab.
 
 The sample recordings in `backend/tests/fixtures/recordings/` are synthetic (`"recordedWith": "synthetic-answer-key"`, built from `samples/answer_key.json` by `backend/ledgerlens/devtools/synthetic_model.py`, with a few deliberate model mistakes so the review queue and eval have something to catch). Without an API key, only documents with recordings can be processed; any other upload fails with "No recorded model response". `make record` with `ANTHROPIC_API_KEY` set replaces the recordings with live Claude responses for the same inputs, and `make eval` then scores the live model (report in `docs/eval/extraction.md`, thresholds in `backend/tests/eval/baseline.json`).
+
+## Vendors, budget, invoices and allocations
+
+- **Vendors**: import a vendor master (CSV or XLSX: name, aliases separated by `;`, country, VAT number) from **Vendors > Import vendor master**. Names on invoices and budgets are normalised (case, punctuation, legal forms such as Ltd or GmbH); an exact match resolves at once, a close match (RapidFuzz, score 85 or more) waits under **Match proposals** for a person to accept or reject. Duplicate vendors can be merged; the merged vendor is kept, never deleted.
+- **Budget**: **Budget > Import budget** is a wizard: upload, pick the sheet and header row, map the columns (saved as a template if you name it), preview with every row validated (duplicates, hidden rows, merged cells, unknown departments, bad amounts), then commit with an Idempotency-Key. Each commit is a new version per fiscal year; **Versions** compares any two. Fiscal years are named after the year they end in and start in `FISCAL_YEAR_START_MONTH` (default 4: FY2027 is April 2026 to March 2027).
+- **Invoices**: documents classified as invoices continue into `extract_invoice.v1`, arithmetic checks (quantity x unit price, lines to subtotal, subtotal + tax - discount to total), quote verification of the invoice number and total, vendor resolution, duplicate detection (same vendor and number), credit notes (negative allocations) and quotes or proformas (kept, not allocated).
+- **Allocations**: learned rules first, otherwise candidate budget lines (department, fiscal year, currency, project code or vendor) ranked by `match_allocation.v1` with confirmed examples for the vendor. Confidence is computed (ranking, project code, vendor, a single strong candidate, margin); at `ALLOCATION_AUTO_CONFIRM_THRESHOLD` (0.90) and within budget the invoice posts to the ledger automatically, otherwise it waits under **Exceptions** with its top candidates for one-click confirm, another line, a split or a rejection. Over-budget postings need a reason. The ledger is append-only (grants and a trigger); corrections are reversal rows, and budget balances come only from the ledger. With the sample data, 12 invoices post automatically and 8 wait as exceptions; the allocation eval report is `docs/eval/allocation.md`.
+- **Alerts**: notification rules (at most `ALERTS_MAX_RULES`, 25) choose events (renewal, notice deadline), contract types, a department, a value band, days before and channels. A daily job (advisory-lock scheduler, missed days caught up) computes renewals with auto-renew roll-forward and notice deadlines moved to the previous business day (`HOLIDAY_CALENDAR`, GB bank holidays), creates each alert once and sends it by mail (`MAIL_BACKEND=file` writes `.eml` files to `.local/mail`; `smtp` sends to Mailpit) and to Teams (logged until a connector exists). **Alerts** also lists contracts that need an end date and evergreen contracts.
+
+| Action | Admin | Owner | Finance | Viewer |
+| --- | --- | --- | --- | --- |
+| Import vendors, accept matches, merge (`vendors:manage`) | yes | | yes | |
+| Import budgets (`budget:import`) | yes | | yes | |
+| Confirm, reject, reassign, split, reverse allocations (`allocations:confirm`) | yes | | yes | |
+| Manage notification rules, run alerts (`alerts:manage`) | yes | | yes | |
+| Acknowledge alerts (`alerts:acknowledge`) | yes | yes | yes | |
 
 ## AI configuration
 

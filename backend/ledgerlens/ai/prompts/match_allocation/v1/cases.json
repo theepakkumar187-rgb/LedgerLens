@@ -1,0 +1,23 @@
+[
+  {
+    "name": "project_code_and_vendor_match",
+    "sample": { "file": "invoices/I01-brightwave-clean.pdf", "inputs": "match_allocation" },
+    "variables": {},
+    "expect": { "best_candidate": "L1" }
+  },
+  {
+    "name": "two_lines_share_the_project_code",
+    "sample": { "file": "invoices/I19-atlas-over-budget.pdf", "inputs": "match_allocation" },
+    "variables": {},
+    "expect": { "best_candidate": "L1" }
+  },
+  {
+    "name": "no_project_code_vendor_line",
+    "sample": {
+      "file": "invoices/I17-brightwave-missing-project-code.pdf",
+      "inputs": "match_allocation"
+    },
+    "variables": {},
+    "expect": { "best_candidate": "L1" }
+  }
+]

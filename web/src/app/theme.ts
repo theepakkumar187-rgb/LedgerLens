@@ -4,6 +4,7 @@ import {
   Button,
   Card,
   createTheme,
+  Drawer,
   Menu,
   Modal,
   Notification,
@@ -75,9 +76,15 @@ export const theme = createTheme({
     // Mantine's notification close button has no accessible name by default.
     Notification: Notification.extend({
       defaultProps: { closeButtonProps: { 'aria-label': 'Close notification' } },
+      // The message under a title is gray.6 by default (3.3:1); dimmed passes AA.
+      styles: { description: { color: 'var(--mantine-color-dimmed)' } },
     }),
     Menu: Menu.extend({ defaultProps: { shadow: 'md', radius: 'md' } }),
-    Modal: Modal.extend({ defaultProps: { radius: 'md', centered: true } }),
+    Modal: Modal.extend({
+      defaultProps: { radius: 'md', centered: true, closeButtonProps: { 'aria-label': 'Close' } },
+    }),
+    // Like notifications, Mantine's drawer close button has no accessible name by default.
+    Drawer: Drawer.extend({ defaultProps: { closeButtonProps: { 'aria-label': 'Close' } } }),
     Tooltip: Tooltip.extend({ defaultProps: { withArrow: true, openDelay: 300 } }),
     Table: Table.extend({
       defaultProps: { verticalSpacing: 6, horizontalSpacing: 'sm', fz: 'sm' },
@@ -98,6 +105,15 @@ export const cssVariablesResolver: CSSVariablesResolver = (t) => ({
     '--ll-nav-active-fg': brand[8],
     '--ll-table-header-bg': t.colors.gray[0],
     '--ll-negative': t.colors.red[9],
+    // Light variants (badges, alerts) use shade 6 text on a tinted background, about 3:1.
+    // Darker shades keep status colours recognisable and pass 4.5:1.
+    '--mantine-color-red-light-color': '#a51d1d',
+    '--mantine-color-teal-light-color': '#056046',
+    '--mantine-color-green-light-color': '#1f6b2f',
+    '--mantine-color-yellow-light-color': '#7c5400',
+    '--mantine-color-orange-light-color': '#9a3a07',
+    '--mantine-color-gray-light-color': t.colors.gray[8],
+    '--mantine-color-blue-light-color': '#14467a',
   },
   dark: {
     '--mantine-color-dimmed': t.colors.dark[1],

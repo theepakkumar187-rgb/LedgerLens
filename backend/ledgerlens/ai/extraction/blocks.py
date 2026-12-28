@@ -62,3 +62,9 @@ def extract_contract_inputs(
     """Inputs of `extract_contract.v1`: every page up to `max_chars`."""
     blocks, truncated = _blocks(pages, max_chars)
     return PromptInputs({"contract_type_hint": contract_type_hint or "unknown"}, blocks, truncated)
+
+
+def extract_invoice_inputs(pages: Sequence[PageLike], *, max_chars: int) -> PromptInputs:
+    """Inputs of `extract_invoice.v1`: every page up to `max_chars`."""
+    blocks, truncated = _blocks(pages, max_chars)
+    return PromptInputs({}, blocks, truncated)

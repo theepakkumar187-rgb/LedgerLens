@@ -5,10 +5,14 @@
 Writes:
   samples/out/contracts/*.pdf   10 contracts: SaaS, services, licence, maintenance and lease;
                                 two families (6 versions), 3 auto-renewing, 2 near renewal
-  samples/out/invoices/*.pdf    20 invoices: clean, vendor alias, missing project code, over
-                                budget, and one scanned image-only invoice
+  samples/out/invoices/*.pdf    23 documents: clean, vendor alias, missing project code, over
+                                budget, one scanned image-only invoice, a credit note, a
+                                proforma and a re-sent duplicate; all dated in FY2027
+                                (April 2026 to March 2027)
   samples/out/budget/budget-fy2027.xlsx   budget workbook (about 30 lines)
-  samples/answer_key.json       expected values with the exact source quote of every field
+  samples/out/vendors/vendor-master.csv   vendor master (names, aliases, country, VAT number)
+  samples/answer_key.json       expected values with the exact source quote of every field,
+                                and the expected budget line of every allocatable invoice
 
 Output is deterministic (reportlab invariant mode, fixed data), so the text extracted from each
 PDF, and therefore the recorded model responses keyed by that text, stay valid across runs.
@@ -18,6 +22,7 @@ it. All companies and people are fictitious.
 
 from __future__ import annotations
 
+import csv
 import io
 import json
 from dataclasses import dataclass, field
@@ -873,6 +878,7 @@ class InvoiceSpec:
     sample_id: str
     file: str
     scenario: str  # clean | alias_vendor | missing_project_code | over_budget | scanned
+    #               credit_note | proforma | duplicate
     vendor: str
     printed_vendor: str
     number: str
@@ -884,6 +890,11 @@ class InvoiceSpec:
     contract_reference: str
     lines: list[tuple[str, int, str]]
     tax_rate: Decimal
+    credits: str | None = None
+
+    @property
+    def kind(self) -> str:
+        return {"credit_note": "credit_note", "proforma": "proforma"}.get(self.scenario, "invoice")
 
     @property
     def subtotal(self) -> Decimal:
@@ -916,9 +927,9 @@ def invoices() -> list[InvoiceSpec]:
         ("clean", "Atlas Data Systems Ltd", "GBP", "PRJ-DC-02", "IT",
          [("Storage maintenance, quarterly", 1, "5400.00")], "AD-MNT-2024-210"),
         ("clean", "Harbourside Properties LLP", "GBP", "PRJ-FAC-01", "OPS",
-         [("Rent, third floor, January", 1, "15500.00")], "HP-LSE-2021-009"),
+         [("Rent, third floor, monthly", 1, "15500.00")], "HP-LSE-2021-009"),
         ("clean", "Harbourside Properties LLP", "GBP", "PRJ-FAC-01", "OPS",
-         [("Rent, third floor, February", 1, "15500.00")], "HP-LSE-2021-009"),
+         [("Rent, third floor, monthly", 1, "15500.00")], "HP-LSE-2021-009"),
         ("clean", "Sentinel Shield Corp.", "USD", "PRJ-SEC-04", "IT",
          [("Endpoint protection, 900 devices", 900, "21.00")], "SS-SAAS-2025-332"),
         ("clean", "Atlas Data Systems Ltd", "GBP", "PRJ-DC-02", "IT",
@@ -944,14 +955,28 @@ def invoices() -> list[InvoiceSpec]:
          [("Storage array replacement", 1, "48000.00")], "AD-MNT-2024-210"),
         ("scanned", "Harbourside Properties LLP", "GBP", "PRJ-FAC-01", "OPS",
          [("Service charge, quarter 1", 1, "7800.00")], "HP-LSE-2021-009"),
+        ("credit_note", "Corelink Networks Inc.", "USD", "PRJ-WAN-07", "OPS",
+         [("Credit: site survey, new branch (not performed)", 1, "2500.00")], "CL-SVC-2022-117"),
+        ("proforma", "Sentinel Shield Corp.", "USD", "PRJ-SEC-04", "IT",
+         [("Endpoint protection renewal, 900 devices", 900, "22.00")], "SS-SAAS-2025-332"),
+        ("duplicate", "Brightwave Software Ltd", "EUR", "PRJ-CRM-01", "IT",
+         [("CRM Enterprise subscription, Q2", 1, "13650.00")], "BW-MSA-2024-001"),
     ]
     tax = {"EUR": Decimal("0.19"), "USD": Decimal("0"), "GBP": Decimal("0.20")}
-    result = []
+    result: list[InvoiceSpec] = []
     for index, (scenario, vendor, currency, project, dept, lines, ref) in enumerate(plan, 1):
-        issued = date(2026, 1 + (index - 1) % 11, 5 + index % 20)
+        # April to December 2026: every invoice falls in FY2027 (April 2026 to March 2027).
+        issued = date(2026, 4 + (index - 1) % 9, 5 + index % 20)
         due = _add_days(issued, 30)
         printed = VENDOR_ALIASES.get(vendor, vendor) if scenario == "alias_vendor" else vendor
         slug = vendor.split()[0].lower()
+        number = {"credit_note": "CN", "proforma": "PF"}.get(scenario, "INV") + f"-2026{index:04d}"
+        credits = None
+        if scenario == "credit_note":
+            credits = "INV-20260016"
+        if scenario == "duplicate":
+            original = result[1]  # I02, sent again as a copy
+            number, issued, due = original.number, original.issued, original.due
         result.append(
             InvoiceSpec(
                 f"I{index:02d}",
@@ -959,7 +984,7 @@ def invoices() -> list[InvoiceSpec]:
                 scenario,
                 vendor,
                 printed,
-                f"INV-{2026}{index:04d}",
+                number,
                 issued,
                 due,
                 currency,
@@ -968,6 +993,7 @@ def invoices() -> list[InvoiceSpec]:
                 ref,
                 lines,
                 tax[currency],
+                credits,
             )
         )
     return result
@@ -977,11 +1003,19 @@ def _add_days(d: date, days: int) -> date:
     return date.fromordinal(d.toordinal() + days)
 
 
+TITLES = {"invoice": "INVOICE", "credit_note": "CREDIT NOTE", "proforma": "PROFORMA INVOICE"}
+NUMBER_LABELS = {
+    "invoice": "Invoice number",
+    "credit_note": "Credit note number",
+    "proforma": "Invoice number",
+}
+
+
 def _invoice_lines(spec: InvoiceSpec) -> list[str]:
     lines = [
         spec.printed_vendor.upper(),
-        "INVOICE",
-        f"Invoice number: {spec.number}",
+        TITLES[spec.kind],
+        f"{NUMBER_LABELS[spec.kind]}: {spec.number}",
         f"Invoice date: {long_date(spec.issued)}",
         f"Due date: {long_date(spec.due)}",
         f"Bill to: {CUSTOMER}, Accounts Payable",
@@ -989,6 +1023,12 @@ def _invoice_lines(spec: InvoiceSpec) -> list[str]:
     ]
     if spec.project_code:
         lines.append(f"Project code: {spec.project_code}")
+    if spec.credits:
+        lines.append(f"This credit note refers to invoice {spec.credits}.")
+    if spec.kind == "proforma":
+        lines.append("This proforma invoice is not a request for payment.")
+    if spec.scenario == "duplicate":
+        lines.append("COPY: re-sent at the customer's request.")
     return lines
 
 
@@ -996,7 +1036,10 @@ def render_invoice(spec: InvoiceSpec, path: Path) -> None:
     if spec.scenario == "scanned":
         _render_scanned_invoice(spec, path)
         return
-    story: list[Any] = [Paragraph(spec.printed_vendor.upper(), TITLE), Paragraph("INVOICE", CENTER)]
+    story: list[Any] = [
+        Paragraph(spec.printed_vendor.upper(), TITLE),
+        Paragraph(TITLES[spec.kind], CENTER),
+    ]
     story.append(Spacer(1, 6 * mm))
     for line in _invoice_lines(spec)[2:]:
         story.append(Paragraph(line, BODY))
@@ -1073,7 +1116,7 @@ def _render_scanned_invoice(spec: InvoiceSpec, path: Path) -> None:
 def budget_lines() -> list[dict[str, Any]]:
     rows = [
         ("IT", "CC-IT-100", "PRJ-CRM-01", "Brightwave Software Ltd", "Software subscriptions", "60000.00", "EUR"),
-        ("IT", "CC-IT-100", "PRJ-BI-03", "Quantix Analytics GmbH", "Software licences", "80000.00", "EUR"),
+        ("IT", "CC-IT-100", "PRJ-BI-03", "Quantix Analytics GmbH", "Software licences", "90000.00", "EUR"),
         ("IT", "CC-IT-110", "PRJ-DC-02", "Atlas Data Systems Ltd", "Hardware maintenance", "30000.00", "GBP"),
         ("IT", "CC-IT-120", "PRJ-SEC-04", "Sentinel Shield Corp.", "Security services", "25000.00", "USD"),
         ("OPS", "CC-OPS-200", "PRJ-WAN-07", "Corelink Networks Inc.", "Network services", "150000.00", "USD"),
@@ -1082,7 +1125,7 @@ def budget_lines() -> list[dict[str, Any]]:
     extra = [
         ("IT", "CC-IT-100", "PRJ-ERP-05", None, "ERP upgrade", "120000.00", "EUR"),
         ("IT", "CC-IT-100", "PRJ-M365-06", None, "Collaboration licences", "45000.00", "EUR"),
-        ("IT", "CC-IT-110", "PRJ-DC-02", None, "Data centre power", "18000.00", "GBP"),
+        ("IT", "CC-IT-115", "PRJ-DC-02", None, "Data centre power", "18000.00", "GBP"),
         ("IT", "CC-IT-110", "PRJ-DC-08", None, "Backup storage", "22000.00", "GBP"),
         ("IT", "CC-IT-120", "PRJ-SEC-09", None, "Penetration testing", "15000.00", "USD"),
         ("IT", "CC-IT-120", "PRJ-SEC-10", None, "Security awareness training", "8000.00", "USD"),
@@ -1155,7 +1198,20 @@ def render_budget(lines: list[dict[str, Any]], path: Path) -> None:
                 line["currency"],
             ]
         )
-    # A hidden working row and a notes sheet, as real budget files have.
+    # A row pasted twice, a hidden working row and a notes sheet, as real budget files have.
+    telephony = next(line for line in lines if line["projectCode"] == "PRJ-TEL-18")
+    ws.append(
+        [
+            telephony["department"],
+            telephony["costCentre"],
+            telephony["projectCode"],
+            telephony["vendor"],
+            telephony["description"],
+            telephony["fiscalYear"],
+            float(Decimal(telephony["amount"])),
+            telephony["currency"],
+        ]
+    )
     ws.append(["IT", "CC-IT-999", "PRJ-TMP-99", None, "Draft placeholder (hidden)", "FY2027", 1.0, "EUR"])
     ws.row_dimensions[ws.max_row].hidden = True
     notes = wb.create_sheet("Notes")
@@ -1169,11 +1225,35 @@ def render_budget(lines: list[dict[str, Any]], path: Path) -> None:
     wb.save(str(path))
 
 
+# --------------------------------------------------------------------------- vendor master
+
+#: Vendor master: legal name, aliases, country, VAT number. The alias spellings printed on the
+#: alias invoices are left out on purpose, so they become match proposals.
+VENDORS: list[tuple[str, list[str], str, str]] = [
+    ("Brightwave Software Ltd", ["Brightwave"], "GB", "GB123456789"),
+    ("Corelink Networks Inc.", [], "US", "US-98-7654321"),
+    ("Quantix Analytics GmbH", [], "DE", "DE811234567"),
+    ("Atlas Data Systems Ltd", [], "GB", "GB223456789"),
+    ("Harbourside Properties LLP", ["Harbourside"], "GB", "GB323456789"),
+    ("Sentinel Shield Corp.", ["Sentinel Shield"], "US", "US-12-3456789"),
+    ("Northwind Office Supplies Ltd", [], "GB", "GB423456789"),
+]
+
+
+def render_vendor_master(path: Path) -> None:
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(["Vendor Name", "Aliases", "Country", "VAT Number"])
+    for name, aliases, country, vat in VENDORS:
+        writer.writerow([name, "; ".join(aliases), country, vat])
+    path.write_text(buffer.getvalue(), encoding="utf-8")
+
+
 # --------------------------------------------------------------------------- main
 
 
 def main() -> int:
-    for sub in ("contracts", "invoices", "budget"):
+    for sub in ("contracts", "invoices", "budget", "vendors"):
         (OUT / sub).mkdir(parents=True, exist_ok=True)
 
     contract_entries = []
@@ -1206,9 +1286,16 @@ def main() -> int:
         )
 
     invoice_entries = []
+    budget = budget_lines()
     for inv in invoices():
         path = OUT / "invoices" / inv.file
         render_invoice(inv, path)
+        expected_line = None
+        if inv.scenario not in ("scanned", "duplicate", "proforma"):
+            line = next(
+                b for b in budget if b["vendor"] == inv.vendor and b["department"] == inv.department
+            )
+            expected_line = {"costCentre": line["costCentre"], "projectCode": line["projectCode"]}
         invoice_entries.append(
             {
                 "sampleId": inv.sample_id,
@@ -1219,7 +1306,9 @@ def main() -> int:
                 "documentType": "invoice",
                 "language": "en",
                 "hasTextLayer": inv.scenario != "scanned",
+                "expectedAllocation": expected_line,
                 "invoice": {
+                    "documentKind": inv.kind,
                     "vendor": inv.vendor,
                     "printedVendor": inv.printed_vendor,
                     "invoiceNumber": inv.number,
@@ -1239,8 +1328,9 @@ def main() -> int:
             }
         )
 
-    lines = budget_lines()
+    lines = budget
     render_budget(lines, OUT / "budget" / "budget-fy2027.xlsx")
+    render_vendor_master(OUT / "vendors" / "vendor-master.csv")
 
     key = {
         "description": "Answer key for the synthetic LedgerLens samples (samples/generate.py).",
@@ -1250,6 +1340,12 @@ def main() -> int:
         "contracts": contract_entries,
         "invoices": invoice_entries,
         "budget": {"file": "budget/budget-fy2027.xlsx", "lines": lines},
+        "vendors": {
+            "file": "vendors/vendor-master.csv",
+            "items": [
+                {"name": n, "aliases": a, "country": c, "vatNumber": v} for n, a, c, v in VENDORS
+            ],
+        },
     }
     ANSWER_KEY.write_text(json.dumps(key, indent=2) + "\n", encoding="utf-8")
     print(  # noqa: T201 - CLI output

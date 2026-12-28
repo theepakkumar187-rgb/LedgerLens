@@ -17,6 +17,7 @@ from ledgerlens.core.db import Database, DbContext
 from ledgerlens.core.storage import build_object_store
 from ledgerlens.modules.contracts import service as contracts
 from ledgerlens.modules.documents import service as documents
+from ledgerlens.modules.invoices import service as invoices
 from tests.conftest import process_job, sample_bytes
 
 pytestmark = pytest.mark.integration
@@ -229,7 +230,7 @@ def test_image_upload_is_normalised_and_flagged_without_ocr(
         assert document.status_reason == "ocr_unavailable"
 
 
-def test_invoices_are_classified_and_kept_without_a_contract(
+def test_invoices_are_classified_and_continue_into_the_invoice_steps(
     app_db: Database, settings: Settings, department: uuid.UUID
 ) -> None:
     upload = _upload(
@@ -239,9 +240,10 @@ def test_invoices_are_classified_and_kept_without_a_contract(
     document = _document(app_db, upload.document.id)
     assert document.status == "processed"
     assert document.document_type == "invoice"
-    assert document.status_reason == "classified_invoice"
+    assert document.status_reason == "invoice_ready"
     with app_db.transaction(DbContext.system()) as conn:
         assert contracts.contract_for_document(conn, document.id) is None
+        assert invoices.invoice_for_document(conn, document.id) is not None
 
 
 def test_unknown_document_in_recorded_mode_fails_permanently_with_a_clear_reason(

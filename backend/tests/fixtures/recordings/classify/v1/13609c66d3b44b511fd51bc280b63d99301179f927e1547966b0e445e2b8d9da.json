@@ -1,0 +1,24 @@
+{
+  "inputHash": "13609c66d3b44b511fd51bc280b63d99301179f927e1547966b0e445e2b8d9da",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "classify",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_type": null,
+    "document_kind": null,
+    "document_type": "invoice",
+    "evidence_page": 1,
+    "evidence_quote": "Invoice number: INV-20260014",
+    "language": "en",
+    "title": "Invoice"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 513,
+    "outputTokens": 45
+  }
+}

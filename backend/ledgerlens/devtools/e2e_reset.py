@@ -1,18 +1,52 @@
-"""Archive documents and contracts in the end-to-end test database before a Playwright run.
+"""Reset the end-to-end test database before a Playwright run.
 
     python -m ledgerlens.devtools.e2e_reset
 
-Rows are archived, never deleted (standards section 4), so every e2e run can upload the same
-sample files again. Refuses to run unless APP_ENV is local or test and the database name ends
-in `_test`, so the development and production databases are never touched.
+Rows are archived or reversed, never deleted (standards section 4), so every e2e run can upload
+the same sample files again:
+  - documents, contracts, invoices and allocations are archived;
+  - every ledger posting that is still open gets a reversal row (the ledger is append-only);
+  - learned allocation rules are switched off, so the same invoice goes to the exceptions again.
+Then the sample vendor master, a fresh FY2027 budget version and the default notification
+rules are loaded, and three IT invoices are uploaded for the worker (a clean one that posts
+automatically, one without a project code and one with an unconfirmed vendor alias).
+
+Refuses to run unless APP_ENV is local or test and the database name ends in `_test`, so the
+development and production databases are never touched.
 """
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
-from ledgerlens.core.config import get_settings
+from ledgerlens.core.config import REPO_ROOT, get_settings
+from ledgerlens.core.db import Database, DbContext
+from ledgerlens.core.storage import build_object_store
+from ledgerlens.devtools.finance_seed import seed_budget, seed_rules, seed_vendors
+from ledgerlens.modules.documents import service as documents
+
+E2E_INVOICES = (
+    "invoices/I01-brightwave-clean.pdf",
+    "invoices/I13-atlas-alias-vendor.pdf",
+    "invoices/I17-brightwave-missing-project-code.pdf",
+)
+
+REVERSE_OPEN_POSTINGS = """
+INSERT INTO allocation_ledger (id, allocation_id, invoice_id, budget_line_id, line_key,
+  department_id, fiscal_year, entry_no, entry_type, amount, currency, reverses_entry_id, method,
+  reason, posted_by, posted_at, created_at, updated_at)
+SELECT gen_random_uuid(), e.allocation_id, e.invoice_id, e.budget_line_id, e.line_key,
+  e.department_id, e.fiscal_year,
+  (SELECT max(x.entry_no) FROM allocation_ledger x WHERE x.allocation_id = e.allocation_id)
+    + row_number() OVER (PARTITION BY e.allocation_id ORDER BY e.entry_no),
+  'reversal', -e.amount, e.currency, e.id, 'user', 'e2e reset', NULL, now(), now(), now()
+FROM allocation_ledger e
+WHERE e.entry_type = 'posting'
+  AND NOT EXISTS (SELECT 1 FROM allocation_ledger r WHERE r.reverses_entry_id = e.id)
+"""
 
 
 def main() -> int:
@@ -23,7 +57,15 @@ def main() -> int:
     engine = create_engine(settings.database_url)
     try:
         with engine.begin() as conn:
-            for table in ("contracts", "documents"):
+            conn.execute(text(REVERSE_OPEN_POSTINGS))
+            conn.execute(text("UPDATE allocation_rules SET active = false WHERE active"))
+            conn.execute(
+                text(
+                    "UPDATE alerts SET status = 'acknowledged', acknowledged_at = now(),"
+                    " updated_at = now(), row_version = row_version + 1 WHERE status = 'open'"
+                )
+            )
+            for table in ("allocations", "invoices", "contracts", "documents"):
                 conn.execute(
                     text(
                         f"UPDATE {table} SET archived_at = now(), updated_at = now(),"  # noqa: S608
@@ -39,7 +81,34 @@ def main() -> int:
             conn.execute(text("UPDATE jobs SET status = 'cancelled' WHERE status = 'queued'"))
     finally:
         engine.dispose()
-    print(f"archived e2e documents and contracts in {url.database}")  # noqa: T201
+    db = Database(settings.effective_app_database_url, pool_size=2)
+    try:
+        seed_vendors(db)
+        versions = seed_budget(db, settings, force=True)
+        seed_rules(db, settings)
+        store = build_object_store(settings)
+        for relative in E2E_INVOICES:
+            data = (REPO_ROOT / "samples" / "out" / relative).read_bytes()
+            with db.transaction(DbContext.system()) as conn:
+                department_id = documents.department_id_for_code(conn, "IT")
+                if department_id is None:
+                    raise SystemExit("department IT is missing")
+                documents.upload_document(
+                    conn,
+                    store=store,
+                    settings=settings,
+                    principal=None,
+                    department_id=department_id,
+                    filename=Path(relative).name,
+                    data=data,
+                    source="seed",
+                )
+    finally:
+        db.dispose()
+    print(  # noqa: T201
+        f"reset e2e data in {url.database}: budget {', '.join(versions)},"
+        f" {len(E2E_INVOICES)} invoices queued"
+    )
     return 0
 
 

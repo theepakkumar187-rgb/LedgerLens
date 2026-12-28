@@ -1,0 +1,70 @@
+{
+  "inputHash": "e4334831ce8d3f46faeb014159bffdea52654072636a87f3225897810d8b3b4e",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "SS-SAAS-2025-332",
+    "currency": "USD",
+    "discount": null,
+    "document_kind": "proforma",
+    "due_date": "2026-08-06",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "PROFORMA INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "SENTINEL SHIELD CORP."
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: PF-20260022"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 7 July 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total USD 19,800.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-SEC-04"
+      }
+    ],
+    "invoice_date": "2026-07-07",
+    "invoice_number": "PF-20260022",
+    "lines": [
+      {
+        "amount": "19800.00",
+        "description": "Endpoint protection renewal, 900 devices",
+        "quantity": "900",
+        "unit_price": "22.00"
+      }
+    ],
+    "project_code": "PRJ-SEC-04",
+    "purchase_order": null,
+    "subtotal": "19800.00",
+    "tax": "0.00",
+    "total": "19800.00",
+    "vendor_name": "Sentinel Shield Corp."
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 569,
+    "outputTokens": 233
+  }
+}

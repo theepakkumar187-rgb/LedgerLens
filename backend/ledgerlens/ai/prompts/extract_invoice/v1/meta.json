@@ -1,0 +1,7 @@
+{
+  "description": "Extract the header, line items and totals of one invoice, credit note, quote or proforma, with exact source quotes for the key values.",
+  "tier": "fast",
+  "maxTokens": 2048,
+  "toolName": "submit_invoice_extraction",
+  "toolDescription": "Submit every invoice field (value or null), all line items and verbatim evidence quotes."
+}

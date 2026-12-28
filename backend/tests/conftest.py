@@ -28,6 +28,8 @@ os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = ""
 os.environ["OBJECT_STORE_BACKEND"] = "local"
 os.environ["OBJECT_STORE_LOCAL_PATH"] = ".local/tmp/test-objects"
 os.environ["VIRUS_SCANNER"] = "none"
+os.environ["MAIL_BACKEND"] = "file"
+os.environ["MAIL_FILE_PATH"] = ".local/tmp/test-mail"
 TEST_DATABASE_URL = os.environ.get(
     "DATABASE_URL_TEST", "postgresql+psycopg://ledgerlens:ledgerlens@127.0.0.1:5432/ledgerlens_test"
 )

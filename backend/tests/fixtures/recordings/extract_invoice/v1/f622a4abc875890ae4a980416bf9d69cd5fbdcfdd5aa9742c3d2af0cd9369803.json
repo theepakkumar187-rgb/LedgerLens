@@ -1,0 +1,65 @@
+{
+  "inputHash": "f622a4abc875890ae4a980416bf9d69cd5fbdcfdd5aa9742c3d2af0cd9369803",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "CL-SVC-2022-117",
+    "currency": "USD",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-11-20",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "CORELINK NETWORKS INC."
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260016"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 21 October 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total USD 2,500.00"
+      }
+    ],
+    "invoice_date": "2026-10-21",
+    "invoice_number": "INV-20260016",
+    "lines": [
+      {
+        "amount": "2500.00",
+        "description": "Site survey, new branch",
+        "quantity": "2",
+        "unit_price": "1250.00"
+      }
+    ],
+    "project_code": null,
+    "purchase_order": null,
+    "subtotal": "2500.00",
+    "tax": "0.00",
+    "total": "2500.00",
+    "vendor_name": "Corelink Networks Inc."
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 545,
+    "outputTokens": 206
+  }
+}

@@ -13,9 +13,14 @@ from sqlalchemy import text
 
 from ledgerlens.core.config import Settings, get_settings
 from ledgerlens.core.events import Subscriptions
+from ledgerlens.modules.alerts import service as alerts
 from ledgerlens.modules.documents.service import PROCESS_JOB_TYPE
 from ledgerlens.worker.consumer import Handler, JobContext
 from ledgerlens.worker.document_pipeline import build_document_handler
+from ledgerlens.worker.finance_jobs import (
+    build_alerts_daily_handler,
+    build_alerts_deliver_handler,
+)
 from ledgerlens.worker.scheduler import ScheduleSpec
 
 
@@ -39,12 +44,24 @@ def build_registry(settings: Settings | None = None) -> Registry:
     registry = Registry()
     registry.handlers["system.idempotency_cleanup"] = cleanup_idempotency_keys
     registry.handlers[PROCESS_JOB_TYPE] = build_document_handler(settings)
+    registry.handlers[alerts.DAILY_JOB_TYPE] = build_alerts_daily_handler(settings)
+    registry.handlers[alerts.DELIVER_JOB_TYPE] = build_alerts_deliver_handler(settings)
     registry.schedules.append(
         ScheduleSpec(
             name="idempotency-cleanup",
             job_type="system.idempotency_cleanup",
             interval=timedelta(hours=1),
             catch_up=False,
+        )
+    )
+    # Daily at midnight UTC; missed days (worker down) are run one by one, up to a month.
+    registry.schedules.append(
+        ScheduleSpec(
+            name="alerts-daily",
+            job_type=alerts.DAILY_JOB_TYPE,
+            interval=timedelta(days=1),
+            catch_up=True,
+            max_catch_up=31,
         )
     )
     return registry

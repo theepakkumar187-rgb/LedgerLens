@@ -53,6 +53,7 @@ dev = [
   "types-python-dateutil>=2.9",
   "types-jsonschema>=4.23",
   "types-reportlab>=5.1.3.20261226",
+  "types-openpyxl>=3.1.5.20261227",
 ]
 
 [build-system]
@@ -170,3 +171,109 @@ name = "Pipeline steps and modules never import the worker or the API"
 type = "forbidden"
 source_modules = ["ledgerlens.modules"]
 forbidden_modules = ["ledgerlens.worker", "ledgerlens.api"]
+
+# Finance modules (FEAT-005). Service dependencies point one way only:
+#   allocations -> invoices -> vendors, contracts, documents
+#   allocations -> budget -> vendors;   alerts -> contracts;   dashboard -> everything above
+# The API packages may compose read models from other services (for example the invoices list
+# shows allocation status), so these contracts cover service, repository and domain.
+[[tool.importlinter.contracts]]
+name = "Vendors depend on no other business module"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.vendors.service",
+  "ledgerlens.modules.vendors.repository",
+  "ledgerlens.modules.vendors.domain",
+]
+forbidden_modules = [
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.invoices",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.contracts",
+  "ledgerlens.modules.documents",
+  "ledgerlens.modules.dashboard",
+]
+
+[[tool.importlinter.contracts]]
+name = "Budget does not depend on invoices, allocations, alerts or the dashboard"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.budget.service",
+  "ledgerlens.modules.budget.repository",
+  "ledgerlens.modules.budget.domain",
+]
+forbidden_modules = [
+  "ledgerlens.modules.invoices",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.dashboard",
+]
+
+[[tool.importlinter.contracts]]
+name = "Invoices do not depend on allocations, budget, alerts or the dashboard"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.invoices.service",
+  "ledgerlens.modules.invoices.repository",
+  "ledgerlens.modules.invoices.domain",
+]
+forbidden_modules = [
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.dashboard",
+]
+
+[[tool.importlinter.contracts]]
+name = "Allocations do not depend on alerts or the dashboard"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.allocations.service",
+  "ledgerlens.modules.allocations.repository",
+  "ledgerlens.modules.allocations.domain",
+]
+forbidden_modules = ["ledgerlens.modules.alerts", "ledgerlens.modules.dashboard"]
+
+[[tool.importlinter.contracts]]
+name = "Alerts depend only on contracts among business modules"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.alerts.service",
+  "ledgerlens.modules.alerts.repository",
+  "ledgerlens.modules.alerts.domain",
+]
+forbidden_modules = [
+  "ledgerlens.modules.invoices",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.dashboard",
+]
+
+[[tool.importlinter.contracts]]
+name = "Contracts and documents do not depend on the finance modules"
+type = "forbidden"
+source_modules = ["ledgerlens.modules.contracts", "ledgerlens.modules.documents"]
+forbidden_modules = [
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.invoices",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.dashboard",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only the dashboard API uses the dashboard service"
+type = "forbidden"
+source_modules = [
+  "ledgerlens.modules.vendors",
+  "ledgerlens.modules.budget",
+  "ledgerlens.modules.invoices",
+  "ledgerlens.modules.allocations",
+  "ledgerlens.modules.alerts",
+  "ledgerlens.modules.contracts",
+  "ledgerlens.modules.documents",
+]
+forbidden_modules = ["ledgerlens.modules.dashboard"]

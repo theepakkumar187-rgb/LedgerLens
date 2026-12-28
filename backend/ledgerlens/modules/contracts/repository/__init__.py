@@ -526,3 +526,65 @@ def review_count(conn: Connection) -> int:
             )
         ).scalar_one()
     )
+
+
+# --------------------------------------------------------------------------- other modules
+
+_INITIAL_TERM = (
+    "(SELECT (f.value #>> '{}')::int FROM contract_fields f JOIN contracts v"
+    " ON v.id = f.contract_id WHERE v.family_id = c.family_id AND v.archived_at IS NULL"
+    " AND f.name = 'initial_term_months' AND jsonb_typeof(f.value) = 'number'"
+    " ORDER BY v.version_no DESC LIMIT 1)"
+)
+
+
+def head_terms(conn: Connection, today: date) -> list[RowMapping]:
+    """Term data of the latest version of every contract family the caller can see."""
+    return list(
+        conn.execute(
+            text(
+                "SELECT c.id, c.department_id, dep.code AS department_code,"  # noqa: S608
+                " dep.name AS department_name, c.title, c.vendor_name, c.contract_type,"
+                " c.effective_date, c.end_date, c.auto_renew, c.renewal_term_months,"
+                " c.notice_period_days, c.annual_value_amount, c.annual_value_currency,"
+                " c.status, contract_next_renewal(c.end_date, c.auto_renew,"
+                " c.renewal_term_months, CAST(:today AS date)) AS renewal_date,"
+                f" {_INITIAL_TERM} AS initial_term_months"
+                " FROM contracts c JOIN departments dep ON dep.id = c.department_id"
+                " WHERE c.is_head AND c.archived_at IS NULL ORDER BY c.id"
+            ),
+            {"today": today},
+        )
+        .mappings()
+        .all()
+    )
+
+
+def head_for_number(conn: Connection, department_id: uuid.UUID, number: str) -> uuid.UUID | None:
+    value = conn.execute(
+        text(
+            "SELECT h.id FROM contracts h WHERE h.is_head AND h.archived_at IS NULL"
+            " AND h.department_id = :dep AND h.family_id IN (SELECT m.family_id FROM contracts m"
+            "  WHERE m.department_id = :dep AND m.archived_at IS NULL"
+            "  AND upper(m.contract_number) = upper(:number))"
+            " LIMIT 1"
+        ),
+        {"dep": department_id, "number": number.strip()},
+    ).scalar_one_or_none()
+    return uuid.UUID(str(value)) if value is not None else None
+
+
+def titles_for(conn: Connection, ids: list[uuid.UUID]) -> dict[uuid.UUID, RowMapping]:
+    if not ids:
+        return {}
+    rows = (
+        conn.execute(
+            text(
+                "SELECT id, title, contract_number, vendor_name FROM contracts WHERE id = ANY(:ids)"
+            ),
+            {"ids": ids},
+        )
+        .mappings()
+        .all()
+    )
+    return {r["id"]: r for r in rows}

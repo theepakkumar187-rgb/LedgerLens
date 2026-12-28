@@ -129,10 +129,11 @@ export async function menuItems(page: Page): Promise<string[]> {
 }
 
 /** Fails on any serious or critical WCAG 2.1 A/AA violation. */
-export async function expectNoSeriousA11yViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
+export async function expectNoSeriousA11yViolations(page: Page, include?: string) {
+  let builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']);
+  // A modal dialog dims the page behind it on purpose; check the dialog itself.
+  if (include) builder = builder.include(include);
+  const results = await builder.analyze();
   const blocking = results.violations
     .filter((v) => v.impact === 'serious' || v.impact === 'critical')
     .map((v) => ({

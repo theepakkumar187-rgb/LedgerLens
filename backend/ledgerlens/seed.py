@@ -1,8 +1,11 @@
 """Seed synthetic data for local development: `make seed` (`python -m ledgerlens.seed`).
 
 Provisions the mock OIDC users with their roles and departments, exactly as their first sign-in
-would, and uploads the 10 sample contracts (`make samples`) for the worker to process. Safe to
-run repeatedly: users are upserted and documents already present are skipped.
+would; loads the sample vendor master, imports the sample FY2027 budget through the import
+wizard steps and creates the default notification rules; uploads the 10 sample contracts and
+23 sample invoices (`make samples`) for the worker to process; and queues an alert run for
+today after them. Safe to run repeatedly: users are upserted, the budget is imported once, and
+documents already present are skipped.
 """
 
 from __future__ import annotations
@@ -11,12 +14,16 @@ import json
 from pathlib import Path
 from typing import Any
 
+from ledgerlens.core import jobs
 from ledgerlens.core.auth import Authenticator, GroupMapping, TokenVerifier
 from ledgerlens.core.config import REPO_ROOT, Settings, get_settings
 from ledgerlens.core.db import Database, DbContext
 from ledgerlens.core.logging import configure_logging, get_logger
 from ledgerlens.core.storage import build_object_store
+from ledgerlens.core.time import system_clock
+from ledgerlens.devtools.finance_seed import seed_budget, seed_rules, seed_vendors
 from ledgerlens.devtools.mock_users import MOCK_USERS
+from ledgerlens.modules.alerts import service as alerts
 from ledgerlens.modules.documents import service as documents
 
 log = get_logger("seed")
@@ -45,16 +52,18 @@ def seed_users(db: Database, mapping: GroupMapping) -> int:
 
 
 def seed_documents(db: Database, settings: Settings) -> tuple[int, int]:
-    """Upload the sample contracts (samples/out, `make samples`) as the system user.
+    """Upload the sample contracts and invoices (samples/out, `make samples`) as the system
+    user. Contracts go first, so invoices can link to them.
 
     Returns (queued, already present). `make seed` then runs the worker until the queue is
-    empty, so every contract goes through the full pipeline in recorded mode.
+    empty, so every document goes through the full pipeline in recorded mode.
     """
     answer_key = REPO_ROOT / "samples" / "answer_key.json"
     if not answer_key.is_file():
         log.warning("seed_documents_skipped", reason="run `make samples` first")
         return 0, 0
-    entries = json.loads(answer_key.read_text(encoding="utf-8"))["contracts"]
+    key = json.loads(answer_key.read_text(encoding="utf-8"))
+    entries = key["contracts"] + key["invoices"]
     store = build_object_store(settings)
     queued = present = 0
     for entry in entries:
@@ -80,6 +89,21 @@ def seed_documents(db: Database, settings: Settings) -> tuple[int, int]:
     return queued, present
 
 
+def queue_alert_run(db: Database) -> None:
+    """An alert run for today after the documents (lower priority), so `make seed` shows
+    alerts at once instead of after the next daily window."""
+    with db.transaction(DbContext.system()) as conn:
+        now = system_clock.now()
+        today = now.date()
+        jobs.enqueue(
+            conn,
+            alerts.DAILY_JOB_TYPE,
+            payload={"runDate": today.isoformat(), "manual": True},
+            idempotency_key=f"{alerts.DAILY_JOB_TYPE}:seed:{now.isoformat()}",
+            priority=-10,
+        )
+
+
 def main() -> int:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_format)
@@ -88,10 +112,15 @@ def main() -> int:
     db = Database(settings.effective_app_database_url, pool_size=2)
     try:
         count = seed_users(db, GroupMapping.from_settings(settings))
+        vendor_count = seed_vendors(db)
+        versions = seed_budget(db, settings)
+        rules = seed_rules(db, settings)
         queued, present = seed_documents(db, settings)
+        queue_alert_run(db)
     finally:
         db.dispose()
     log.info("seeded_users", count=count)
+    log.info("seeded_finance", vendors=vendor_count, budget_versions=versions, rules=rules)
     log.info("seeded_documents", queued=queued, already_present=present)
     return 0
 

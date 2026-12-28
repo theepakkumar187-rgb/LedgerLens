@@ -36,7 +36,7 @@ def test_prompt_case(name: str, version: str, case: dict[str, Any]) -> None:
         record_mode=os.environ.get("RECORD_MODE", "0") == "1",
     )
     client = build_model_client(settings)
-    variables, documents = case_inputs(case, settings)
+    variables, documents = case_inputs(case, settings, client)
     result = client.complete(load_prompt(name, version), variables, documents)
     for key, expected in case["expect"].items():
         assert result.data[key] == expected, f"{name}.{version} {case['name']}: {key}"

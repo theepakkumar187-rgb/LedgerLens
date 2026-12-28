@@ -1,0 +1,25 @@
+{
+  "inputHash": "5556a90cb19a58252dd4a2810e7b63cfeafc9a077752399680905cf41aec2cf3",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "match_allocation",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "best_candidate": "L1",
+    "ranking": [
+      {
+        "candidate": "L1",
+        "reason": "The vendor's budget line; the invoice prints no project code.",
+        "score": 0.8
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 459,
+    "outputTokens": 36
+  }
+}

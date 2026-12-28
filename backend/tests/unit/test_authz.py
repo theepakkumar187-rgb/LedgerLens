@@ -114,6 +114,11 @@ def test_area_permissions_per_role(role: str, expected: set[str]) -> None:
         ("documents:upload", {"Admin", "Owner", "Finance"}),
         ("documents:read", {"Admin", "Owner", "Finance", "Viewer"}),
         ("contracts:edit", {"Admin", "Owner", "Finance"}),
+        ("vendors:manage", {"Admin", "Finance"}),
+        ("budget:import", {"Admin", "Finance"}),
+        ("allocations:confirm", {"Admin", "Finance"}),
+        ("alerts:manage", {"Admin", "Finance"}),
+        ("alerts:acknowledge", {"Admin", "Owner", "Finance"}),
     ],
 )
 def test_document_and_contract_write_permissions(permission: str, roles: set[str]) -> None:
@@ -133,6 +138,16 @@ def test_document_and_contract_routes_declare_their_permissions() -> None:
         "contracts:edit"
     )
     assert perms[("GET", "/api/v1/review-queue")] == "review:read"
+    assert perms[("GET", "/api/v1/dashboard")] == "dashboard:read"
+    assert perms[("GET", "/api/v1/invoices")] == "invoices:read"
+    assert perms[("GET", "/api/v1/allocation-exceptions")] == "exceptions:read"
+    assert perms[("GET", "/api/v1/budget-balances")] == "budget:read"
+    assert perms[("GET", "/api/v1/vendors")] == "vendors:read"
+    assert perms[("GET", "/api/v1/alerts")] == "alerts:read"
+    assert perms[("POST", "/api/v1/allocations/{allocation_id}/confirmations")] == (
+        "allocations:confirm"
+    )
+    assert perms[("POST", "/api/v1/budget-imports/{import_id}/commits")] == "budget:import"
 
 
 def test_default_group_mapping() -> None:

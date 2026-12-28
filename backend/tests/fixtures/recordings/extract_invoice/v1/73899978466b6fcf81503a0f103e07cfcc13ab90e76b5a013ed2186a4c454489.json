@@ -1,0 +1,70 @@
+{
+  "inputHash": "73899978466b6fcf81503a0f103e07cfcc13ab90e76b5a013ed2186a4c454489",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "BW-MSA-2024-001",
+    "currency": "EUR",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-06-15",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "BRIGHTWAVE SOFTWARE LIMITED"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260011"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 16 May 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total EUR 16,243.50"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-CRM-01"
+      }
+    ],
+    "invoice_date": "2026-05-16",
+    "invoice_number": "INV-20260011",
+    "lines": [
+      {
+        "amount": "13650.00",
+        "description": "CRM Enterprise subscription, Q3",
+        "quantity": "1",
+        "unit_price": "13650.00"
+      }
+    ],
+    "project_code": "PRJ-CRM-01",
+    "purchase_order": null,
+    "subtotal": "13650.00",
+    "tax": "2593.50",
+    "total": "16243.50",
+    "vendor_name": "BrightWave Software Limited"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 554,
+    "outputTokens": 233
+  }
+}

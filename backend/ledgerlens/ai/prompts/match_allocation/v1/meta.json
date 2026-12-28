@@ -1,0 +1,7 @@
+{
+  "description": "Rank candidate budget lines for one invoice, using similar allocations a person confirmed earlier.",
+  "tier": "fast",
+  "maxTokens": 1024,
+  "toolName": "submit_allocation_ranking",
+  "toolDescription": "Submit a score from 0 to 1 and a one-sentence reason for every candidate budget line."
+}

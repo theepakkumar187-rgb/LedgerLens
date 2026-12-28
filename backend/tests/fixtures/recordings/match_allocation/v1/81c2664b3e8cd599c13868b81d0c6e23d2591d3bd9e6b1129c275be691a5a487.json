@@ -1,0 +1,30 @@
+{
+  "inputHash": "81c2664b3e8cd599c13868b81d0c6e23d2591d3bd9e6b1129c275be691a5a487",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "match_allocation",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "best_candidate": "L1",
+    "ranking": [
+      {
+        "candidate": "L1",
+        "reason": "Project code and vendor match this line.",
+        "score": 0.95
+      },
+      {
+        "candidate": "L2",
+        "reason": "Same project code, but the line is for other costs.",
+        "score": 0.35
+      }
+    ]
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 501,
+    "outputTokens": 57
+  }
+}

@@ -861,19 +861,89 @@ def verification_from_state(state: dict[str, Any]) -> Verification:
     )
 
 
+# --------------------------------------------------------------------------- other modules
+
+
+@dataclass(frozen=True)
+class ContractTermsView:
+    """Term data of the latest version of a contract family (alerts, dashboard)."""
+
+    id: uuid.UUID
+    department_id: uuid.UUID
+    department_code: str
+    department_name: str
+    title: str | None
+    vendor_name: str | None
+    contract_type: str | None
+    status: str
+    effective_date: date | None
+    end_date: date | None
+    auto_renew: bool | None
+    renewal_term_months: int | None
+    notice_period_days: int | None
+    initial_term_months: int | None
+    annual_value_amount: Decimal | None
+    annual_value_currency: str | None
+    renewal_date: date | None
+
+
+def head_terms(conn: Connection, today: date) -> list[ContractTermsView]:
+    return [
+        ContractTermsView(
+            id=r["id"],
+            department_id=r["department_id"],
+            department_code=r["department_code"],
+            department_name=r["department_name"],
+            title=r["title"],
+            vendor_name=r["vendor_name"],
+            contract_type=r["contract_type"],
+            status=r["status"],
+            effective_date=r["effective_date"],
+            end_date=r["end_date"],
+            auto_renew=r["auto_renew"],
+            renewal_term_months=r["renewal_term_months"],
+            notice_period_days=r["notice_period_days"],
+            initial_term_months=r["initial_term_months"],
+            annual_value_amount=r["annual_value_amount"],
+            annual_value_currency=(
+                r["annual_value_currency"].strip() if r["annual_value_currency"] else None
+            ),
+            renewal_date=r["renewal_date"],
+        )
+        for r in repo.head_terms(conn, today)
+    ]
+
+
+def contract_for_number(
+    conn: Connection, department_id: uuid.UUID, number: str | None
+) -> uuid.UUID | None:
+    """The latest version of the contract family with this reference in the department."""
+    if not number or not number.strip():
+        return None
+    return repo.head_for_number(conn, department_id, number)
+
+
+def contract_titles(conn: Connection, ids: list[uuid.UUID]) -> dict[uuid.UUID, dict[str, Any]]:
+    return {k: dict(v) for k, v in repo.titles_for(conn, ids).items()}
+
+
 __all__ = [
     "FIELD_SPECS",
     "ContractField",
     "ContractFilters",
     "ContractSteps",
     "ContractSummary",
+    "ContractTermsView",
     "HistoryEntry",
     "ReviewItem",
     "clauses",
     "confirm_field",
     "contract_for_document",
+    "contract_for_number",
+    "contract_titles",
     "fields",
     "get_contract",
+    "head_terms",
     "history",
     "list_contracts",
     "locator_for",

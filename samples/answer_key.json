@@ -1053,12 +1053,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-CRM-01"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Brightwave Software Ltd",
         "printedVendor": "Brightwave Software Ltd",
         "invoiceNumber": "INV-20260001",
-        "invoiceDate": "2026-01-06",
-        "dueDate": "2026-02-05",
+        "invoiceDate": "2026-04-06",
+        "dueDate": "2026-05-06",
         "projectCode": "PRJ-CRM-01",
         "contractReference": "BW-MSA-2024-001",
         "currency": "EUR",
@@ -1083,12 +1088,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-CRM-01"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Brightwave Software Ltd",
         "printedVendor": "Brightwave Software Ltd",
         "invoiceNumber": "INV-20260002",
-        "invoiceDate": "2026-02-07",
-        "dueDate": "2026-03-09",
+        "invoiceDate": "2026-05-07",
+        "dueDate": "2026-06-06",
         "projectCode": "PRJ-CRM-01",
         "contractReference": "BW-MSA-2024-001",
         "currency": "EUR",
@@ -1113,12 +1123,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-OPS-200",
+        "projectCode": "PRJ-WAN-07"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Corelink Networks Inc.",
         "printedVendor": "Corelink Networks Inc.",
         "invoiceNumber": "INV-20260003",
-        "invoiceDate": "2026-03-08",
-        "dueDate": "2026-04-07",
+        "invoiceDate": "2026-06-08",
+        "dueDate": "2026-07-08",
         "projectCode": "PRJ-WAN-07",
         "contractReference": "CL-SVC-2022-117",
         "currency": "USD",
@@ -1148,12 +1163,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-OPS-200",
+        "projectCode": "PRJ-WAN-07"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Corelink Networks Inc.",
         "printedVendor": "Corelink Networks Inc.",
         "invoiceNumber": "INV-20260004",
-        "invoiceDate": "2026-04-09",
-        "dueDate": "2026-05-09",
+        "invoiceDate": "2026-07-09",
+        "dueDate": "2026-08-08",
         "projectCode": "PRJ-WAN-07",
         "contractReference": "CL-SVC-2022-117",
         "currency": "USD",
@@ -1183,12 +1203,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-BI-03"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Quantix Analytics GmbH",
         "printedVendor": "Quantix Analytics GmbH",
         "invoiceNumber": "INV-20260005",
-        "invoiceDate": "2026-05-10",
-        "dueDate": "2026-06-09",
+        "invoiceDate": "2026-08-10",
+        "dueDate": "2026-09-09",
         "projectCode": "PRJ-BI-03",
         "contractReference": "QX-LIC-2023-044",
         "currency": "EUR",
@@ -1213,12 +1238,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-110",
+        "projectCode": "PRJ-DC-02"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Atlas Data Systems Ltd",
         "printedVendor": "Atlas Data Systems Ltd",
         "invoiceNumber": "INV-20260006",
-        "invoiceDate": "2026-06-11",
-        "dueDate": "2026-07-11",
+        "invoiceDate": "2026-09-11",
+        "dueDate": "2026-10-11",
         "projectCode": "PRJ-DC-02",
         "contractReference": "AD-MNT-2024-210",
         "currency": "GBP",
@@ -1243,18 +1273,23 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-OPS-210",
+        "projectCode": "PRJ-FAC-01"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Harbourside Properties LLP",
         "printedVendor": "Harbourside Properties LLP",
         "invoiceNumber": "INV-20260007",
-        "invoiceDate": "2026-07-12",
-        "dueDate": "2026-08-11",
+        "invoiceDate": "2026-10-12",
+        "dueDate": "2026-11-11",
         "projectCode": "PRJ-FAC-01",
         "contractReference": "HP-LSE-2021-009",
         "currency": "GBP",
         "lines": [
           {
-            "description": "Rent, third floor, January",
+            "description": "Rent, third floor, monthly",
             "quantity": 1,
             "unitPrice": "15500.0000"
           }
@@ -1273,18 +1308,23 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-OPS-210",
+        "projectCode": "PRJ-FAC-01"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Harbourside Properties LLP",
         "printedVendor": "Harbourside Properties LLP",
         "invoiceNumber": "INV-20260008",
-        "invoiceDate": "2026-08-13",
-        "dueDate": "2026-09-12",
+        "invoiceDate": "2026-11-13",
+        "dueDate": "2026-12-13",
         "projectCode": "PRJ-FAC-01",
         "contractReference": "HP-LSE-2021-009",
         "currency": "GBP",
         "lines": [
           {
-            "description": "Rent, third floor, February",
+            "description": "Rent, third floor, monthly",
             "quantity": 1,
             "unitPrice": "15500.0000"
           }
@@ -1303,12 +1343,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-120",
+        "projectCode": "PRJ-SEC-04"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Sentinel Shield Corp.",
         "printedVendor": "Sentinel Shield Corp.",
         "invoiceNumber": "INV-20260009",
-        "invoiceDate": "2026-09-14",
-        "dueDate": "2026-10-14",
+        "invoiceDate": "2026-12-14",
+        "dueDate": "2027-01-13",
         "projectCode": "PRJ-SEC-04",
         "contractReference": "SS-SAAS-2025-332",
         "currency": "USD",
@@ -1333,12 +1378,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-110",
+        "projectCode": "PRJ-DC-02"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Atlas Data Systems Ltd",
         "printedVendor": "Atlas Data Systems Ltd",
         "invoiceNumber": "INV-20260010",
-        "invoiceDate": "2026-10-15",
-        "dueDate": "2026-11-14",
+        "invoiceDate": "2026-04-15",
+        "dueDate": "2026-05-15",
         "projectCode": "PRJ-DC-02",
         "contractReference": "AD-MNT-2024-210",
         "currency": "GBP",
@@ -1368,12 +1418,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-CRM-01"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Brightwave Software Ltd",
         "printedVendor": "BrightWave Software Limited",
         "invoiceNumber": "INV-20260011",
-        "invoiceDate": "2026-11-16",
-        "dueDate": "2026-12-16",
+        "invoiceDate": "2026-05-16",
+        "dueDate": "2026-06-15",
         "projectCode": "PRJ-CRM-01",
         "contractReference": "BW-MSA-2024-001",
         "currency": "EUR",
@@ -1398,12 +1453,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-OPS-200",
+        "projectCode": "PRJ-WAN-07"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Corelink Networks Inc.",
         "printedVendor": "CoreLink Networks",
         "invoiceNumber": "INV-20260012",
-        "invoiceDate": "2026-01-17",
-        "dueDate": "2026-02-16",
+        "invoiceDate": "2026-06-17",
+        "dueDate": "2026-07-17",
         "projectCode": "PRJ-WAN-07",
         "contractReference": "CL-SVC-2022-117",
         "currency": "USD",
@@ -1428,12 +1488,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-110",
+        "projectCode": "PRJ-DC-02"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Atlas Data Systems Ltd",
         "printedVendor": "Atlas Data Sys. Ltd",
         "invoiceNumber": "INV-20260013",
-        "invoiceDate": "2026-02-18",
-        "dueDate": "2026-03-20",
+        "invoiceDate": "2026-07-18",
+        "dueDate": "2026-08-17",
         "projectCode": "PRJ-DC-02",
         "contractReference": "AD-MNT-2024-210",
         "currency": "GBP",
@@ -1458,12 +1523,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-BI-03"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Quantix Analytics GmbH",
         "printedVendor": "Quantix GmbH",
         "invoiceNumber": "INV-20260014",
-        "invoiceDate": "2026-03-19",
-        "dueDate": "2026-04-18",
+        "invoiceDate": "2026-08-19",
+        "dueDate": "2026-09-18",
         "projectCode": "PRJ-BI-03",
         "contractReference": "QX-LIC-2023-044",
         "currency": "EUR",
@@ -1488,12 +1558,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-120",
+        "projectCode": "PRJ-SEC-04"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Sentinel Shield Corp.",
         "printedVendor": "Sentinel Shield Corp.",
         "invoiceNumber": "INV-20260015",
-        "invoiceDate": "2026-04-20",
-        "dueDate": "2026-05-20",
+        "invoiceDate": "2026-09-20",
+        "dueDate": "2026-10-20",
         "projectCode": null,
         "contractReference": "SS-SAAS-2025-332",
         "currency": "USD",
@@ -1518,12 +1593,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-OPS-200",
+        "projectCode": "PRJ-WAN-07"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Corelink Networks Inc.",
         "printedVendor": "Corelink Networks Inc.",
         "invoiceNumber": "INV-20260016",
-        "invoiceDate": "2026-05-21",
-        "dueDate": "2026-06-20",
+        "invoiceDate": "2026-10-21",
+        "dueDate": "2026-11-20",
         "projectCode": null,
         "contractReference": "CL-SVC-2022-117",
         "currency": "USD",
@@ -1548,12 +1628,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-CRM-01"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Brightwave Software Ltd",
         "printedVendor": "Brightwave Software Ltd",
         "invoiceNumber": "INV-20260017",
-        "invoiceDate": "2026-06-22",
-        "dueDate": "2026-07-22",
+        "invoiceDate": "2026-11-22",
+        "dueDate": "2026-12-22",
         "projectCode": null,
         "contractReference": "BW-MSA-2024-001",
         "currency": "EUR",
@@ -1578,12 +1663,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-100",
+        "projectCode": "PRJ-BI-03"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Quantix Analytics GmbH",
         "printedVendor": "Quantix Analytics GmbH",
         "invoiceNumber": "INV-20260018",
-        "invoiceDate": "2026-07-23",
-        "dueDate": "2026-08-22",
+        "invoiceDate": "2026-12-23",
+        "dueDate": "2027-01-22",
         "projectCode": "PRJ-BI-03",
         "contractReference": "QX-LIC-2023-044",
         "currency": "EUR",
@@ -1608,12 +1698,17 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-IT-110",
+        "projectCode": "PRJ-DC-02"
+      },
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Atlas Data Systems Ltd",
         "printedVendor": "Atlas Data Systems Ltd",
         "invoiceNumber": "INV-20260019",
-        "invoiceDate": "2026-08-24",
-        "dueDate": "2026-09-23",
+        "invoiceDate": "2026-04-24",
+        "dueDate": "2026-05-24",
         "projectCode": "PRJ-DC-02",
         "contractReference": "AD-MNT-2024-210",
         "currency": "GBP",
@@ -1638,12 +1733,14 @@
       "documentType": "invoice",
       "language": "en",
       "hasTextLayer": false,
+      "expectedAllocation": null,
       "invoice": {
+        "documentKind": "invoice",
         "vendor": "Harbourside Properties LLP",
         "printedVendor": "Harbourside Properties LLP",
         "invoiceNumber": "INV-20260020",
-        "invoiceDate": "2026-09-05",
-        "dueDate": "2026-10-05",
+        "invoiceDate": "2026-05-05",
+        "dueDate": "2026-06-04",
         "projectCode": "PRJ-FAC-01",
         "contractReference": "HP-LSE-2021-009",
         "currency": "GBP",
@@ -1657,6 +1754,105 @@
         "subtotal": "7800.0000",
         "tax": "1560.0000",
         "total": "9360.0000"
+      }
+    },
+    {
+      "sampleId": "I21",
+      "file": "invoices/I21-corelink-credit-note.pdf",
+      "marker": "CN-20260021",
+      "scenario": "credit_note",
+      "department": "OPS",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "expectedAllocation": {
+        "costCentre": "CC-OPS-200",
+        "projectCode": "PRJ-WAN-07"
+      },
+      "invoice": {
+        "documentKind": "credit_note",
+        "vendor": "Corelink Networks Inc.",
+        "printedVendor": "Corelink Networks Inc.",
+        "invoiceNumber": "CN-20260021",
+        "invoiceDate": "2026-06-06",
+        "dueDate": "2026-07-06",
+        "projectCode": "PRJ-WAN-07",
+        "contractReference": "CL-SVC-2022-117",
+        "currency": "USD",
+        "lines": [
+          {
+            "description": "Credit: site survey, new branch (not performed)",
+            "quantity": 1,
+            "unitPrice": "2500.0000"
+          }
+        ],
+        "subtotal": "2500.0000",
+        "tax": "0.0000",
+        "total": "2500.0000"
+      }
+    },
+    {
+      "sampleId": "I22",
+      "file": "invoices/I22-sentinel-proforma.pdf",
+      "marker": "PF-20260022",
+      "scenario": "proforma",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "expectedAllocation": null,
+      "invoice": {
+        "documentKind": "proforma",
+        "vendor": "Sentinel Shield Corp.",
+        "printedVendor": "Sentinel Shield Corp.",
+        "invoiceNumber": "PF-20260022",
+        "invoiceDate": "2026-07-07",
+        "dueDate": "2026-08-06",
+        "projectCode": "PRJ-SEC-04",
+        "contractReference": "SS-SAAS-2025-332",
+        "currency": "USD",
+        "lines": [
+          {
+            "description": "Endpoint protection renewal, 900 devices",
+            "quantity": 900,
+            "unitPrice": "22.0000"
+          }
+        ],
+        "subtotal": "19800.0000",
+        "tax": "0.0000",
+        "total": "19800.0000"
+      }
+    },
+    {
+      "sampleId": "I23",
+      "file": "invoices/I23-brightwave-duplicate.pdf",
+      "marker": "INV-20260002",
+      "scenario": "duplicate",
+      "department": "IT",
+      "documentType": "invoice",
+      "language": "en",
+      "hasTextLayer": true,
+      "expectedAllocation": null,
+      "invoice": {
+        "documentKind": "invoice",
+        "vendor": "Brightwave Software Ltd",
+        "printedVendor": "Brightwave Software Ltd",
+        "invoiceNumber": "INV-20260002",
+        "invoiceDate": "2026-05-07",
+        "dueDate": "2026-06-06",
+        "projectCode": "PRJ-CRM-01",
+        "contractReference": "BW-MSA-2024-001",
+        "currency": "EUR",
+        "lines": [
+          {
+            "description": "CRM Enterprise subscription, Q2",
+            "quantity": 1,
+            "unitPrice": "13650.0000"
+          }
+        ],
+        "subtotal": "13650.0000",
+        "tax": "2593.5000",
+        "total": "16243.5000"
       }
     }
   ],
@@ -1680,7 +1876,7 @@
         "vendor": "Quantix Analytics GmbH",
         "description": "Software licences",
         "fiscalYear": "FY2027",
-        "amount": "80000.0000",
+        "amount": "90000.0000",
         "currency": "EUR"
       },
       {
@@ -1745,7 +1941,7 @@
       },
       {
         "department": "IT",
-        "costCentre": "CC-IT-110",
+        "costCentre": "CC-IT-115",
         "projectCode": "PRJ-DC-02",
         "vendor": null,
         "description": "Data centre power",
@@ -1962,6 +2158,59 @@
         "fiscalYear": "FY2027",
         "amount": "12500.0000",
         "currency": "GBP"
+      }
+    ]
+  },
+  "vendors": {
+    "file": "vendors/vendor-master.csv",
+    "items": [
+      {
+        "name": "Brightwave Software Ltd",
+        "aliases": [
+          "Brightwave"
+        ],
+        "country": "GB",
+        "vatNumber": "GB123456789"
+      },
+      {
+        "name": "Corelink Networks Inc.",
+        "aliases": [],
+        "country": "US",
+        "vatNumber": "US-98-7654321"
+      },
+      {
+        "name": "Quantix Analytics GmbH",
+        "aliases": [],
+        "country": "DE",
+        "vatNumber": "DE811234567"
+      },
+      {
+        "name": "Atlas Data Systems Ltd",
+        "aliases": [],
+        "country": "GB",
+        "vatNumber": "GB223456789"
+      },
+      {
+        "name": "Harbourside Properties LLP",
+        "aliases": [
+          "Harbourside"
+        ],
+        "country": "GB",
+        "vatNumber": "GB323456789"
+      },
+      {
+        "name": "Sentinel Shield Corp.",
+        "aliases": [
+          "Sentinel Shield"
+        ],
+        "country": "US",
+        "vatNumber": "US-12-3456789"
+      },
+      {
+        "name": "Northwind Office Supplies Ltd",
+        "aliases": [],
+        "country": "GB",
+        "vatNumber": "GB423456789"
       }
     ]
   }

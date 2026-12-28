@@ -101,13 +101,38 @@ export const routes: RouteObject[] = [
         },
       ]),
       page('review', 'ReviewQueuePage', () => import('../features/review/ReviewQueuePage')),
-      page('invoices', 'InvoicesPage', () => import('../features/invoices/InvoicesPage')),
+      page('invoices', 'InvoicesPage', () => import('../features/invoices/InvoicesPage'), [
+        {
+          path: ':invoiceId',
+          exportName: 'InvoiceDetailPage',
+          load: () => import('../features/invoices/InvoiceDetailPage'),
+          crumb: 'Invoice',
+          title: 'Invoice',
+        },
+      ]),
       page('exceptions', 'ExceptionsPage', () => import('../features/exceptions/ExceptionsPage')),
-      page('budget', 'BudgetPage', () => import('../features/budget/BudgetPage')),
+      page('budget', 'BudgetPage', () => import('../features/budget/BudgetPage'), [
+        {
+          path: 'import',
+          exportName: 'BudgetImportPage',
+          load: () => import('../features/budget/BudgetImportPage'),
+          crumb: 'Import',
+          title: 'Import budget',
+          permission: 'budget:import',
+        },
+      ]),
       page('vendors', 'VendorsPage', () => import('../features/vendors/VendorsPage')),
       page('search', 'SearchPage', () => import('../features/search/SearchPage')),
       page('chat', 'ChatPage', () => import('../features/chat/ChatPage')),
-      page('alerts', 'AlertsPage', () => import('../features/alerts/AlertsPage')),
+      page('alerts', 'AlertsPage', () => import('../features/alerts/AlertsPage'), [
+        {
+          path: 'rules',
+          exportName: 'NotificationRulesPage',
+          load: () => import('../features/alerts/NotificationRulesPage'),
+          crumb: 'Notification rules',
+          title: 'Notification rules',
+        },
+      ]),
       page('admin', 'AdminPage', () => import('../features/admin/AdminPage')),
       {
         path: '*',

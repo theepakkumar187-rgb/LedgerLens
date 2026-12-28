@@ -1,0 +1,70 @@
+{
+  "inputHash": "2a2fbaa08898bb9313866d71d4c51c261ce2933435751e55f9b934800d90947d",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "QX-LIC-2023-044",
+    "currency": "EUR",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2027-01-22",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "QUANTIX ANALYTICS GMBH"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260018"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 23 December 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total EUR 89,250.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-BI-03"
+      }
+    ],
+    "invoice_date": "2026-12-23",
+    "invoice_number": "INV-20260018",
+    "lines": [
+      {
+        "amount": "75000.00",
+        "description": "Additional 16-core licence",
+        "quantity": "1",
+        "unit_price": "75000.00"
+      }
+    ],
+    "project_code": "PRJ-BI-03",
+    "purchase_order": null,
+    "subtotal": "75000.00",
+    "tax": "14250.00",
+    "total": "89250.00",
+    "vendor_name": "Quantix Analytics GmbH"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 554,
+    "outputTokens": 230
+  }
+}

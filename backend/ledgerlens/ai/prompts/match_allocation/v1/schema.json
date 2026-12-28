@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate": { "type": "string" },
+          "score": { "type": "number" },
+          "reason": { "type": "string" }
+        },
+        "required": ["candidate", "score", "reason"],
+        "additionalProperties": false
+      }
+    },
+    "best_candidate": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+  },
+  "required": ["ranking", "best_candidate"],
+  "additionalProperties": false
+}

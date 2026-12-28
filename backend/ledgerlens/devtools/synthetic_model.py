@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +28,33 @@ from ledgerlens.modules.contracts.domain.fields import FIELD_SPECS
 PROVIDER_NAME = "synthetic-answer-key"
 ANSWER_KEY_PATH = REPO_ROOT / "samples" / "answer_key.json"
 _BLOCK = re.compile(r'<document id="[^"]*" page="(\d+)">\n(.*?)\n</document>', re.DOTALL)
+_CANDIDATES = re.compile(r"Candidate budget lines \(JSON\):\n(.*?)\n\n<document", re.DOTALL)
+TITLES = {"invoice": "INVOICE", "credit_note": "CREDIT NOTE", "proforma": "PROFORMA INVOICE"}
+NUMBER_LABELS = {
+    "invoice": "Invoice number",
+    "credit_note": "Credit note number",
+    "proforma": "Invoice number",
+}
+MONTHS = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+]
+
+#: Deliberate invoice mistakes: line index -> fields. I10's model reads the call-out line's
+#: unit price as its amount, so the arithmetic checks catch it.
+INVOICE_LINE_MISTAKES: dict[str, dict[int, dict[str, str]]] = {
+    "I10": {1: {"amount": "450.00"}},
+}
 
 #: Deliberate model mistakes per sample and field (merged over the answer-key proposal).
 MISTAKES: dict[str, dict[str, dict[str, Any]]] = {
@@ -71,7 +100,8 @@ class AnswerKeyProvider:
             if re.search(rf"Reference: {marker}(?![\w-])", user):
                 return entry
         for entry in invoices:
-            if re.search(rf"Invoice number: {re.escape(entry['marker'])}(?![\w-])", user):
+            marker = re.escape(entry["marker"])
+            if re.search(rf"(?:Invoice|Credit note) number: {marker}(?![\w-])", user):
                 return entry
         raise LookupError("the request is not about a known sample document")
 
@@ -97,6 +127,10 @@ class AnswerKeyProvider:
             data = self._classify(entry, pages)
         elif request.prompt_name == "extract_contract":
             data = self._extract(entry, pages)
+        elif request.prompt_name == "extract_invoice":
+            data = self._extract_invoice(entry, pages)
+        elif request.prompt_name == "match_allocation":
+            data = self._rank(entry, request.user)
         else:
             raise LookupError(f"no synthetic responses for {request.prompt_name}")
         output = json.dumps(data)
@@ -112,7 +146,8 @@ class AnswerKeyProvider:
 
     def _classify(self, entry: dict[str, Any], pages: list[tuple[int, str]]) -> dict[str, Any]:
         if entry["documentType"] == "invoice":
-            quote = f"Invoice number: {entry['marker']}"
+            label = NUMBER_LABELS[entry["invoice"].get("documentKind", "invoice")]
+            quote = f"{label}: {entry['marker']}"
             return {
                 "document_type": "invoice",
                 "contract_type": None,
@@ -166,3 +201,80 @@ class AnswerKeyProvider:
             for clause in entry.get("clauses", [])
         ]
         return {"fields": out_fields, "clauses": clauses}
+
+    def _extract_invoice(
+        self, entry: dict[str, Any], pages: list[tuple[int, str]]
+    ) -> dict[str, Any]:
+        inv = entry["invoice"]
+        kind = inv.get("documentKind", "invoice")
+        currency = inv["currency"]
+        issued = date.fromisoformat(inv["invoiceDate"])
+        lines = []
+        for item in inv["lines"]:
+            price = Decimal(item["unitPrice"])
+            lines.append(
+                {
+                    "description": item["description"],
+                    "quantity": str(item["quantity"]),
+                    "unit_price": f"{price:.2f}",
+                    "amount": f"{price * item['quantity']:.2f}",
+                }
+            )
+        for index, change in INVOICE_LINE_MISTAKES.get(entry["sampleId"], {}).items():
+            lines[index] |= change
+        evidence_quotes = {
+            "document_kind": TITLES[kind],
+            "vendor_name": inv["printedVendor"].upper(),
+            "invoice_number": f"{NUMBER_LABELS[kind]}: {inv['invoiceNumber']}",
+            "invoice_date": f"Invoice date: {issued.day} {MONTHS[issued.month - 1]} {issued.year}",
+            "total": f"Total {currency} {Decimal(inv['total']):,.2f}",
+        }
+        if inv.get("projectCode"):
+            evidence_quotes["project_code"] = f"Project code: {inv['projectCode']}"
+        return {
+            "document_kind": kind,
+            "vendor_name": inv["printedVendor"],
+            "invoice_number": inv["invoiceNumber"],
+            "invoice_date": inv["invoiceDate"],
+            "due_date": inv["dueDate"],
+            "currency": currency,
+            "project_code": inv.get("projectCode"),
+            "contract_reference": inv.get("contractReference"),
+            "purchase_order": None,
+            "lines": lines,
+            "subtotal": f"{Decimal(inv['subtotal']):.2f}",
+            "discount": None,
+            "tax": f"{Decimal(inv['tax']):.2f}",
+            "total": f"{Decimal(inv['total']):.2f}",
+            "evidence": [
+                {"field": name, "page": self._page_of(pages, quote), "quote": quote}
+                for name, quote in evidence_quotes.items()
+            ],
+        }
+
+    def _rank(self, entry: dict[str, Any], user: str) -> dict[str, Any]:
+        match = _CANDIDATES.search(user)
+        candidates: list[dict[str, Any]] = json.loads(match.group(1)) if match else []
+        expected = entry.get("expectedAllocation") or {}
+        has_project = bool(entry["invoice"].get("projectCode"))
+        ranking = []
+        best = None
+        for candidate in candidates:
+            right = candidate["costCentre"] == expected.get("costCentre") and candidate[
+                "projectCode"
+            ] == expected.get("projectCode")
+            same_project = candidate["projectCode"] == entry["invoice"].get("projectCode")
+            if right:
+                best = candidate["ref"]
+                score = 0.95 if has_project else 0.8
+                reason = (
+                    "Project code and vendor match this line."
+                    if has_project
+                    else "The vendor's budget line; the invoice prints no project code."
+                )
+            elif same_project:
+                score, reason = 0.35, "Same project code, but the line is for other costs."
+            else:
+                score, reason = 0.1, "Different project and vendor."
+            ranking.append({"candidate": candidate["ref"], "score": score, "reason": reason})
+        return {"ranking": ranking, "best_candidate": best}

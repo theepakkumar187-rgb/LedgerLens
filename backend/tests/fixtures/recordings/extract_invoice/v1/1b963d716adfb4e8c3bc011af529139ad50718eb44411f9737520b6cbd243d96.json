@@ -1,0 +1,70 @@
+{
+  "inputHash": "1b963d716adfb4e8c3bc011af529139ad50718eb44411f9737520b6cbd243d96",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "AD-MNT-2024-210",
+    "currency": "GBP",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-08-17",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "ATLAS DATA SYS. LTD"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260013"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 18 July 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total GBP 2,952.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-DC-02"
+      }
+    ],
+    "invoice_date": "2026-07-18",
+    "invoice_number": "INV-20260013",
+    "lines": [
+      {
+        "amount": "2460.00",
+        "description": "Blade server parts",
+        "quantity": "3",
+        "unit_price": "820.00"
+      }
+    ],
+    "project_code": "PRJ-DC-02",
+    "purchase_order": null,
+    "subtotal": "2460.00",
+    "tax": "492.00",
+    "total": "2952.00",
+    "vendor_name": "Atlas Data Sys. Ltd"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 548,
+    "outputTokens": 223
+  }
+}

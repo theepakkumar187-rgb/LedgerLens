@@ -1,0 +1,65 @@
+{
+  "inputHash": "3bdd9659745b99b237b4bff12689a18c28a46cc25a832e096a172e365029a3dd",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "SS-SAAS-2025-332",
+    "currency": "USD",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-10-20",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "SENTINEL SHIELD CORP."
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260015"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 20 September 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total USD 2,400.00"
+      }
+    ],
+    "invoice_date": "2026-09-20",
+    "invoice_number": "INV-20260015",
+    "lines": [
+      {
+        "amount": "2400.00",
+        "description": "Threat hunting add-on",
+        "quantity": "1",
+        "unit_price": "2400.00"
+      }
+    ],
+    "project_code": null,
+    "purchase_order": null,
+    "subtotal": "2400.00",
+    "tax": "0.00",
+    "total": "2400.00",
+    "vendor_name": "Sentinel Shield Corp."
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 544,
+    "outputTokens": 206
+  }
+}

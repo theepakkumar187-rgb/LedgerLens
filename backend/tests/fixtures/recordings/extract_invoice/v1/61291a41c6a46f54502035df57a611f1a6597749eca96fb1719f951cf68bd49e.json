@@ -1,0 +1,70 @@
+{
+  "inputHash": "61291a41c6a46f54502035df57a611f1a6597749eca96fb1719f951cf68bd49e",
+  "modelId": "claude-haiku-4-5-20251001",
+  "promptName": "extract_invoice",
+  "promptVersion": "v1",
+  "recordedWith": "synthetic-answer-key",
+  "requestedModelId": "claude-haiku-4-5-20251001",
+  "response": {
+    "contract_reference": "QX-LIC-2023-044",
+    "currency": "EUR",
+    "discount": null,
+    "document_kind": "invoice",
+    "due_date": "2026-09-09",
+    "evidence": [
+      {
+        "field": "document_kind",
+        "page": 1,
+        "quote": "INVOICE"
+      },
+      {
+        "field": "vendor_name",
+        "page": 1,
+        "quote": "QUANTIX ANALYTICS GMBH"
+      },
+      {
+        "field": "invoice_number",
+        "page": 1,
+        "quote": "Invoice number: INV-20260005"
+      },
+      {
+        "field": "invoice_date",
+        "page": 1,
+        "quote": "Invoice date: 10 August 2026"
+      },
+      {
+        "field": "total",
+        "page": 1,
+        "quote": "Total EUR 89,250.00"
+      },
+      {
+        "field": "project_code",
+        "page": 1,
+        "quote": "Project code: PRJ-BI-03"
+      }
+    ],
+    "invoice_date": "2026-08-10",
+    "invoice_number": "INV-20260005",
+    "lines": [
+      {
+        "amount": "75000.00",
+        "description": "Quantix Analytics Server licence, annual",
+        "quantity": "1",
+        "unit_price": "75000.00"
+      }
+    ],
+    "project_code": "PRJ-BI-03",
+    "purchase_order": null,
+    "subtotal": "75000.00",
+    "tax": "14250.00",
+    "total": "89250.00",
+    "vendor_name": "Quantix Analytics GmbH"
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "inputTokens": 557,
+    "outputTokens": 233
+  }
+}
